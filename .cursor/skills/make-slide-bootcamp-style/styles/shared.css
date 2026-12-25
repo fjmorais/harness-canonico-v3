@@ -1,0 +1,85 @@
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

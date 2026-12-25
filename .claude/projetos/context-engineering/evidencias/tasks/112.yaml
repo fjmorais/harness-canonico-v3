@@ -1,0 +1,16 @@
+task_id: "112"
+criteria:
+  mirror-both:
+    id: mirror-both
+    command: "python3 -m pytest -q tests/context_builder/test_mirror.py::test_mirror_writes_both_trees"
+    test_paths:
+      - "tests/context_builder/test_mirror.py"
+    exit_code: 0
+    log_path: "logs/112/mirror-both.log"
+  mirror-missing-cursor:
+    id: mirror-missing-cursor
+    command: "python3 -m pytest -q tests/context_builder/test_mirror.py::test_missing_cursor_tree_exits_0"
+    test_paths:
+      - "tests/context_builder/test_mirror.py"
+    exit_code: 0
+    log_path: "logs/112/mirror-missing-cursor.log"

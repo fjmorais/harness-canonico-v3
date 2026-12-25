@@ -1,0 +1,23 @@
+task_id: "142"
+criteria:
+  invalid-json:
+    id: invalid-json
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_args.py::test_invalid_json_omits_body"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_args.py"
+    exit_code: 0
+    log_path: "logs/142/invalid-json.log"
+  missing-required:
+    id: missing-required
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_args.py::test_missing_required_field"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_args.py"
+    exit_code: 0
+    log_path: "logs/142/missing-required.log"
+  wrong-type-extra:
+    id: wrong-type-extra
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_args.py::test_wrong_type_and_extra_key"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_args.py"
+    exit_code: 0
+    log_path: "logs/142/wrong-type-extra.log"

@@ -1,0 +1,23 @@
+task_id: "125"
+criteria:
+  adr-008-scope-and-wonts:
+    id: adr-008-scope-and-wonts
+    command: "python3 -m pytest -q tests/eval_gate/test_docs.py::test_adr_008_scope_and_wonts"
+    test_paths:
+      - "tests/eval_gate/test_docs.py::test_adr_008_scope_and_wonts"
+    exit_code: 0
+    log_path: "logs/125/adr-008-scope-and-wonts.log"
+  cheatsheet-orthogonality-pin-and-judge:
+    id: cheatsheet-orthogonality-pin-and-judge
+    command: "python3 -m pytest -q tests/eval_gate/test_docs.py::test_cheatsheet_orthogonality_pin_and_judge"
+    test_paths:
+      - "tests/eval_gate/test_docs.py::test_cheatsheet_orthogonality_pin_and_judge"
+    exit_code: 0
+    log_path: "logs/125/cheatsheet-orthogonality-pin-and-judge.log"
+  guides-mention-eval-gate:
+    id: guides-mention-eval-gate
+    command: "python3 -m pytest -q tests/eval_gate/test_docs.py::test_guides_mention_eval_gate"
+    test_paths:
+      - "tests/eval_gate/test_docs.py::test_guides_mention_eval_gate"
+    exit_code: 0
+    log_path: "logs/125/guides-mention-eval-gate.log"

@@ -1,0 +1,37 @@
+task_id: "149"
+criteria:
+  test_committed_returns_skip:
+    id: test_committed_returns_skip
+    command: "python3 -m pytest -q tests/reliability_gate/test_transitions.py::test_committed_returns_skip"
+    test_paths:
+      - "tests/reliability_gate/test_transitions.py::test_committed_returns_skip"
+    exit_code: 0
+    log_path: "logs/149/test_committed_returns_skip.log"
+  test_nonzero_stays_pending:
+    id: test_nonzero_stays_pending
+    command: "python3 -m pytest -q tests/reliability_gate/test_transitions.py::test_nonzero_stays_pending"
+    test_paths:
+      - "tests/reliability_gate/test_transitions.py::test_nonzero_stays_pending"
+    exit_code: 0
+    log_path: "logs/149/test_nonzero_stays_pending.log"
+  test_pending_returns_ask:
+    id: test_pending_returns_ask
+    command: "python3 -m pytest -q tests/reliability_gate/test_transitions.py::test_pending_returns_ask"
+    test_paths:
+      - "tests/reliability_gate/test_transitions.py::test_pending_returns_ask"
+    exit_code: 0
+    log_path: "logs/149/test_pending_returns_ask.log"
+  test_rerun_clears_then_run:
+    id: test_rerun_clears_then_run
+    command: "python3 -m pytest -q tests/reliability_gate/test_transitions.py::test_rerun_clears_then_run"
+    test_paths:
+      - "tests/reliability_gate/test_transitions.py::test_rerun_clears_then_run"
+    exit_code: 0
+    log_path: "logs/149/test_rerun_clears_then_run.log"
+  test_skip_marks_committed:
+    id: test_skip_marks_committed
+    command: "python3 -m pytest -q tests/reliability_gate/test_transitions.py::test_skip_marks_committed"
+    test_paths:
+      - "tests/reliability_gate/test_transitions.py::test_skip_marks_committed"
+    exit_code: 0
+    log_path: "logs/149/test_skip_marks_committed.log"

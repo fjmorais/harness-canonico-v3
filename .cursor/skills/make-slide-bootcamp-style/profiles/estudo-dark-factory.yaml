@@ -1,0 +1,19 @@
+id: estudo-dark-factory
+formato: estudo
+voz: ludico-tecnico
+faixa_conceito: estudo
+faixa_implementacao: faixa
+beat:
+  exige:
+    - titulo
+    - porque
+    - comando
+    - prova
+    - se_falhar
+  escreve:
+    - nao
+    - sim
+    - so-leitura
+papeis:
+  conceito: estudo
+  beat: operacao

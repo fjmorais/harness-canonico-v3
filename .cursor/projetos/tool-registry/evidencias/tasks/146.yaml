@@ -1,0 +1,30 @@
+task_id: "146"
+criteria:
+  bad-args-win:
+    id: bad-args-win
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_order.py::test_bad_args_win_over_permission"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_order.py"
+    exit_code: 0
+    log_path: "logs/146/bad-args-win.log"
+  file-defect:
+    id: file-defect
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_order.py::test_file_defect_wins_over_later_args"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_order.py"
+    exit_code: 0
+    log_path: "logs/146/file-defect.log"
+  size-wins:
+    id: size-wins
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_order.py::test_size_wins_over_parse"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_order.py"
+    exit_code: 0
+    log_path: "logs/146/size-wins.log"
+  unknown-wins:
+    id: unknown-wins
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_order.py::test_unknown_name_wins_over_mount_and_permission"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_order.py"
+    exit_code: 0
+    log_path: "logs/146/unknown-wins.log"

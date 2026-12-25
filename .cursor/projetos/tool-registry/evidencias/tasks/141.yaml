@@ -1,0 +1,23 @@
+task_id: "141"
+criteria:
+  name-omits-value:
+    id: name-omits-value
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_name.py::test_name_error_omits_argument_value"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_name.py"
+    exit_code: 0
+    log_path: "logs/141/name-omits-value.log"
+  outside-mount:
+    id: outside-mount
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_name.py::test_tool_outside_mount_is_schema_violation"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_name.py"
+    exit_code: 0
+    log_path: "logs/141/outside-mount.log"
+  unknown-tool:
+    id: unknown-tool
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_name.py::test_unknown_tool_is_schema_violation"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_name.py"
+    exit_code: 0
+    log_path: "logs/141/unknown-tool.log"

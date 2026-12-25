@@ -1,0 +1,30 @@
+task_id: "139"
+criteria:
+  test_adr_010_indexed_with_wonts:
+    id: test_adr_010_indexed_with_wonts
+    command: "python3 -m pytest -q tests/agent_policies/test_docs_governance.py::test_adr_010_indexed_with_wonts"
+    test_paths:
+      - "tests/agent_policies/test_docs_governance.py"
+    exit_code: 0
+    log_path: "logs/139/test_adr_010_indexed_with_wonts.log"
+  test_guide_and_cheatsheet_three_states:
+    id: test_guide_and_cheatsheet_three_states
+    command: "python3 -m pytest -q tests/agent_policies/test_docs_governance.py::test_guide_and_cheatsheet_three_states"
+    test_paths:
+      - "tests/agent_policies/test_docs_governance.py"
+    exit_code: 0
+    log_path: "logs/139/test_guide_and_cheatsheet_three_states.log"
+  test_playbook_two_portals_three_policies:
+    id: test_playbook_two_portals_three_policies
+    command: "python3 -m pytest -q tests/agent_policies/test_docs_governance.py::test_playbook_two_portals_three_policies"
+    test_paths:
+      - "tests/agent_policies/test_docs_governance.py"
+    exit_code: 0
+    log_path: "logs/139/test_playbook_two_portals_three_policies.log"
+  test_seguranca_three_states_without_remote_claim:
+    id: test_seguranca_three_states_without_remote_claim
+    command: "python3 -m pytest -q tests/agent_policies/test_docs_governance.py::test_seguranca_three_states_without_remote_claim"
+    test_paths:
+      - "tests/agent_policies/test_docs_governance.py"
+    exit_code: 0
+    log_path: "logs/139/test_seguranca_three_states_without_remote_claim.log"

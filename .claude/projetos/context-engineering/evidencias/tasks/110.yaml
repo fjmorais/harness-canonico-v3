@@ -1,0 +1,23 @@
+task_id: "110"
+criteria:
+  missing-path:
+    id: missing-path
+    command: "python3 -m pytest -q tests/context_builder/test_render.py::test_missing_path_exits_1_without_writing"
+    test_paths:
+      - "tests/context_builder/test_render.py"
+    exit_code: 0
+    log_path: "logs/110/missing-path.log"
+  stderr-names-cause:
+    id: stderr-names-cause
+    command: "python3 -m pytest -q tests/context_builder/test_render.py::test_reject_stderr_names_the_cause"
+    test_paths:
+      - "tests/context_builder/test_render.py"
+    exit_code: 0
+    log_path: "logs/110/stderr-names-cause.log"
+  unknown-phase:
+    id: unknown-phase
+    command: "python3 -m pytest -q tests/context_builder/test_render.py::test_unknown_phase_exits_1"
+    test_paths:
+      - "tests/context_builder/test_render.py"
+    exit_code: 0
+    log_path: "logs/110/unknown-phase.log"

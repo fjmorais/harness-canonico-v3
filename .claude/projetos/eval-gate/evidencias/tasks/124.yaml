@@ -1,0 +1,23 @@
+task_id: "124"
+criteria:
+  eval-gate-has-no-seed:
+    id: eval-gate-has-no-seed
+    command: "python3 -m pytest -q tests/eval_gate/test_install.py::test_eval_gate_has_no_seed"
+    test_paths:
+      - "tests/eval_gate/test_install.py::test_eval_gate_has_no_seed"
+    exit_code: 0
+    log_path: "logs/124/eval-gate-has-no-seed.log"
+  foundation-copies-contract-and-judge:
+    id: foundation-copies-contract-and-judge
+    command: "python3 -m pytest -q tests/eval_gate/test_install.py::test_foundation_copies_contract_and_judge"
+    test_paths:
+      - "tests/eval_gate/test_install.py::test_foundation_copies_contract_and_judge"
+    exit_code: 0
+    log_path: "logs/124/foundation-copies-contract-and-judge.log"
+  golden-cases-stay-on-canonical:
+    id: golden-cases-stay-on-canonical
+    command: "python3 -m pytest -q tests/eval_gate/test_install.py::test_golden_cases_stay_on_canonical"
+    test_paths:
+      - "tests/eval_gate/test_install.py::test_golden_cases_stay_on_canonical"
+    exit_code: 0
+    log_path: "logs/124/golden-cases-stay-on-canonical.log"

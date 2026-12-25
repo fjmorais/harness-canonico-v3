@@ -1,0 +1,23 @@
+task_id: "111"
+criteria:
+  blank-section:
+    id: blank-section
+    command: "python3 -m pytest -q tests/context_builder/test_write.py::test_blank_section_exits_1_without_writing"
+    test_paths:
+      - "tests/context_builder/test_write.py"
+    exit_code: 0
+    log_path: "logs/111/blank-section.log"
+  four-sections:
+    id: four-sections
+    command: "python3 -m pytest -q tests/context_builder/test_write.py::test_write_persists_four_sections"
+    test_paths:
+      - "tests/context_builder/test_write.py"
+    exit_code: 0
+    log_path: "logs/111/four-sections.log"
+  second-write:
+    id: second-write
+    command: "python3 -m pytest -q tests/context_builder/test_write.py::test_second_write_replaces_file"
+    test_paths:
+      - "tests/context_builder/test_write.py"
+    exit_code: 0
+    log_path: "logs/111/second-write.log"

@@ -1,0 +1,116 @@
+# context-builder.yaml — Fonte única do kernel de contexto por fase SDD
+#
+# Schema:
+#   version: int (>= 1)
+#   phases: mapeamento das fases 0–4
+#     kb, skills, tools, sources: listas. Vazio explícito = []
+#     tools nunca é lista vazia
+#
+# Ortogonal a memory-gate (prefetch da fase 3 é só texto), evidence-gate,
+# fluxo-events, agent-policies e metrics/entregas.jsonl.
+# Sem LLM. A lista de tools orienta o agent. Sem fase ativa o hook permite
+# a chamada. Com fase ativa, preToolUse nega a execução; a tool continua
+# no catálogo. Honesty §1.3: exit 0 do write não prova ausência de PII. Sem scanner.
+
+version: 1
+
+phases:
+  0:
+    kb: []
+    skills: []
+    tools:
+      - Read
+      - Write
+      - Edit
+      - Bash
+      - AskUserQuestion
+      - Task
+      - read_file
+      - list_dir
+      - grep
+      - write
+      - search_replace
+      - run_terminal_command
+      - ask_user_question
+    sources: []
+  1:
+    kb: []
+    skills:
+      - .claude/skills/grill-me/SKILL.md
+    tools:
+      - Read
+      - Write
+      - Edit
+      - Bash
+      - AskUserQuestion
+      - Task
+      - read_file
+      - list_dir
+      - grep
+      - write
+      - search_replace
+      - run_terminal_command
+      - ask_user_question
+    sources: []
+  2:
+    kb: []
+    skills:
+      - .claude/skills/to-prd/SKILL.md
+      - .claude/skills/harness-architect/SKILL.md
+      - .claude/skills/new-adr/SKILL.md
+    tools:
+      - Read
+      - Write
+      - Edit
+      - Bash
+      - AskUserQuestion
+      - Task
+      - read_file
+      - list_dir
+      - grep
+      - write
+      - search_replace
+      - run_terminal_command
+      - ask_user_question
+    sources: []
+  3:
+    kb:
+      - .claude/kb/testing/index.md
+    skills:
+      - .claude/skills/gen-tests/SKILL.md
+    tools:
+      - Read
+      - Write
+      - Edit
+      - Bash
+      - TodoWrite
+      - Task
+      - read_file
+      - list_dir
+      - grep
+      - write
+      - search_replace
+      - run_terminal_command
+      - ask_user_question
+      - todo_write
+    sources:
+      - python -m config.memory_gate prefetch --slug {slug}
+  4:
+    kb: []
+    skills:
+      - .claude/skills/sync-context/SKILL.md
+      - .claude/skills/context-handoff/SKILL.md
+    tools:
+      - Read
+      - Write
+      - Edit
+      - Bash
+      - Task
+      - read_file
+      - list_dir
+      - grep
+      - write
+      - search_replace
+      - run_terminal_command
+      - ask_user_question
+    sources: []

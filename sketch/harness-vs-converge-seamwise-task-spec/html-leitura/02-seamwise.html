@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Guia conceitual sobre decomposição, revisão e relação do Seamwise com as demais peças.">
+<title>Guia de Leitura · Sessão 2 de 6 · Decompositor</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* shared.css */
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* guia.css */
+/* Tokens, film-grain e reduced-motion base: styles/shared.css (inlined antes). Não redeclare cores aqui. */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTCAMP DARK FACTORY — READING GUIDE DESIGN SYSTEM
+   tokens → atmosphere → hero → toc → sections → components → responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+::selection{background:var(--purple);color:var(--code-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* ── atmosphere ── */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));z-index:1000;box-shadow:0 0 14px rgba(74,158,255,.55)}
+.atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.18}
+.o1{width:48vw;height:48vw;background:var(--purple);left:-18vw;top:-15vw}
+.o2{width:42vw;height:42vw;background:var(--accent);right:-18vw;top:20vh;opacity:.12}
+.o3{width:36vw;height:36vw;background:var(--gold);left:35vw;bottom:-26vw;opacity:.07}
+.grid{
+ position:absolute;left:50%;bottom:-18%;width:150%;height:55%;
+ transform:translateX(-50%) perspective(1100px) rotateX(65deg);transform-origin:50% 0%;
+ background-image:linear-gradient(rgba(120,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.06) 1px,transparent 1px);
+ background-size:58px 58px;
+ -webkit-mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+ mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+}
+
+/* ── hero ── */
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hero{padding:90px 0 52px;min-height:78vh;display:flex;align-items:center}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+ font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+ background:var(--purple);padding:6px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(167,139,250,.25)
+}
+.tag::before{content:"◆";opacity:.7}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--purple);margin:24px 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(44px,5.8vw,78px);line-height:.94;letter-spacing:-1.5px}
+h1 span{color:var(--purple)}
+.lede{font-family:var(--editorial);font-size:clamp(20px,2.1vw,27px);line-height:1.45;color:var(--dim);max-width:56ch;margin-top:26px}
+.lede strong{color:var(--text);font-weight:600}
+.quote{margin-top:34px;padding-left:24px;border-left:2px solid var(--purple)}
+.quote b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,48px);font-weight:400;line-height:1.06}
+.quote span{font-family:var(--editorial);font-style:italic;color:var(--dim)}
+.hero-card,.card,.panel{
+ border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%),var(--surface);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 28px 70px -42px #000;
+}
+.hero-card{padding:28px}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.hero-card .n{font-family:var(--numeric);font-size:38px;font-weight:700;color:var(--cyan);margin-top:4px}
+.hero-card p{font-family:var(--editorial);color:var(--dim);margin:4px 0 0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.meta .m{border-left:1px solid var(--rule);padding-left:12px}
+.meta .m:first-child{border-left:0;padding-left:0}
+.meta .mk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute)}
+.meta .mv{font-family:var(--editorial);font-size:14px;color:var(--text);margin-top:4px}
+
+/* ── camadas map (master class — após hero, antes do sumário) ── */
+.camadas-map{
+ padding:8px 0 44px;margin-bottom:4px;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(180deg,rgba(167,139,250,.04),transparent 42%);
+}
+.camadas-map-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.camadas-map-kicker{
+ font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:0 0 8px
+}
+.camadas-map h2{font-size:clamp(28px,3.2vw,42px);line-height:1.05;margin:0 0 10px}
+.camadas-map-tagline{
+ font-family:var(--editorial);font-size:17px;line-height:1.5;color:var(--dim);margin:0 0 18px;max-width:48ch
+}
+.camadas-map-tagline strong{color:var(--text);font-weight:600}
+.orbit-figure{margin:0}
+.orbit-figure svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.orbit-figure--motion.orbit-figure--live .orbit-sun{
+ animation:orbit-sun-pulse 4.2s ease-in-out infinite
+}
+.orbit-figure--motion.orbit-figure--live .orbit-ring--active{
+ animation:orbit-ring-glow 3.6s ease-in-out infinite
+}
+@keyframes orbit-sun-pulse{
+ 0%,100%{filter:drop-shadow(0 0 16px rgba(251,191,36,.45))}
+ 50%{filter:drop-shadow(0 0 22px rgba(251,191,36,.72))}
+}
+@keyframes orbit-ring-glow{
+ 0%,100%{opacity:.88}
+ 50%{opacity:1}
+}
+.orbit-sun{fill:var(--gold);filter:drop-shadow(0 0 16px rgba(251,191,36,.5))}
+.orbit-sun-label{font-family:var(--mono);font-size:10px;fill:var(--text);font-weight:700}
+.orbit-ring{fill:none}
+.orbit-ring--active{filter:drop-shadow(0 0 6px rgba(167,139,250,.35))}
+.orbit-node{opacity:.7}
+.orbit-node--active{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.orbit-node-label{font-family:var(--mono);font-size:10px;font-weight:700;opacity:.85}
+.orbit-active-label{font-family:var(--mono);font-size:12px;font-weight:800;fill:var(--text)}
+.orbit-figure figcaption{
+ font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:12px;line-height:1.45
+}
+.orbit-figure figcaption strong{color:var(--purple)}
+.camadas-legend{
+ list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px
+}
+.camada-leg a{
+ display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+ padding:10px 12px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:inherit;
+ transition:border-color .15s,background .15s
+}
+.camada-leg a:hover{border-color:var(--border);background:var(--surface2)}
+.camada-leg .cl-n{
+ grid-row:1/span 2;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--lc);align-self:center
+}
+.camada-leg .cl-t{font-family:var(--display);font-size:17px;line-height:1.1;color:var(--text)}
+.camada-leg .cl-d{
+ grid-column:2;font-family:var(--editorial);font-size:13px;line-height:1.35;color:var(--mute)
+}
+.camada-leg--active a{
+ border-color:color-mix(in srgb,var(--lc) 55%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,transparent),transparent 70%);
+ box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 40%,transparent)
+}
+.camada-leg--active .cl-t{color:var(--text)}
+
+/* ── toc ── */
+nav.toc{
+ position:sticky;top:14px;z-index:20;margin:0 auto 44px;width:min(1180px,calc(100% - 40px));
+ background:rgba(17,17,20,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;
+ padding:10px;display:flex;gap:7px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)
+}
+nav.toc a{white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--surface3);color:var(--text)}
+
+/* ── sections ── */
+section{scroll-margin-top:80px;padding:54px 0}
+.section-head{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.num{font-family:var(--display);font-size:112px;line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.38)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.8px;margin-top:6px}
+.intro{font-family:var(--editorial);font-size:19px;line-height:1.55;color:var(--dim);max-width:72ch;margin-top:12px}
+.intro strong{color:var(--text);font-weight:600}
+.prose{font-family:var(--editorial);font-size:18px;color:var(--prose);line-height:1.72;max-width:78ch}
+.prose p{margin:0 0 18px}
+.prose strong{color:var(--text);font-weight:600}
+.prose code,.code{
+ font-family:var(--mono);font-size:.84em;color:var(--code-text);background:var(--code);border:1px solid var(--border);padding:2px 6px;border-radius:5px
+}
+
+/* ── components ── */
+.callout{
+ margin:26px 0;border:1px solid color-mix(in srgb,var(--c,var(--purple)) 58%,transparent);border-radius:14px;
+ padding:19px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--purple)) 12%,transparent),rgba(255,255,255,.015))
+}
+.callout .ck{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));margin-bottom:6px}
+.callout .cv{font-family:var(--editorial);font-size:18px;line-height:1.5;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;padding:22px;overflow:hidden}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:var(--c,var(--purple));box-shadow:0 0 18px var(--c,var(--purple))}
+.card .label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));font-weight:800}
+.card h3{font-size:28px;line-height:1.04;margin-top:10px}
+.card p,.card li{font-family:var(--editorial);font-size:15.5px;line-height:1.48;color:var(--dim)}
+.card strong{color:var(--text);font-weight:600}
+.card ul{padding-left:18px;margin:12px 0 0}
+.flow{display:grid;grid-template-columns:repeat(var(--steps,5),1fr);gap:7px;margin:24px 0}
+.pass{padding:14px 10px;border:1px solid var(--border);border-top:2px solid var(--pc,var(--gold));border-radius:10px;background:var(--surface);min-height:125px}
+.pass .pn{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--pc,var(--gold))}
+.pass .pt{font-family:var(--display);font-size:18px;line-height:1;margin-top:8px}
+.pass .pd{font-family:var(--editorial);font-size:11.5px;line-height:1.35;color:var(--dim);margin-top:7px}
+.pass.hot{box-shadow:0 0 28px -16px var(--pc,var(--gold));border-color:color-mix(in srgb,var(--pc,var(--gold)) 55%,transparent)}
+.timeline{border-left:2px solid rgba(167,139,250,.35);padding-left:20px;margin:24px 0}
+.ti{position:relative;padding:0 0 21px 4px}
+.ti::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--purple));box-shadow:0 0 14px var(--tc,var(--purple))}
+.ti .time{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--tc,var(--purple));font-weight:800}
+.ti .title{font-family:var(--display);font-size:24px;line-height:1.1;margin-top:4px}
+.ti .desc{font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:4px}
+.matrix{width:100%;border-collapse:collapse;margin:22px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:13px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute);background:rgba(255,255,255,.025)}
+.matrix td{font-family:var(--editorial);font-size:14.5px;color:var(--dim)}
+.matrix td:first-child{color:var(--text);font-weight:600}
+.rail{display:grid;gap:9px;margin:20px 0}
+.rr{display:grid;grid-template-columns:70px 160px 1fr;gap:15px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rr .rnum{font-family:var(--display);font-size:28px;color:var(--gold)}
+.rr .rname{font-family:var(--display);font-size:22px}
+.rr .rdesc{font-family:var(--editorial);color:var(--dim)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.check-reveal{grid-template-columns:1fr;gap:12px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface)}
+.box{width:24px;height:24px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-family:var(--mono);font-size:12px}
+.chk div:last-child{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.4}
+.chk strong{color:var(--text);font-weight:600}
+details.chk-reveal{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+details.chk-reveal summary{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px 16px;cursor:pointer;list-style:none}
+details.chk-reveal summary::-webkit-details-marker{display:none}
+.chk-toggle{width:28px;height:28px;border:1px solid var(--purple);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:18px;font-weight:700;line-height:1;color:var(--purple);transition:transform .2s ease,background .2s ease}
+details.chk-reveal[open] .chk-toggle{transform:rotate(45deg);background:rgba(167,139,250,.12)}
+.chk-q{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.45}
+.chk-q strong{color:var(--text);font-weight:600}
+.chk-a{padding:0 16px 16px 60px;font-family:var(--editorial);font-size:15px;line-height:1.5;color:var(--dim);border-top:1px solid var(--rule)}
+.chk-a strong{color:var(--text)}
+
+/* ── footer ── */
+.footer{padding:52px 0 80px;border-top:1px solid var(--rule);margin-top:40px}
+.footer .big{font-family:var(--display);font-size:52px;line-height:1;color:var(--text)}
+.footer p{font-family:var(--editorial);color:var(--dim);max-width:70ch}
+.sources{font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--mute);margin-top:24px}
+.sources a,.prose a,.matrix a,.card a{color:var(--cyan)}
+.panel{padding:24px;margin-top:24px}
+.imagine{margin:0 0 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+ border:1px dashed color-mix(in srgb,var(--c,var(--gold)) 50%,transparent);border-radius:16px;padding:18px 20px;
+ background:color-mix(in srgb,var(--c,var(--gold)) 6%,transparent)}
+.imagine .ic{font-family:var(--display);font-size:40px;line-height:.8;color:var(--c,var(--gold))}
+.imagine .il{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:6px}
+.imagine p{margin:0;font-family:var(--editorial);font-size:18.5px;line-height:1.55;color:var(--text);font-style:italic}
+.takeaway{margin-top:28px;padding:16px 20px;border-left:3px solid var(--c,var(--green));background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.takeaway .tl{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--green))}
+.takeaway .tv{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.how div{border-top:2px solid var(--hc,var(--gold));padding-top:8px;font-family:var(--editorial);font-size:14px;color:var(--dim)}
+.how b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--hc,var(--gold))}
+.snip-head{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:22px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.snip-head .snip-lang{font-weight:600;color:var(--cyan);text-transform:none;letter-spacing:.5px}
+pre.snip{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto;margin:0 0 20px;white-space:pre}
+.snip-head+pre.snip{border-top-left-radius:0;border-top-right-radius:0;margin-top:0;border-top-color:transparent}
+figure.fig{margin:28px 0 24px}
+figure.fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:14px;background:var(--code);box-shadow:0 24px 60px -40px #000}
+figure.fig .fig-cap{margin-top:10px;font-family:var(--editorial);font-size:14px;line-height:1.45;color:var(--dim)}
+figure.fig .fig-cap a{color:var(--cyan)}
+figure.fig-embed{margin:28px 0 24px}
+iframe.fig-live{display:block;width:100%;min-height:min(720px,85vh);border:0;border-radius:14px;background:#0f1419;box-shadow:0 24px 60px -40px #000}
+details.beat{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+details.beat summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.beat summary::-webkit-details-marker{display:none}
+details.beat .bn{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold)}
+details.beat .bt{font-family:var(--display);font-size:22px}
+details.beat .why,details.beat .proof,details.beat .fail{margin:0;padding:0 16px 12px;font-family:var(--editorial);color:var(--dim)}
+details.beat pre.cmd{margin:0 16px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre-wrap}
+
+/* ── responsive / print / motion ── */
+@media(max-width:920px){
+ .camadas-map-grid{grid-template-columns:1fr}
+ .hero-grid,.two,.three,.four,.how,.section-head,.check,.imagine{grid-template-columns:1fr}
+ .num{font-size:70px}.flow{grid-template-columns:repeat(3,1fr)}
+ .rr{grid-template-columns:50px 1fr}.rr .rdesc{grid-column:2}
+ .meta{grid-template-columns:1fr}.meta .m{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(max-width:600px){
+ .shell,nav.toc{width:min(100% - 24px,1180px)}
+ .hero{padding-top:60px}.hero-grid{gap:30px}h1{font-size:42px;line-height:1}
+ .flow{grid-template-columns:1fr 1fr}.prose{font-size:17px}
+}
+@media print{
+ .atmo,.progress,nav.toc{display:none!important}
+ body{background:#fff;color:#111}.hero,.card,.panel,.chk,.pass{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .orbit-figure--motion.orbit-figure--live .orbit-sun,
+ .orbit-figure--motion.orbit-figure--live .orbit-ring--active{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="atmo" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="tag">Guia de leitura · Sessão 2</span>
+      <div class="eyebrow">Conceito e relações</div>
+      <h1>Seamwise encontra<br><span>onde o trabalho se separa.</span></h1>
+      <p class="lede">Antes de criar tasks, ele pergunta onde estão as <strong>costuras reais de responsabilidade</strong> do sistema.</p>
+      <div class="quote">
+        <b>“Seamwise decompõe. Task-Spec contrata. Converge coordena.”</b>
+        <span>Três verbos, três autoridades — continua <b>iniciativa-antifraude-tempo-real</b> (sessão 1).</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="k">tempo de leitura estimado</div>
+      <div class="n" id="readtime">≈ 10 min</div>
+      <p>Leitura contínua, pensada para revisão depois da aula.</p>
+      <div class="meta">
+        <div class="m"><div class="mk">Papel</div><div class="mv">Decompositor</div></div>
+        <div class="m"><div class="mk">Lentes</div><div class="mv">costuras, dependências e revisão</div></div>
+        <div class="m"><div class="mk">Limite</div><div class="mv">Leitura conceitual. Sem tutorial e sem implementação.</div></div>
+      </div>
+      
+    </aside>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sumário">
+  <a href="#costura">01 · A costura</a>
+  <a href="#escada">02 · A escada</a>
+  <a href="#digest">03 · Revisão e digest</a>
+  <a href="#limite">04 · O limite</a>
+  <a href="#aprofundamento">05 · Aprofundamento</a>
+  <a href="#estudo-caso">06 · Estudo de caso · Seamwise</a>
+  <a href="#disco">07 · Na planta (repo Seamwise)</a>
+  <a href="#revisao">08 · Revisão</a>
+</nav>
+
+<main>
+
+<section id="costura">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">O modelo mental</div>
+      <h2>Reformar bem começa pelas divisões reais da casa.</h2>
+      <p class="intro">Cortar trabalho por conveniência pode esconder dependências e donos.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma reforma atravessa cozinha, hidráulica e elétrica. Dividir tudo em “quebrar”, “comprar” e “pintar” parece simples, mas mistura especialistas. Dividir pelas instalações e responsabilidades mostra quem depende de quem.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O Seamwise é um compilador de decomposição. Ele recebe uma iniciativa aprovada e procura suas costuras: fronteiras onde responsabilidade, sistema ou capacidade mudam.</p>
+    <p>Para cada costura, ele identifica uma swimlane dona. “Swimlane” é uma faixa de responsabilidade: um grupo coerente de trabalho sob um mesmo dono. Dentro dela surgem pernas menores, observáveis e ordenáveis.</p>
+    <p>O objetivo não é criar o maior número possível de tasks. É representar a topologia real do trabalho: onde ele pode avançar em paralelo, onde precisa esperar e onde uma mudança toca outro domínio.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> A pergunta central do produto é direta: “como fatiar esta iniciativa nas costuras reais do sistema?”. O resultado é um <code>TaskPlan</code> revisado e uma linhagem que liga cada unidade à intenção, à costura e ao plano de origem.</p>
+    <p>Essa linhagem permite entender de onde uma unidade veio. Ela evita que uma lista de tasks pareça independente quando, na verdade, nasceu de decisões e dependências anteriores.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv"><strong>Seamwise não corta o trabalho em pedaços iguais; ele segue as fronteiras de responsabilidade.</strong></div></div>
+</div>
+</section>
+
+<section id="escada">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Um estágio de cada vez</div>
+      <h2>Mapear vem antes de planejar; revisar vem antes de compilar.</h2>
+      <p class="intro">A ordem protege o significado do plano.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Um engenheiro primeiro levanta a planta existente, depois desenha a reforma, apresenta o desenho ao responsável e só então emite o conjunto final. Imprimir antes da revisão congelaria um erro com aparência oficial.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> A jornada estudada segue <code>init → map → plan → review → compile</code>. Inicializar prepara o workspace. Mapear encontra costuras. Planejar organiza a entrega. Revisar registra uma decisão humana explícita. Compilar projeta o resultado portátil.</p>
+    <p>O comando <code>seamwise next</code> deriva a próxima ação do estado existente. Ele não adivinha pela conversa. A função de estado observa o snapshot e aponta o primeiro estágio ainda incompleto.</p>
+    <p><code>prepare</code> ajuda a avançar transformações autorizadas, mas para na primeira fronteira. Ele não aceita nem compila por conta própria. Essa pausa deliberada impede que automação seja confundida com aprovação.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Se a receita de origem muda, o Seamwise sinaliza <code>SOURCE_CHANGED</code> em vez de sobrescrever silenciosamente um plano já revisado. A nova origem pede um novo percurso.</p>
+    <p>Os códigos de saída diferenciam falta de decisão, contrato inválido, conflito de integridade e ambiente ausente. Assim, “não avançou” deixa de ser uma mensagem vaga.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv"><strong>A escada não é burocracia: cada degrau responde uma pergunta que o próximo pressupõe resolvida.</strong></div></div>
+</div>
+</section>
+
+<section id="digest">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Aceite preso ao conteúdo</div>
+      <h2>Revisar uma versão não aprova todas as versões futuras.</h2>
+      <p class="intro">O aceite vale para o plano exato que a pessoa examinou.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Você assina a planta de uma casa. Depois alguém move uma parede. A assinatura antiga continua no papel, mas não deveria autorizar o desenho novo. A aparência é parecida; o conteúdo aprovado não é.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Um digest é uma impressão digital do conteúdo. O recibo de revisão fica preso ao digest exato do plano. Se o plano muda, o recibo se torna obsoleto.</p>
+    <p>O compile chama uma verificação antes de produzir os arquivos finais. Plano ausente, plano ainda não pronto ou revisão ausente bloqueiam a passagem. <code>review</code> sem aceite explícito também não grava aprovação.</p>
+    <p>Esse desenho separa “o arquivo existe” de “uma pessoa aceitou esta versão”. É uma relação importante em todo o trio: presença, validade e autorização são fatos diferentes.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> O compile escreve <code>task-plan.json</code> e <code>task-plan-lineage.json</code> de forma transacional, com lock. Repetir a operação com as mesmas entradas produz os mesmos bytes.</p>
+    <p>O status reconstrói o que deveria existir a partir das entradas revisadas. Artefato alterado, parcial, extra ou antigo falha fechado. Não basta o nome do arquivo estar no lugar.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv"><strong>A revisão acompanha o conteúdo; mudou o plano, mudou o que precisa ser aceito.</strong></div></div>
+</div>
+</section>
+
+<section id="limite">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">Decompor não é despachar</div>
+      <h2>Um bom plano ainda não é uma ordem de execução.</h2>
+      <p class="intro">O Seamwise termina justamente onde outra autoridade começa.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>O arquiteto entrega uma planta revisada. Isso não dá automaticamente ao empreiteiro permissão para entrar no imóvel. O desenho e a autorização da obra se relacionam, mas não são a mesma decisão.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O Seamwise declara duas negativas importantes: não materializa tasks e não tem autoridade de despacho. Ele produz um plano portátil; não escreve o contrato final de execução.</p>
+    <p>Também não executa trabalho nem aceita entrega. O Task-Spec valida e contrata as unidades. O Converge coordena a passagem entre motores. O humano aceita a topologia.</p>
+    <p>Na versão 0.2.0, funções antigas que aproximavam o Seamwise da materialização foram removidas. A orientação é instalar o Task-Spec separadamente e não restaurar um gate local.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> A interoperabilidade pode ser conferida entregando o manifesto do Seamwise ao Task-Spec. Mesmo nesse encontro, validar continua sendo autoridade do Task-Spec.</p>
+    <p>Existe uma intenção futura de possível aposentadoria do Seamwise em um patch não aplicado do outro repositório. O estudo não trata intenção como realidade: a versão lida continua viva e dona da decomposição.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv"><strong>O Seamwise entrega o mapa do trabalho; não entrega a chave para executá-lo.</strong></div></div>
+</div>
+</section>
+
+<section id="aprofundamento">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <div class="kicker" style="color:var(--silver)">Leitura lenta</div>
+      <h2>Por que “cortar em tasks” cedo demais engana.</h2>
+      <p class="intro">Task pequena demais ou no lugar errado esconde dependência e dono.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--silver)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Alguém lista dez tarefas genéricas: “criar API”, “ajustar banco”, “atualizar front”. Parece organizado. Mas ninguém sabe qual costura do sistema cada item toca, quem aprova o desenho, nem o que precisa terminar antes.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O Seamwise atrasa a forma final de task de propósito. Primeiro ele pergunta <b>onde o sistema se parte em responsabilidades</b>. Só depois projeta unidades menores ligadas a essas partes.</p>
+    <p>Swimlane não é “equipe bonita no slide”. É um dono coerente de um pedaço de entrega. Perna é um degrau observável dentro dessa faixa. Dependência entre pernas vira ordem explícita, não suposição no stand-up.</p>
+    <p>A revisão humana no meio não é cerimônia. É o momento em que alguém diz: “sim, esta topologia reflete o sistema que temos”. Sem isso, o compile produziria um JSON bonito, mas semanticamente frágil.</p>
+    <p><code>status</code> que reconstrói projeções protege contra “arquivo no lugar certo com conteúdo errado”. Integridade não é só presença de arquivo; é correspondência entre o revisado e o que está no disco.</p>
+    <p>Skills de chat associadas ao Seamwise <b>propõem</b>; não <b>revisam</b>. Essa frase pequena evita que o modelo se trate como aprovador.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Se a receita muda, o token <code>SOURCE_CHANGED</code> impede que um plano antigo continue valendo como se nada tivesse acontecido. Em projetos reais, requisitos mudam o tempo todo; o mecanismo evita autorização fantasma.</p>
+    <p>Códigos de saída diferentes (falta decisão, contrato inválido, conflito) ajudam quem opera a resposta certa: pedir revisão, corrigir entrada ou parar por integridade — em vez de “tentar de novo no chat”.</p>
+    <p>Quando o Converge chama o Seamwise de fora, a interoperabilidade fica explícita: decomposição é um serviço com contrato, não um bloco interno opaco.</p>
+    <p>A nota sobre patch de aposentadoria no outro repositório serve de alerta: <b>intenção futura no código não muda o papel vigente</b> que você estuda hoje.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--silver)"><div class="tl">Leve daqui</div><div class="tv"><strong>Boa decomposição descreve o sistema; má decomposição descreve apenas uma lista de desejos.</strong></div></div>
+</div>
+</section>
+
+<section id="estudo-caso">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">06</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">Antifraude · decomposição</div>
+      <h2>Passo a passo Seamwise — recipe até TaskPlan.</h2>
+      <p class="intro"><strong>Entrada:</strong> passes 1–4 do Converge já gravaram spec/ADRs/swimlane sketches + <code>CHECK_CONSENSUS=OK</code>. Seamwise roda <strong>dentro</strong> de <code>cvg compose prepare</code> ou <strong>standalone</strong> no mesmo repo. <strong>Não</strong> despacha código.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Quatro squads olham o mesmo desenho. O Seamwise desenha faixas na mesa: ingestão, features, API, auditoria. Dentro de cada faixa, pernas numeradas com dependência explícita — não dez bullets genéricos “fazer API”.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Pipeline CLI (README 0.2.0):</b> <code>seamwise init</code> → <b><code>map --source recipe.yaml</code></b> → <b><code>plan</code></b> → <b><code>review --accept --reviewer … --reason …</code></b> (humano <b>fora</b> do chat) → <b><code>compile</code></b> → <b><code>status</code></b>. Token típico: <code>STATUS=READY</code>, <code>dispatch_authorized: false</code> no JSON.</p>
+    <p><b>Via Converge (fábrica integrada):</b> <code>cvg compose prepare --source recipes/antifraude-tempo-real.yaml</code> chama Seamwise e para em <b><code>COMPOSE=NEEDS_REVIEW</code></b>. Dono: <b><code>cvg compose review</code></b>. <b><code>compose preview</code></b> = compile + validação Task-Spec plan. <b><code>materialize</code></b> = folhas markdown — sessão 3.</p>
+    <p><b>Quatro swimlanes:</b> SL-ING, SL-FEAT, SL-DAPI, SL-AUD — pernas com <b><code>depends_on</code></b> (API só depois de feature online + tópico Kafka).</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Swimlane</th><th>Dono</th><th>Pernas (ordem)</th><th>Folha Task-Spec (exemplo)</th></tr></thead>
+    <tbody>
+      <tr><td>SL-ING</td><td>squad-ingestão</td><td>tópico → schema → produtor canário</td><td><code>T-ING-001-kafka-topic-auth-decision-events</code></td></tr>
+      <tr><td>SL-FEAT</td><td>squad-features</td><td>job Flink → store online → contrato leitura</td><td><code>T-FEAT-002-flink-velocity-window</code></td></tr>
+      <tr><td>SL-DAPI</td><td>squad-plataforma</td><td>proto → handler gRPC → SLO p95</td><td><code>T-DAPI-003-expor-grpc-score-decision</code></td></tr>
+      <tr><td>SL-AUD</td><td>squad-compliance</td><td>store append-only → export auditoria</td><td><code>T-AUD-004-audit-append-only-store</code></td></tr>
+    </tbody>
+  </table>
+  <div class="snip-head">Trecho · TaskPlan/v1 (JSON ilustrativo — 1 swimlane expandida) <span class="snip-lang">json</span></div>
+  <pre class="snip">{
+  &quot;schema&quot;: &quot;TaskPlan/v1&quot;,
+  &quot;initiative&quot;: &quot;iniciativa-antifraude-tempo-real&quot;,
+  &quot;digest_sha256&quot;: &quot;a1b2c3…&quot;,
+  &quot;swimlanes&quot;: [
+    {
+      &quot;id&quot;: &quot;SL-DAPI&quot;,
+      &quot;owner&quot;: &quot;squad-plataforma&quot;,
+      &quot;legs&quot;: [
+        {&quot;id&quot;: &quot;L1&quot;, &quot;title&quot;: &quot;Protobuf ScoreDecision + breaking change policy&quot;},
+        {&quot;id&quot;: &quot;L2&quot;, &quot;title&quot;: &quot;Handler gRPC + mTLS + deadline 180ms&quot;},
+        {&quot;id&quot;: &quot;L3&quot;, &quot;title&quot;: &quot;Client feature store + fallback regra estática&quot;},
+        {&quot;id&quot;: &quot;L4&quot;, &quot;title&quot;: &quot;k6 local p95&lt;200ms com fixture PII mascarada&quot;}
+      ],
+      &quot;depends_on&quot;: [&quot;SL-FEAT:L3&quot;, &quot;SL-ING:L2&quot;]
+    }
+  ]
+}</pre>
+  <div class="snip-head">A · Standalone no repo antifraude (espelha o compose) <span class="snip-lang">bash</span></div>
+  <pre class="snip">cd repo-antifraude-tempo-real
+seamwise init
+seamwise map --source recipes/antifraude-tempo-real.yaml
+seamwise plan
+seamwise review --accept --reviewer &quot;Maria Platform&quot; \
+  --reason &quot;Quatro costuras; p95 200ms; PII só mascarado na UI&quot;
+seamwise compile
+seamwise status
+# task_plan: true · dispatch_authorized: false · task_specs: 0</pre>
+  <div class="snip-head">B · Mesmo plano via Converge (coordenador chama os bins) <span class="snip-lang">bash</span></div>
+  <pre class="snip">cvg compose prepare --source recipes/antifraude-tempo-real.yaml
+cvg compose review --reviewer &quot;Maria Platform&quot; --reason &quot;Digest alinhado ao review Seamwise&quot;
+cvg compose preview
+cvg compose status</pre>
+  <div class="snip-head">C · Trecho recipe (YAML ilustrativo — entrada do map) <span class="snip-lang">yaml</span></div>
+  <pre class="snip">initiative: iniciativa-antifraude-tempo-real
+source_docs:
+  - cvg/docs/tech-spec-antifraude-tempo-real.md
+  - cvg/docs/adrs/004-stream-ingest-vs-batch.md
+seams:
+  - id: SL-ING
+    owner: squad-ingestao
+    scope: &quot;Kafka → auth.decision.events&quot;
+  - id: SL-FEAT
+    owner: squad-features
+    scope: &quot;Flink velocity + online feature store&quot;
+  - id: SL-DAPI
+    owner: squad-plataforma
+    scope: &quot;gRPC ScoreDecision mTLS p95 200ms&quot;
+  - id: SL-AUD
+    owner: squad-compliance
+    scope: &quot;Audit append-only LGPD&quot;</pre>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Bootcamp <b>dia5</b>: decomposição Seamwise usa <b>ADRs</b> já no disco — sem paper, o modelo inventa raia. Se o tech-spec mudar após review → <b><code>SOURCE_CHANGED</code></b> no <code>seamwise status</code>.</p>
+    <p><b>Sessão 3:</b> <code>compose materialize</code> / Task-Spec transforma pernas em folhas <code>T-*</code> com evals.</p>
+  </div>
+  <div class="panel">
+    <div class="kicker" style="color:var(--cyan)">Grok Build · Seamwise na prática</div>
+  <div class="prose">
+    <p><strong>Skills Seamwise no chat:</strong> o install do <strong>Seamwise</strong> projeta skills (<code>seamwise</code>, <code>to-seam-map</code>, <code>to-delivery-plan</code>, …) para hosts compatíveis — o chat <strong>propõe</strong> mapas e planos. <strong>Compile e review</strong> são <strong>CLI</strong> (<code>seamwise review --accept</code>, <code>seamwise compile</code>, <code>seamwise status</code>). Grok <strong>não</strong> “vira outro bot” por swimlane; você <strong>ou</strong> o Grok rodam os bins.</p>
+    <p><strong>Caminho usual com Grok após sessão 1:</strong> no chat peça “prepare compose antifraude”; no terminal (Grok executa se tiver shell): <code>cvg compose prepare --source recipes/antifraude-tempo-real.yaml</code> → pare em <strong>NEEDS_REVIEW</strong>. <strong>Você</strong> assina no terminal: <code>cvg compose review --reviewer …</code>. Grok pode redigir o <code>reason</code>, mas <strong>review gravado = decisão humana registrada</strong>, não mensagem de chat.</p>
+    <p><strong>Chat vs terminal (compose):</strong> chat = ajustar recipe, explicar SL-ING…AUD; terminal = <code>prepare</code> / <code>preview</code> / <code>materialize</code> / tokens <code>COMPOSE=*</code>.</p>
+  </div>
+  </div>
+  <div class="snip-head">Grok · mensagem + resposta esperada (antifraude) <span class="snip-lang">transcript</span></div>
+  <pre class="snip">══ CHAT (você → Grok) ════════════════════════════════════════════════
+“CHECK_CONSENSUS já está OK. Rode cvg compose prepare com
+ recipes/antifraude-tempo-real.yaml. Mostre o token COMPOSE. Pare
+ antes de review — eu assino a topologia.”
+
+══ TERMINAL (Grok ou você) ═════════════════════════════════════════
+$ cvg compose prepare --source recipes/antifraude-tempo-real.yaml
+COMPOSE=NEEDS_REVIEW
+$ cvg compose review --reviewer &quot;Maria Platform&quot; \
+    --reason &quot;Quatro costuras SL-ING FEAT DAPI AUD aceitas&quot;
+$ cvg compose preview &amp;&amp; cvg compose materialize</pre>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv"><strong>Seamwise = map → plan → review humano → compile; Grok redige, terminal compose grava TaskPlan e folhas.</strong></div></div>
+</div>
+</section>
+
+<section id="disco">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">07</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Onde mora cada peça</div>
+      <h2>Mapa no repositório Seamwise 0.2.0.</h2>
+      <p class="intro">Paths relativos à <strong>raiz do clone Seamwise</strong>. O chat <strong>propõe</strong> via skills; revisão e compile são <strong>CLI</strong>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>A cozinha tem mesa de preparo (chat) e forno com termômetro (CLI). Só o forno registra a receita aprovada.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Na planta:</b> cinco skills em <code>skills/</code> <b>propõem</b> mapas e planos; o binário e o runbook de digest <b>revisam e gravam</b>. Confundir os dois é o erro clássico que esta seção evita.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Papel</th><th>Path típico</th><th>Nota</th></tr></thead>
+    <tbody>
+      <tr><td>CLI</td><td><code>bin/seamwise</code> (ou entry documentado no README)</td><td>Saídas com códigos distintos (decisão, contrato, conflito)</td></tr>
+      <tr><td>Skills de chat</td><td><code>skills/</code></td><td><code>seamwise</code>, <code>to-seam-map</code>, <code>to-task-graph</code>, <code>to-delivery-plan</code>, <code>to-task-specs</code></td></tr>
+      <tr><td>TaskPlan / compile</td><td>schemas e comandos no README</td><td><code>status</code> reconstrói projeções — integridade ≠ arquivo presente</td></tr>
+      <tr><td>Revisão humana</td><td>fluxo digest no runbook</td><td>Aceite amarra à versão exata do plano</td></tr>
+    </tbody>
+  </table>
+  <div class="snip-head">Exemplo · mental model (sem colar chat como revisão) <span class="snip-lang">transcript</span></div>
+  <pre class="snip">┌─ Agente (skill to-delivery-plan) ── propõe swimlanes/pernas
+└─ Humano revisa digest ── só então compile grava TaskPlan/v1
+└─ Converge compose lê o plano — ainda sem dispatch_authority</pre>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Procurar “task graph” só no histórico do chat ignora <code>SOURCE_CHANGED</code> e o <code>status</code> de integridade. Os paths úteis estão na tabela — o README do clone lista o comando exato de compile.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv"><strong>Plano bonito no chat ≠ TaskPlan revisado no disco.</strong></div></div>
+</div>
+</section>
+
+<section id="revisao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">08</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">O mapa mental</div>
+      <h2>Entenda o Seamwise por seus limites.</h2>
+      <p class="intro">Saber onde ele para é tão importante quanto saber o que produz.</p>
+    </div>
+  </div>
+  <div class="four">
+    <article class="card" style="--c:var(--purple)"><div class="label">Entrada</div><h3>Iniciativa aprovada</h3><p>Algo amplo demais para virar diretamente uma task segura.</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Método</div><h3>Costuras e swimlanes</h3><p>O trabalho acompanha donos, fronteiras e dependências reais.</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">Garantia</div><h3>Revisão por digest</h3><p>O aceite vale para a versão exata do plano.</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Saída</div><h3>TaskPlan e linhagem</h3><p>Um plano portátil, ainda sem autorização de execução.</p></article>
+  </div>
+  <div class="check check-reveal">
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Grok pode “assinar” o TaskPlan sozinho no chat?</span>
+      </summary>
+      <div class="chk-a"><strong>Não substitui</strong> <code>seamwise review --accept</code> ou <strong><code>cvg compose review</code></strong> — review é <strong>recibo no disco</strong>; chat só ajuda a redigir <code>--reason</code>.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Por que SL-DAPI depende de SL-FEAT e SL-ING no antifraude?</span>
+      </summary>
+      <div class="chk-a">Handler gRPC <strong>precisa</strong> de feature online (L3 FEAT) e tópico/evento estável (L2 ING) — dependência no TaskPlan evita API “verde” com backend fictício.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">O que muda se o tech-spec mudar depois do digest <code>a1b2c3…</code>?</span>
+      </summary>
+      <div class="chk-a"><strong><code>SOURCE_CHANGED</code></strong> — status invalida projeções; Converge <strong>não</strong> trata o plano v3 como autorizado até <strong>novo</strong> review/compile.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo explicar “costura” sem recorrer a código?</span>
+      </summary>
+      <div class="chk-a"><strong>Costura</strong> = fronteira de responsabilidade <strong>com evidência</strong> no sistema (módulo, domínio, API). Não é pasta de código nem nome de squad — é <strong>onde o desenho naturalmente parte</strong>.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo dizer por que mapear, planejar, revisar e compilar são etapas diferentes?</span>
+      </summary>
+      <div class="chk-a"><strong><code>init→map→plan→review→compile</code></strong>: cada passo produz artefato distinto; <strong>review</strong> grava decisão humana; <strong>compile</strong> projeta TaskPlan <strong>só depois</strong> do review — pular etapa quebra linhagem.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo explicar por que mudar o plano invalida a revisão anterior?</span>
+      </summary>
+      <div class="chk-a">O review amarra ao <strong>digest</strong> do plano atual. Plano alterado = digest novo = <strong>review de novo</strong> — senão o recibo mente sobre o que foi aceito.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo dizer por que um TaskPlan não é uma task autorizada?</span>
+      </summary>
+      <div class="chk-a">Seamwise <strong>não</strong> materializa Task-Spec markdown nem despacha. TaskPlan revisado diz <strong>como fatiar</strong>; <strong>selo e execução</strong> são só Task-Spec (ou equivalente downstream).</div>
+    </details>
+  </div>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Em uma frase</div><div class="cv">Seamwise transforma uma iniciativa em <strong>topologia revisada de trabalho</strong>, sem materializar nem despachar.</div></div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv"><strong>Decompor bem é revelar relações; autorizar é outra conversa.</strong></div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="shell">
+  <div class="big">Sessão 2 · Seamwise</div>
+  <p>Uma boa divisão acompanha responsabilidades reais em vez de fabricar pedaços convenientes.</p>
+  <div class="sources">Sketch comparativo do harness canônico v2, leitura de 16 de outubro de 2026.</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const WORDS_PER_MINUTE = 210;
+  const bar = document.getElementById('progress');
+  const readtime = document.getElementById('readtime');
+
+  function paintProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  function estimateReadTime() {
+    const words = document.querySelector('main').innerText.trim().split(/\s+/).length;
+    readtime.textContent = '≈ ' + Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min';
+  }
+
+  function initOrbitMotion() {
+    const figure = document.querySelector('.orbit-figure--motion');
+    if (!figure) return;
+    const bodies = figure.querySelectorAll('.orbit-body');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bodies.forEach(function (g) {
+        const x = g.getAttribute('data-x');
+        const y = g.getAttribute('data-y');
+        if (x && y) g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        g.querySelectorAll('animateMotion').forEach(function (node) { node.remove(); });
+      });
+      return;
+    }
+    figure.classList.add('orbit-figure--live');
+  }
+
+  addEventListener('scroll', paintProgress, { passive: true });
+  paintProgress();
+  estimateReadTime();
+  initOrbitMotion();
+})();
+</script>
+</body>
+</html>

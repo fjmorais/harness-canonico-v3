@@ -1,0 +1,30 @@
+task_id: "137"
+criteria:
+  test_audit_without_run_id_still_checks:
+    id: test_audit_without_run_id_still_checks
+    command: "python3 -m pytest -q tests/agent_policies/test_policy_block.py::test_audit_without_run_id_still_checks"
+    test_paths:
+      - "tests/agent_policies/test_policy_block.py"
+    exit_code: 0
+    log_path: "logs/137/test_audit_without_run_id_still_checks.log"
+  test_emit_failure_keeps_hook_action:
+    id: test_emit_failure_keeps_hook_action
+    command: "python3 -m pytest -q tests/agent_policies/test_policy_block.py::test_emit_failure_keeps_hook_action"
+    test_paths:
+      - "tests/agent_policies/test_policy_block.py"
+    exit_code: 0
+    log_path: "logs/137/test_emit_failure_keeps_hook_action.log"
+  test_entrega_without_run_id_scorecard_ok:
+    id: test_entrega_without_run_id_scorecard_ok
+    command: "python3 -m pytest -q tests/agent_policies/test_policy_block.py::test_entrega_without_run_id_scorecard_ok"
+    test_paths:
+      - "tests/agent_policies/test_policy_block.py"
+    exit_code: 0
+    log_path: "logs/137/test_entrega_without_run_id_scorecard_ok.log"
+  test_policy_block_omits_command_text:
+    id: test_policy_block_omits_command_text
+    command: "python3 -m pytest -q tests/agent_policies/test_policy_block.py::test_policy_block_omits_command_text"
+    test_paths:
+      - "tests/agent_policies/test_policy_block.py"
+    exit_code: 0
+    log_path: "logs/137/test_policy_block_omits_command_text.log"

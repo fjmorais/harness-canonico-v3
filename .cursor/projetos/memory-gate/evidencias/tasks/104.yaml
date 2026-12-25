@@ -1,0 +1,23 @@
+task_id: "104"
+criteria:
+  first-install:
+    id: first-install
+    command: "python3 -m pytest -q tests/memory_gate/test_install_seed.py::test_first_install_copies_seed"
+    test_paths:
+      - "tests/memory_gate/test_install_seed.py"
+    exit_code: 0
+    log_path: "logs/104/first-install.log"
+  reinstall-keep:
+    id: reinstall-keep
+    command: "python3 -m pytest -q tests/memory_gate/test_install_seed.py::test_reinstall_keeps_existing_store"
+    test_paths:
+      - "tests/memory_gate/test_install_seed.py"
+    exit_code: 0
+    log_path: "logs/104/reinstall-keep.log"
+  stack-map:
+    id: stack-map
+    command: "python3 -m pytest -q tests/memory_gate/test_install_seed.py::test_stack_map_foundation_includes_memory_seed"
+    test_paths:
+      - "tests/memory_gate/test_install_seed.py"
+    exit_code: 0
+    log_path: "logs/104/stack-map.log"

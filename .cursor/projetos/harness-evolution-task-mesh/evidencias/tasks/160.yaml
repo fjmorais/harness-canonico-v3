@@ -1,0 +1,9 @@
+task_id: "160"
+criteria:
+  local:
+    id: local
+    command: "python -B -m pytest -p no:cacheprovider -q tests/factory -k 'bad_plan or supervised or replan'"
+    test_paths:
+      - "tests/factory/test_factory.py"
+    exit_code: 0
+    log_path: "logs/160/local.log"

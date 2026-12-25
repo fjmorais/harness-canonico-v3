@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Obra no canônico alinhada ao guia 06 — mapa, install, kernels, fases 0–8, riscos, prompts e paths; pacote descida via /install-harness.">
+<title>Guia de Leitura · Sessão 7 de 8 · Mantenedor do canônico</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* shared.css */
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* guia.css */
+/* Tokens, film-grain e reduced-motion base: styles/shared.css (inlined antes). Não redeclare cores aqui. */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTCAMP DARK FACTORY — READING GUIDE DESIGN SYSTEM
+   tokens → atmosphere → hero → toc → sections → components → responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+::selection{background:var(--purple);color:var(--code-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* ── atmosphere ── */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));z-index:1000;box-shadow:0 0 14px rgba(74,158,255,.55)}
+.atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.18}
+.o1{width:48vw;height:48vw;background:var(--purple);left:-18vw;top:-15vw}
+.o2{width:42vw;height:42vw;background:var(--accent);right:-18vw;top:20vh;opacity:.12}
+.o3{width:36vw;height:36vw;background:var(--gold);left:35vw;bottom:-26vw;opacity:.07}
+.grid{
+ position:absolute;left:50%;bottom:-18%;width:150%;height:55%;
+ transform:translateX(-50%) perspective(1100px) rotateX(65deg);transform-origin:50% 0%;
+ background-image:linear-gradient(rgba(120,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.06) 1px,transparent 1px);
+ background-size:58px 58px;
+ -webkit-mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+ mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+}
+
+/* ── hero ── */
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hero{padding:56px 0 36px;min-height:0;display:block}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+ font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+ background:var(--purple);padding:6px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(167,139,250,.25)
+}
+.tag::before{content:"◆";opacity:.7}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--purple);margin:24px 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(44px,5.8vw,78px);line-height:.94;letter-spacing:-1.5px}
+.hero h1{font-size:clamp(36px,4.6vw,56px);line-height:1.02;letter-spacing:-1px}
+h1 span{color:var(--purple)}
+.lede{font-family:var(--editorial);font-size:clamp(18px,1.85vw,22px);line-height:1.62;color:var(--dim);max-width:62ch;margin-top:20px}
+.lede strong{color:var(--text);font-weight:600}
+.quote{margin-top:28px;padding-left:20px;border-left:2px solid var(--rule)}
+.quote > b{display:block;font-family:var(--editorial);font-size:clamp(17px,1.6vw,20px);font-weight:600;font-style:italic;color:var(--text);line-height:1.5}
+.quote span{font-family:var(--editorial);font-style:normal;color:var(--mute);font-size:15px;line-height:1.55;display:block;margin-top:10px}
+.quote span b{font-family:inherit;font-size:inherit;font-style:inherit;font-weight:600;color:var(--prose)}
+.hero-card,.card,.panel{
+ border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%),var(--surface);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 28px 70px -42px #000;
+}
+.hero-card{padding:22px 24px;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 12px 40px -28px #000}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.hero-card .n{font-family:var(--numeric);font-size:28px;font-weight:700;color:var(--cyan);margin-top:4px}
+.hero-card p{font-family:var(--editorial);font-size:14px;color:var(--dim);margin:6px 0 0;line-height:1.5}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.meta .m{border-left:1px solid var(--rule);padding-left:12px}
+.meta .m:first-child{border-left:0;padding-left:0}
+.meta .mk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute)}
+.meta .mv{font-family:var(--editorial);font-size:14px;color:var(--text);margin-top:4px}
+
+/* ── camadas map (master class — após hero, antes do sumário) ── */
+.camadas-map{
+ padding:8px 0 44px;margin-bottom:4px;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(180deg,rgba(167,139,250,.04),transparent 42%);
+}
+.camadas-map-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.camadas-map-kicker{
+ font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:0 0 8px
+}
+.camadas-map h2{font-size:clamp(28px,3.2vw,42px);line-height:1.05;margin:0 0 10px}
+.camadas-map-tagline{
+ font-family:var(--editorial);font-size:17px;line-height:1.5;color:var(--dim);margin:0 0 18px;max-width:48ch
+}
+.camadas-map-tagline strong{color:var(--text);font-weight:600}
+.orbit-figure{margin:0}
+.orbit-figure svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.orbit-figure--motion.orbit-figure--live .orbit-sun{
+ animation:orbit-sun-pulse 4.2s ease-in-out infinite
+}
+.orbit-figure--motion.orbit-figure--live .orbit-ring--active{
+ animation:orbit-ring-glow 3.6s ease-in-out infinite
+}
+@keyframes orbit-sun-pulse{
+ 0%,100%{filter:drop-shadow(0 0 16px rgba(251,191,36,.45))}
+ 50%{filter:drop-shadow(0 0 22px rgba(251,191,36,.72))}
+}
+@keyframes orbit-ring-glow{
+ 0%,100%{opacity:.88}
+ 50%{opacity:1}
+}
+.orbit-sun{fill:var(--gold);filter:drop-shadow(0 0 16px rgba(251,191,36,.5))}
+.orbit-sun-label{font-family:var(--mono);font-size:10px;fill:var(--text);font-weight:700}
+.orbit-ring{fill:none}
+.orbit-ring--active{filter:drop-shadow(0 0 6px rgba(167,139,250,.35))}
+.orbit-node{opacity:.7}
+.orbit-node--active{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.orbit-node-label{font-family:var(--mono);font-size:10px;font-weight:700;opacity:.85}
+.orbit-active-label{font-family:var(--mono);font-size:12px;font-weight:800;fill:var(--text)}
+.orbit-figure figcaption{
+ font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:12px;line-height:1.45
+}
+.orbit-figure figcaption strong{color:var(--purple)}
+.camadas-legend{
+ list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px
+}
+.camada-leg a{
+ display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+ padding:10px 12px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:inherit;
+ transition:border-color .15s,background .15s
+}
+.camada-leg a:hover{border-color:var(--border);background:var(--surface2)}
+.camada-leg .cl-n{
+ grid-row:1/span 2;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--lc);align-self:center
+}
+.camada-leg .cl-t{font-family:var(--display);font-size:17px;line-height:1.1;color:var(--text)}
+.camada-leg .cl-d{
+ grid-column:2;font-family:var(--editorial);font-size:13px;line-height:1.35;color:var(--mute)
+}
+.camada-leg--active a{
+ border-color:color-mix(in srgb,var(--lc) 55%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,transparent),transparent 70%);
+ box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 40%,transparent)
+}
+.camada-leg--active .cl-t{color:var(--text)}
+
+/* ── toc ── */
+nav.toc{
+ position:sticky;top:14px;z-index:20;margin:0 auto 44px;width:min(1180px,calc(100% - 40px));
+ background:rgba(17,17,20,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;
+ padding:10px;display:flex;gap:7px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)
+}
+nav.toc a{white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--surface3);color:var(--text)}
+
+/* ── sections ── */
+section{scroll-margin-top:80px;padding:54px 0}
+.section-head{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.num{font-family:var(--display);font-size:112px;line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.38)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.8px;margin-top:6px}
+.intro{font-family:var(--editorial);font-size:19px;line-height:1.55;color:var(--dim);max-width:72ch;margin-top:12px}
+.intro strong{color:var(--text);font-weight:600}
+.prose{font-family:var(--editorial);font-size:18px;color:var(--prose);line-height:1.72;max-width:78ch}
+.prose p{margin:0 0 18px}
+.prose strong{color:var(--text);font-weight:600}
+.prose code,.code{
+ font-family:var(--mono);font-size:.84em;color:var(--code-text);background:var(--code);border:1px solid var(--border);padding:2px 6px;border-radius:5px
+}
+
+/* ── components ── */
+.callout{
+ margin:26px 0;border:1px solid color-mix(in srgb,var(--c,var(--purple)) 58%,transparent);border-radius:14px;
+ padding:19px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--purple)) 12%,transparent),rgba(255,255,255,.015))
+}
+.callout .ck{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));margin-bottom:6px}
+.callout .cv{font-family:var(--editorial);font-size:18px;line-height:1.5;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;padding:22px;overflow:hidden}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:var(--c,var(--purple));box-shadow:0 0 18px var(--c,var(--purple))}
+.card .label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));font-weight:800}
+.card h3{font-size:28px;line-height:1.04;margin-top:10px}
+.card p,.card li{font-family:var(--editorial);font-size:15.5px;line-height:1.48;color:var(--dim)}
+.card strong{color:var(--text);font-weight:600}
+.card ul{padding-left:18px;margin:12px 0 0}
+.flow{display:grid;grid-template-columns:repeat(var(--steps,5),1fr);gap:7px;margin:24px 0}
+.pass{padding:14px 10px;border:1px solid var(--border);border-top:2px solid var(--pc,var(--gold));border-radius:10px;background:var(--surface);min-height:125px}
+.pass .pn{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--pc,var(--gold))}
+.pass .pt{font-family:var(--display);font-size:18px;line-height:1;margin-top:8px}
+.pass .pd{font-family:var(--editorial);font-size:11.5px;line-height:1.35;color:var(--dim);margin-top:7px}
+.pass.hot{box-shadow:0 0 28px -16px var(--pc,var(--gold));border-color:color-mix(in srgb,var(--pc,var(--gold)) 55%,transparent)}
+.timeline{border-left:2px solid rgba(167,139,250,.35);padding-left:20px;margin:24px 0}
+.ti{position:relative;padding:0 0 21px 4px}
+.ti::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--purple));box-shadow:0 0 14px var(--tc,var(--purple))}
+.ti .time{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--tc,var(--purple));font-weight:800}
+.ti .title{font-family:var(--display);font-size:24px;line-height:1.1;margin-top:4px}
+.ti .desc{font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:4px}
+.matrix{width:100%;border-collapse:collapse;margin:22px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:13px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute);background:rgba(255,255,255,.025)}
+.matrix td{font-family:var(--editorial);font-size:14.5px;color:var(--dim)}
+.matrix td:first-child{color:var(--text);font-weight:600}
+.rail{display:grid;gap:9px;margin:20px 0}
+.rr{display:grid;grid-template-columns:70px 160px 1fr;gap:15px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rr .rnum{font-family:var(--display);font-size:28px;color:var(--gold)}
+.rr .rname{font-family:var(--display);font-size:22px}
+.rr .rdesc{font-family:var(--editorial);color:var(--dim)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.check-reveal{grid-template-columns:1fr;gap:12px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface)}
+.box{width:24px;height:24px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-family:var(--mono);font-size:12px}
+.chk div:last-child{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.4}
+.chk strong{color:var(--text);font-weight:600}
+details.chk-reveal{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+details.chk-reveal summary{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px 16px;cursor:pointer;list-style:none}
+details.chk-reveal summary::-webkit-details-marker{display:none}
+.chk-toggle{width:28px;height:28px;border:1px solid var(--purple);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:18px;font-weight:700;line-height:1;color:var(--purple);transition:transform .2s ease,background .2s ease}
+details.chk-reveal[open] .chk-toggle{transform:rotate(45deg);background:rgba(167,139,250,.12)}
+.chk-q{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.45}
+.chk-q strong{color:var(--text);font-weight:600}
+.chk-a{padding:0 16px 16px 60px;font-family:var(--editorial);font-size:15px;line-height:1.5;color:var(--dim);border-top:1px solid var(--rule)}
+.chk-a strong{color:var(--text)}
+
+/* ── footer ── */
+.footer{padding:52px 0 80px;border-top:1px solid var(--rule);margin-top:40px}
+.footer .big{font-family:var(--display);font-size:52px;line-height:1;color:var(--text)}
+.footer p{font-family:var(--editorial);color:var(--dim);max-width:70ch}
+.sources{font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--mute);margin-top:24px}
+.sources a,.prose a,.matrix a,.card a{color:var(--cyan)}
+.panel{padding:24px;margin-top:24px}
+.imagine{margin:0 0 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+ border:1px dashed color-mix(in srgb,var(--c,var(--gold)) 50%,transparent);border-radius:16px;padding:18px 20px;
+ background:color-mix(in srgb,var(--c,var(--gold)) 6%,transparent)}
+.imagine .ic{font-family:var(--display);font-size:40px;line-height:.8;color:var(--c,var(--gold))}
+.imagine .il{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:6px}
+.imagine p{margin:0;font-family:var(--editorial);font-size:18.5px;line-height:1.55;color:var(--text);font-style:italic}
+.takeaway{margin-top:28px;padding:16px 20px;border-left:3px solid var(--c,var(--green));background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.takeaway .tl{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--green))}
+.takeaway .tv{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.how div{border-top:2px solid var(--hc,var(--gold));padding-top:8px;font-family:var(--editorial);font-size:14px;color:var(--dim)}
+.how b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--hc,var(--gold))}
+.snip-head{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:22px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.snip-head .snip-lang{font-weight:600;color:var(--cyan);text-transform:none;letter-spacing:.5px}
+pre.snip{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto;margin:0 0 20px;white-space:pre}
+.snip-head+pre.snip{border-top-left-radius:0;border-top-right-radius:0;margin-top:0;border-top-color:transparent}
+figure.fig{margin:28px 0 24px}
+figure.fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:14px;background:var(--code);box-shadow:0 24px 60px -40px #000}
+figure.fig .fig-cap{margin-top:10px;font-family:var(--editorial);font-size:14px;line-height:1.45;color:var(--dim)}
+figure.fig .fig-cap a{color:var(--cyan)}
+figure.fig-embed{margin:28px 0 24px}
+iframe.fig-live{display:block;width:100%;min-height:min(720px,85vh);border:0;border-radius:14px;background:#0f1419;box-shadow:0 24px 60px -40px #000}
+details.beat{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+details.beat summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.beat summary::-webkit-details-marker{display:none}
+details.beat .bn{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold)}
+details.beat .bt{font-family:var(--display);font-size:22px}
+details.beat .why,details.beat .proof,details.beat .fail{margin:0;padding:0 16px 12px;font-family:var(--editorial);color:var(--dim)}
+details.beat pre.cmd{margin:0 16px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre-wrap}
+
+/* ── responsive / print / motion ── */
+@media(max-width:920px){
+ .camadas-map-grid{grid-template-columns:1fr}
+ .hero-grid,.two,.three,.four,.how,.section-head,.check,.imagine{grid-template-columns:1fr}
+ .num{font-size:70px}.flow{grid-template-columns:repeat(3,1fr)}
+ .rr{grid-template-columns:50px 1fr}.rr .rdesc{grid-column:2}
+ .meta{grid-template-columns:1fr}.meta .m{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(max-width:600px){
+ .shell,nav.toc{width:min(100% - 24px,1180px)}
+ .hero{padding-top:60px}.hero-grid{gap:30px}h1{font-size:42px;line-height:1}
+ .flow{grid-template-columns:1fr 1fr}.prose{font-size:17px}
+}
+@media print{
+ .atmo,.progress,nav.toc{display:none!important}
+ body{background:#fff;color:#111}.hero,.card,.panel,.chk,.pass{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .orbit-figure--motion.orbit-figure--live .orbit-sun,
+ .orbit-figure--motion.orbit-figure--live .orbit-ring--active{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="atmo" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="tag">Guia de leitura · Sessão 7</span>
+      <div class="eyebrow">Obra no canônico</div>
+      <h1>Passo a passo<br><span>para evoluir o harness.</span></h1>
+      <p class="lede">**Resumo do <a href="../html-leitura/06-como-aproximar.html">guia 06 — Como aproximar</a>:<strong> hoje o harness </strong>orienta<strong> (agents, handoff, evidence, revisor), mas </strong>não trava na máquina<strong> como o trio Converge+Seamwise+Task-Spec — falta condutor tipo <code>pre</code>, consensus antes do build, </strong>selo<strong> distinto de pytest, plano amarrado antes de tasks. A meta é </strong>reimplementar esse rigor<strong> em kernels Python no </strong><code>agent-harness-canonico-v2</code><strong> e levar ao seu app via </strong><code>/install-harness</code><strong>, </strong>sem<strong> instalar Converge/Seamwise/Task-Spec no filho. </strong>Recomendamos<strong> a leitura </strong>completa<strong> do guia 06; </strong>este guia 07<strong> é só a </strong>execução** (mapa, install, código, SDD linha a linha).</p>
+      <div class="quote">
+        <b>“CLI arbitra; skills roteiam; uma dona por decisão.”</b>
+        <span><a href="../html-leitura/06-como-aproximar.html">Guia 06</a> explica papéis, lacunas e mapa. <b>Sessão 07 deste HTML</b> = SDD completo (grill-me incluso) · linhas 1–18 · entregas técnicas 0–8 só nas tasks de build.</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="k">tempo de leitura estimado</div>
+      <div class="n" id="readtime">≈ 10 min</div>
+      <p>Sessão <strong>07</strong> (deste HTML) = prompts e comandos Cursor · ADR e kernels ficam no <strong>canônico</strong> · o <strong>filho</strong> só recebe o install.</p>
+      <div class="meta">
+        <div class="m"><div class="mk">Papel</div><div class="mv">Mantenedor do canônico</div></div>
+        <div class="m"><div class="mk">Lentes</div><div class="mv">kernels, stack_map, install</div></div>
+        <div class="m"><div class="mk">Limite</div><div class="mv">SDD no framework; validar em app exemplo após install.</div></div>
+      </div>
+      <div class="how">
+        <div style="--hc:var(--purple)"><b>06</b>Diagnóstico já lido</div>
+        <div style="--hc:var(--accent)"><b>02</b>Mapa lacuna → entrega</div>
+        <div style="--hc:var(--cyan)"><b>03</b>Install foundation + descent</div>
+        <div style="--hc:var(--gold)"><b>04</b>Uma pergunta por kernel</div>
+        <div style="--hc:var(--green)"><b>05</b>Fases 0–8</div>
+        <div style="--hc:var(--accent)"><b>07</b>Passo a passo didático no Cursor</div>
+        <div style="--hc:var(--red)"><b>06</b>Armadilhas</div>
+        <div style="--hc:var(--silver)"><b>08–09</b>Disco e síntese</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sumário">
+  <a href="#meta">01 · Sua meta</a>
+  <a href="#mapa">02 · Mapa de implementação</a>
+  <a href="#instalador">03 · O install propaga</a>
+  <a href="#kernels">04 · Kernels ortogonais</a>
+  <a href="#fases">05 · Fases 0–8</a>
+  <a href="#riscos">06 · Armadilhas na obra</a>
+  <a href="#prompts">07 · SDD no Cursor — linha a linha</a>
+  <a href="#disco">08 · No disco</a>
+  <a href="#revisao">09 · Síntese</a>
+</nav>
+
+<main>
+
+<section id="meta">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">Uma linha</div>
+      <h2>Obra no canônico — kit no filho.</h2>
+      <p class="intro"><strong>Não</strong> instale o trio no app. <strong>Sim</strong> implemente o <strong>mesmo comportamento</strong> com kernels Python, contratos YAML e wiring — copiados pelo install.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Você fabrica o kit na planta (canônico) e entrega montado no apartamento (filho). A usina de energia não vai para dentro do quarto.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Canônico</b> evolui; <b>filho</b> recebe foundation <b>+</b> pacote descida. <b><code>descent_gate</code></b> substitui <code>cvg next/pre</code> — <b>sem</b> bin Converge no PATH do app.</p>
+    <p><b>Três provas no filho:</b> evidence-gate (execução) · authorization-gate (pré-build) · accept + revisor (entrega). Eval-gate continua no <b>ship</b> do framework.</p>
+  </div>
+  <div class="four">
+    <article class="card" style="--c:var(--purple)"><div class="label">Destino install</div><h3>App ou pipeline</h3><p>Nunca repos Converge/Seamwise/Task-Spec</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Copiar</div><h3>Comportamento</h3><p>Não colar código-fonte do trio no stack_map</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">CLI</div><h3>Arbitra</h3><p>Skills roteiam; kernel responde sim/não</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Prova</div><h3>Filho</h3><p>Pular consensus ou selo <strong>falha</strong> na máquina</p></article>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Branch sugerida <b><code>feat/descent-native-install</code></b>, slug SDD <b><code>descent-native-install</code></b>. Antifraude no bootcamp = <b>referência</b> de comportamento; implementação = <b>100% harness</b>.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv"><strong>Referência trio · código no canônico · filho via install.</strong></div></div>
+</div>
+</section>
+
+<section id="mapa">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">Diagnóstico → código</div>
+      <h2>Cada lacuna vira uma peça no canônico.</h2>
+      <p class="intro">No <a href="../html-leitura/06-como-aproximar.html">guia 06, sessão 03 — O que falta hoje</a>, <strong>lacuna</strong> significa: o chat <strong>explica</strong> a ordem, mas o terminal <strong>não impede</strong> pular fase ou confundir teste verde com autorização. A tabela abaixo liga <strong>cada lacuna</strong> ao <strong>módulo que você vai codificar</strong> aqui no guia 07.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Lista de compras da reforma: item da planta vira caixa numerada na obra — sem duplicar a planta inteira em cada cômodo.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Implementar <b>no framework</b>; validar <b>copiando</b> install para app de exemplo. Detalhe de fases na sessão <b>05</b>; prompts na <b>07</b>.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Lacuna (guia 06 sessão 03)</th><th>Entregar no canônico</th><th>Fase técnica</th></tr></thead>
+    <tbody>
+      <tr><td>Condutor</td><td>descent_gate + <code>/descent-next</code></td><td>2</td></tr>
+      <tr><td>Barreira</td><td>consensus receipt fail-closed</td><td>3</td></tr>
+      <tr><td>Plano</td><td>compose/ + plan-review</td><td>3</td></tr>
+      <tr><td>Selo</td><td>authorization_gate</td><td>4</td></tr>
+      <tr><td>Accept</td><td>accept record + harness-build</td><td>4</td></tr>
+      <tr><td>Workspace</td><td>template descent no install</td><td>1</td></tr>
+      <tr><td>Propagação</td><td>stack_map categoria descent</td><td>5–7</td></tr>
+    </tbody>
+  </table>
+  <div class="rail">
+    <div class="rr"><div class="rnum">1</div><div class="rname">Sessão 02 deste guia</div><div class="rdesc">Mapa (você está aqui)</div></div>
+    <div class="rr"><div class="rnum">2</div><div class="rname">Fase 0</div><div class="rdesc">ADR autoridade nativa</div></div>
+    <div class="rr"><div class="rnum">3</div><div class="rname">Fases 1–4</div><div class="rdesc">workspace · gate · plano · selo</div></div>
+    <div class="rr"><div class="rnum">4</div><div class="rname">Fases 5–7</div><div class="rdesc">stack_map · wiring · teste install</div></div>
+    <div class="rr"><div class="rnum">5</div><div class="rname">Fase 8</div><div class="rdesc">example app + ship canônico</div></div>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Alinhado ao <a href="../html-leitura/06-como-aproximar.html">guia 06, sessão 02 — Papéis</a>: <b>sequenciar</b> → <code>descent_gate</code> · <b>decompor</b> → compose/plan-review · <b>selar</b> → <code>authorization_gate</code> · <b>aceitar</b> → accept record — <b>nunca</b> dois verbos no mesmo kernel.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv"><strong>Sessão 02 = o que construir · sessão 05 = calendário das fases 0–8 · sessão 07 = o que digitar no Cursor.</strong></div></div>
+</div>
+</section>
+
+<section id="instalador">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Um comando, dois blocos</div>
+      <h2><code>/install-harness</code> equipa o app filho — sem trio no PATH.</h2>
+      <p class="intro">Como no <a href="../html-leitura/06-como-aproximar.html">guia 06, sessão 05 — Um install · módulos separados</a>: o mantenedor roda <strong>só</strong> <code>./install-harness</code> no <strong>projeto de trabalho</strong> (API, pipeline). O plano mostra <strong>foundation</strong> (já existe) <strong>+ pacote descida</strong> (o que você está construindo agora) — <strong>autoridades separadas</strong>, <strong>uma</strong> experiência de install.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Um portal matricula cursos diferentes. Uma entrada não funde três disciplinas numa aula só.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Bloco 1 — foundation (hoje):</b> agents, skills, rules, seeds <code>.harness/</code>, hooks, <code>/validar</code>.</p>
+    <p><b>Bloco 2 — pacote descida (a shippar):</b> contrato workspace, template <code>projetos/{slug}/descent/</code>, kernels descent + authorization, skills <code>/descent-next</code> e plan-review.</p>
+    <p><b><code>stack_map.json</code>:</b> categoria <b><code>descent</code></b> opt-in; humano confirma plano; reinstall KEEP seeds.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Conceito trio</th><th>No filho (nativo)</th><th>Onde editar (canônico)</th></tr></thead>
+    <tbody>
+      <tr><td>Sequência</td><td>descent_gate + CHECK_*</td><td>config/descent_gate/</td></tr>
+      <tr><td>Decomposição</td><td>compose/ + plan-review</td><td>templates + skills</td></tr>
+      <tr><td>Contrato task</td><td>authorization_gate + accept</td><td>config/authorization_gate/</td></tr>
+      <tr><td>Memória / contexto</td><td>memory-gate, context-builder</td><td>já foundation</td></tr>
+      <tr><td>Obs / freio</td><td>fluxo-events, agent-policies</td><td>já foundation</td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p><strong>Na planta.</strong> <code>/install-harness</code> em <b><code>meu-app/</code></b> grava <code>.claude/</code> + <code>.cursor/</code> + descent template — <b>não</b> no repo converge.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv"><strong>Install une a experiência; não une as autoridades.</strong></div></div>
+</div>
+</section>
+
+<section id="kernels">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Uma pergunta por peça</div>
+      <h2>Não misture selo, evidence e painel live.</h2>
+      <p class="intro">Mesma regra do <a href="../html-leitura/06-como-aproximar.html">guia 06, sessão 06 — Ordem e kernels existentes</a>: cada peça responde <strong>uma</strong> pergunta (ex.: “posso executar <strong>esta</strong> task?” ≠ “os testes passaram?”). Antes de mergear <strong>entregas técnicas 2–4</strong> (condutor, plano, selo) deste guia, <strong>releia esta sessão 04</strong>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Cada fechadura abre uma porta. A chave que abre tudo anula o propósito das fechaduras.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Foundation</b> não vira condutor. <b>Evidence</b> não vira selo. <b>fluxo-events</b> só observa — nunca substitui CHECK.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Peça</th><th>Pergunta</th><th>Papel na obra</th></tr></thead>
+    <tbody>
+      <tr><td>descent_gate</td><td>Fase anterior fechou no disco?</td><td>Condutor nativo</td></tr>
+      <tr><td>context_builder</td><td>Handoff existe?</td><td>Complementa — não substitui pre</td></tr>
+      <tr><td>compose + plan-review</td><td>Plano revisado antes de tasks?</td><td>Decomposição</td></tr>
+      <tr><td>authorization_gate</td><td>Humano autorizou <strong>esta</strong> task?</td><td>Selo pré-build</td></tr>
+      <tr><td>evidence-gate</td><td>Critérios de aceite provados?</td><td><strong>Depois</strong> da execução</td></tr>
+      <tr><td>adversarial-judge</td><td>Plano contestado?</td><td>Fail-closed na trilha descida</td></tr>
+      <tr><td>fluxo-events</td><td>O que rodou?</td><td>Telemetria — não gate</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <article class="card" style="--c:var(--purple)"><div class="label">Pacote descida</div><h3>Sequência + plano + selo + accept</h3><ul><li>Disciplina do trio</li></ul></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Foundation</div><h3>Contexto + evidence + freio + live</h3><ul><li><strong>Não misturar</strong> papéis</li></ul></article>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Erro clássico: “já temos evidence, não precisa de selo” — volta ao problema do guia 06 sessão 03: <b>pytest verde não substitui carimbo de autorização</b> antes do build.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv"><strong>Uma pergunta por kernel · armadilhas detalhadas na sessão 06 (Armadilhas) deste guia 07.</strong></div></div>
+</div>
+</section>
+
+<section id="fases">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Tabela + fluxo</div>
+      <h2>Do ADR ao filho equipado.</h2>
+      <p class="intro"><strong>Única</strong> visão das fases — detalhe operacional nos <strong>prompts (sessão 07)</strong> e <strong>paths (sessão 08)</strong>. Não pule número.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--green)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Cronograma de obra em uma parede: o pedreiro vê a semana inteira, não dez folhas soltas repetindo a mesma regra de segurança.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>0</b> governança · <b>1</b> workspace · <b>2</b> condutor · <b>3</b> barreira+plano · <b>4</b> selo+accept · <b>5–7</b> install+wiring · <b>8</b> qualificar no filho. Passos <b>1–5</b> = mecanismos no canônico; <b>6–7</b> = empacotar; <b>8</b> = dogfood.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Fase</th><th>Entregável</th><th>CHECK / gate (nativo)</th></tr></thead>
+    <tbody>
+      <tr><td>0 Decidir</td><td>ADR + PRD filho sem Converge</td><td>—</td></tr>
+      <tr><td>1 Workspace</td><td>descent-workspace.yaml + template install</td><td>scaffold no dry-run</td></tr>
+      <tr><td>2 Condutor</td><td>config/descent_gate/ + <code>/descent-next</code></td><td>PRE + CHECK por fase SDD</td></tr>
+      <tr><td>3 Plano</td><td>consensus/receipt + compose/plan</td><td>CHECK_PLAN + CHECK_CONSENSUS</td></tr>
+      <tr><td>4 Selo</td><td>authorization_gate stamp + accept</td><td>CHECK_TASK_STAMP</td></tr>
+      <tr><td>5–7 Install</td><td>stack_map descent + wiring agents</td><td>teste install temp</td></tr>
+      <tr><td>8 Qualificar</td><td>example app + eval_golden</td><td>pre/stamp bloqueiam no filho</td></tr>
+    </tbody>
+  </table>
+  <div class="flow" style="--steps:7">
+    <div class="pass hot" style="--pc:var(--purple)"><div class="pn">0</div><div class="pt">Decidir</div><div class="pd">ADR autoridade nativa</div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">1</div><div class="pt">Workspace</div><div class="pd">template descent</div></div>
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">2</div><div class="pt">Condutor</div><div class="pd">descent_gate</div></div>
+    <div class="pass" style="--pc:var(--green)"><div class="pn">3</div><div class="pt">Plano</div><div class="pd">consensus + compose</div></div>
+    <div class="pass" style="--pc:var(--red)"><div class="pn">4</div><div class="pt">Selo</div><div class="pd">authorization + accept</div></div>
+    <div class="pass" style="--pc:var(--silver)"><div class="pn">5–7</div><div class="pt">Install</div><div class="pd">stack_map + wiring</div></div>
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">8</div><div class="pt">Qualificar</div><div class="pd">example + ship</div></div>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Fase SDD</th><th>Inspiração Converge</th><th>Gate harness</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>Capture</td><td>CHECK_IDEA</td></tr>
+      <tr><td>1</td><td>Intent</td><td>CHECK_GRILL</td></tr>
+      <tr><td>2a</td><td>Structure</td><td>CHECK_ADR</td></tr>
+      <tr><td>2b</td><td>Plans</td><td>CHECK_PLAN</td></tr>
+      <tr><td>2c</td><td>Consensus</td><td>CHECK_CONSENSUS</td></tr>
+      <tr><td>3</td><td>Build</td><td>CHECK_TASK_STAMP</td></tr>
+      <tr><td>4</td><td>Ship</td><td>CHECK_SHIP</td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p><strong>Na planta.</strong> <b>MVP:</b> fases <b>0–5 + 8</b> no canônico; primeiro install real em repo interno. Tasks materializadas com <b><code>signed_off: false</code></b> até stamp.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv"><strong>Fases = uma tabela + um fluxo — prompts desdobram na sessão 07.</strong></div></div>
+</div>
+</section>
+
+<section id="riscos">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">06</div>
+    <div>
+      <div class="kicker" style="color:var(--red)">Tabela + par</div>
+      <h2>Atalhos que enfraquecem o método.</h2>
+      <p class="intro">Checklist alinhado ao <a href="../html-leitura/06-como-aproximar.html">guia 06, sessão 07 — Erros ao evoluir</a>. Na revisão de PR: se o diff <strong>mistura verbos</strong> (planejar + selar no mesmo script), pare.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--red)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Formulário único “aprovo tudo” substitui quatro assinaturas — rápido e inauditável.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Implementar <b>nativo</b> não é renomear README — é manter decisões <b>separadas</b> com exit code.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Armadilha</th><th>Sintoma</th><th>Em vez disso</th></tr></thead>
+    <tbody>
+      <tr><td>Dois papéis num script</td><td>Plano e build no mesmo comando</td><td>compose · consensus · stamp — passos distintos</td></tr>
+      <tr><td>Regra só no agent</td><td>“Não pule fase” no markdown</td><td>pre exit 1 + hook fase ativa</td></tr>
+      <tr><td>live.html vira gate</td><td>“Vi no painel, pode seguir”</td><td>CHECK no terminal</td></tr>
+      <tr><td>Pytest vira selo</td><td>Merge antes de stamp</td><td>authorization antes · evidence depois</td></tr>
+      <tr><td>Vendor trio</td><td>Install puxa bins Seamwise</td><td>Só Python/YAML harness</td></tr>
+      <tr><td>Super-CLI</td><td>harness-go faz tudo</td><td>Um kernel por pergunta (sessão 04)</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <article class="card" style="--c:var(--red)"><div class="label">Alerta</div><h3>Sinais ruins</h3><ul><li>Gate universal ou modo turbo</li><li>Integração completa sem recibo</li></ul></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Saudável</div><h3>Perguntas certas</h3><ul><li>Quem sequenciou?</li><li>Quem selou?</li><li>Onde está o recibo?</li></ul></article>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Converge <b>rejeita</b> motor que despacha o que só deveria decompor — mesmo critério na revisão do canônico.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--red)"><div class="tl">Leve daqui</div><div class="tv"><strong>Atalho que só existe no chat devolve o harness ao “orientado por texto” — o que o guia 06 sessão 03 chama de lacuna.</strong></div></div>
+</div>
+</section>
+
+<section id="prompts">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">07</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">Prompts prontos</div>
+      <h2>O que digitar em cada etapa (SDD completo).</h2>
+      <p class="intro">Siga <strong>Linha 1 → 18</strong> sem pular. <strong>SDD do harness</strong> = Brainstorm (0) · Define (1) · Design (2) · Build (3) · Ship (4) — ver <code>.claude/projetos/README.md</code>. <strong>Entregas técnicas 0–8</strong> (sessão <strong>05</strong> deste guia) entram <strong>só</strong> na Define (0) e no Build (1–8). <strong>Inclui <code>/grill-me</code>.</strong> Não cole todos os briefs no <code>/novo-projeto</code>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>O SDD é uma fila de balcão: brainstorm → <strong>grill</strong> → define → design → tasks → build → ship. Você não pula o grill porque “já sabe o que quer”; ele vira <code>01-grill.md</code> e alimenta o PRD. Só depois do <code>/to-tasks</code> você martela código — <strong>uma task por vez</strong>.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Repositório:</b> você está <b>dentro</b> do <code>agent-harness-canonico-v2</code> (evolui o <b>framework</b>). <b>Exceção importante:</b> <b>não</b> use <code>/harness-architect</code> para montar <code>.claude/</code> de app filho — o entregável é <b><code>config/</code></b>, <b><code>stack_map</code></b>, skills e testes. Registre o plano em <code>03-harness.md</code> como “evolução canônica — pacote descent”.</p>
+    <p><b>Grill-me faz parte do SDD:</b> após <code>/novo-projeto</code>, rode <b><code>/grill-me</code></b> (skill) para stress-test; depois <b><code>harness-define</code></b> ou <b><code>/novo-projeto salvar-grill</code></b> grava <code>01-grill.md</code>.</p>
+    <p><b>Briefs técnicos (Entrega 0–8):</b> copie <b>somente na linha indicada</b> — Entrega <b>0</b> nas linhas SDD Define/Design; Entregas <b>1–8</b> dentro de <b><code>harness-build</code></b> (uma por task). <b>Nunca</b> cole todos no <code>/novo-projeto</code>.</p>
+  </div>
+  <div class="flow" style="--steps:5">
+    <div class="pass hot" style="--pc:var(--purple)"><div class="pn">SDD0</div><div class="pt">Brainstorm</div><div class="pd">novo-projeto · grill-me · define</div></div>
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">SDD1</div><div class="pt">Design</div><div class="pd">harness-design · to-prd · ADR</div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">SDD2</div><div class="pt">Tasks</div><div class="pd">to-tasks · salvar-tasks</div></div>
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">SDD3</div><div class="pt">Build</div><div class="pd">harness-build task 01 a 08 · validar</div></div>
+    <div class="pass" style="--pc:var(--green)"><div class="pn">SDD4</div><div class="pt">Ship</div><div class="pd">harness-ship · install-harness no app</div></div>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Linha</th><th>Fase SDD</th><th>Digite ou invoque no Cursor</th><th>Entrega técnica</th><th>Artefato no disco</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>(git)</td><td><code>/nova-branch</code> → nome feat/descent-native-install</td><td>—</td><td>branch de trabalho</td></tr>
+      <tr><td>2</td><td>0 Brainstorm</td><td><code>/novo-projeto</code> + texto <strong>Linha 2</strong> abaixo</td><td>—</td><td><code>.claude/projetos/descent-native-install/00-ideia.md</code></td></tr>
+      <tr><td>3</td><td>0 Brainstorm</td><td><code>/grill-me</code> ou skill <code>@grill-me</code> — stress-test do pacote descent</td><td>—</td><td>conversa (Q&amp;A)</td></tr>
+      <tr><td>4</td><td>1 Define</td><td><code>harness-define</code> <strong>ou</strong> <code>/novo-projeto salvar-grill</code></td><td>—</td><td><code>01-grill.md</code></td></tr>
+      <tr><td>5</td><td>1 Define</td><td><code>harness-define</code> + skill <code>new-adr</code> se quiser · cole <strong>Entrega 0</strong></td><td>Entrega <strong>0</strong> Governança</td><td><code>docs/adr/</code> + lista CHECK_* (sem kernel ainda)</td></tr>
+      <tr><td>6</td><td>2 Design</td><td><code>@harness-design</code> + texto <strong>Linha 6</strong> (sem harness-architect)</td><td>—</td><td>instrução registrada</td></tr>
+      <tr><td>7</td><td>2 Design</td><td><code>/to-prd</code> (via design ou skill <code>@to-prd</code>)</td><td>—</td><td><code>PRD.md</code> na raiz do repo</td></tr>
+      <tr><td>8</td><td>2 Design</td><td><code>/novo-projeto salvar-prd</code></td><td>—</td><td><code>02-prd.md</code> no slug</td></tr>
+      <tr><td>9</td><td>2 Design</td><td><code>adversarial-judge</code> opcional — contestar PRD</td><td>—</td><td>registro consultivo</td></tr>
+      <tr><td>10</td><td>2 Design</td><td>Escreva <code>03-harness.md</code>: plano config/ + stack_map (não .claude filho)</td><td>—</td><td><code>03-harness.md</code></td></tr>
+      <tr><td>11</td><td>3 Build prep</td><td><code>/to-tasks</code> + texto <strong>Linha 11</strong></td><td>mapeia Entregas <strong>1–8</strong></td><td><code>tasks/descent-native-install/01-…</code> … <code>08-…</code></td></tr>
+      <tr><td>12</td><td>3 Build prep</td><td><code>/novo-projeto salvar-tasks</code></td><td>—</td><td><code>04-tasks-index.md</code></td></tr>
+      <tr><td>13</td><td>3 Build</td><td><code>@tasks/.../01-….md</code> + <code>@harness-build</code> + <strong>Entrega 1</strong></td><td>Entrega <strong>1</strong> Workspace</td><td>YAML + template install</td></tr>
+      <tr><td>14</td><td>3 Build</td><td>task <strong>02</strong> + build + <strong>Entrega 2</strong> · <code>/validar</code> + evidence</td><td>Entrega <strong>2</strong> Condutor</td><td><code>config/descent_gate/</code></td></tr>
+      <tr><td>15</td><td>3 Build</td><td>task <strong>03</strong> + build + <strong>Entrega 3</strong> · gates</td><td>Entrega <strong>3</strong> Plano</td><td>consensus + compose schema</td></tr>
+      <tr><td>16</td><td>3 Build</td><td>task <strong>04</strong> + build + <strong>Entrega 4</strong></td><td>Entrega <strong>4</strong> Selo</td><td><code>authorization_gate/</code></td></tr>
+      <tr><td>17</td><td>3 Build</td><td>tasks <strong>05–07</strong> + brief <strong>Entrega 5–8</strong> (fatias)</td><td>Entregas <strong>5–7</strong> Install</td><td>stack_map · wiring · tests/install</td></tr>
+      <tr><td>18</td><td>4 Ship</td><td>task <strong>08</strong> + <code>@harness-ship</code> · <code>/novo-projeto shippar</code> · <code>./install-harness</code> app</td><td>Entrega <strong>8</strong> Qualificar</td><td>filho com descent/ · ship canônico</td></tr>
+    </tbody>
+  </table>
+  <table class="matrix">
+    <thead><tr><th>Linha</th><th>Passo a passo (você)</th><th>Invocação</th><th>Terminou quando</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Confirme que está no repo canônico</td><td><code>/nova-branch</code> → <code>feat/descent-native-install</code></td><td>Branch ativa · working tree ok</td></tr>
+      <tr><td>2</td><td>Inicie slug SDD</td><td><code>/novo-projeto</code> + prompt <strong>Linha 2</strong></td><td>Existe <code>00-ideia.md</code> e STATUS.md</td></tr>
+      <tr><td>3</td><td>Stress-test do plano</td><td><code>/grill-me</code> + prompt <strong>Linha 3</strong></td><td>Q&amp;A cobre riscos e papéis</td></tr>
+      <tr><td>4</td><td>Grave grill estruturado</td><td><code>harness-define</code> ou <code>/novo-projeto salvar-grill</code></td><td>Existe <code>01-grill.md</code></td></tr>
+      <tr><td>5</td><td>ADR sem código</td><td><code>harness-define</code> ou <code>new-adr</code> + <strong>Entrega 0</strong></td><td>ADR em docs/adr/ · CHECK_* listados</td></tr>
+      <tr><td>6</td><td>PRD sem architect filho</td><td><code>@harness-design</code> + prompt <strong>Linha 6</strong></td><td>Plano explícito: só canônico</td></tr>
+      <tr><td>7</td><td>Gere PRD</td><td><code>/to-prd</code> ou via design</td><td><code>PRD.md</code> na raiz</td></tr>
+      <tr><td>8</td><td>Checkpoint PRD no slug</td><td><code>/novo-projeto salvar-prd</code></td><td><code>02-prd.md</code> no projeto</td></tr>
+      <tr><td>9</td><td>Opcional contestar PRD</td><td><code>@adversarial-judge</code></td><td>Registro da contestação</td></tr>
+      <tr><td>10</td><td>Plano de implementação</td><td>Editar <code>03-harness.md</code> (prompt <strong>Linha 10</strong>)</td><td>Lista config/ · stack_map · testes</td></tr>
+      <tr><td>11</td><td>Fatie PRD em 8 tasks</td><td><code>/to-tasks</code> + prompt <strong>Linha 11</strong></td><td><code>tasks/descent-native-install/01-…08-</code></td></tr>
+      <tr><td>12</td><td>Índice de tasks</td><td><code>/novo-projeto salvar-tasks</code></td><td><code>04-tasks-index.md</code></td></tr>
+      <tr><td>13</td><td>Code task 01</td><td><code>@tasks/.../01-….md</code> <code>@harness-build</code> + Entrega 1</td><td><code>/validar</code> · evidence task 01</td></tr>
+      <tr><td>14</td><td>Code task 02</td><td>Mesmo padrão + Entrega 2</td><td>descent_gate pytest fail-closed</td></tr>
+      <tr><td>15</td><td>Code task 03</td><td>Entrega 3</td><td>consensus + CHECK_PLAN</td></tr>
+      <tr><td>16</td><td>Code task 04</td><td>Entrega 4</td><td>authorization_gate</td></tr>
+      <tr><td>17</td><td>Code tasks 05–07</td><td>Entregas 5–7 fatiadas</td><td>stack_map · wiring · test install</td></tr>
+      <tr><td>18</td><td>Fechar + provar</td><td>task 08 · <code>harness-ship</code> · <code>shippar</code> · <code>./install-harness</code></td><td>Filho bloqueia pre/stamp</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <article class="card" style="--c:var(--green)"><div class="label">SDD completo</div><h3>grill-me antes do PRD</h3><ul><li>harness-design sem architect</li><li>build task a task</li></ul></article>
+    <article class="card" style="--c:var(--red)"><div class="label">Confusão comum</div><h3>Pular grill</h3><ul><li>Colar Entregas 0–8 no passo 2</li><li>architect no canônico</li></ul></article>
+  </div>
+  <div class="panel">
+    <div class="kicker" style="color:var(--accent)">Prompts — copie na linha indicada</div>
+  <div class="prose">
+    <p>Use a <strong>tabela “Passo a passo”</strong> acima como checklist. Cada bloco abaixo = <strong>uma</strong> mensagem ou comando — <strong>não</strong> junte várias linhas num único chat.</p>
+  </div>
+  </div>
+  <pre class="snip"># Linha 1 — terminal (comando /nova-branch ou equivalente git)
+Criar branch feat/descent-native-install a partir do tronco atualizado (fetch + ff-only no tronco antes).
+Não commitar direto em main/master.</pre>
+  <pre class="snip"># Linha 2 — chat: primeiro input após /novo-projeto (agent harness-brainstorm)
+Ideia: evoluir o repositório agent-harness-canônico-v2 com pacote descida nativo,
+inspirado no rigor Converge+Seamwise+Task-Spec (guias 06–07 deste sketch), sem instalar o trio no app filho.
+Entregável final: /install-harness num app-example cria pastas descent/ e CLIs nativas (descent_gate, authorization).
+Tipo de projeto: evolução do framework (canônico). Slug: descent-native-install.
+Responda SI assessment e confirme slug.</pre>
+  <pre class="snip"># Linha 3 — chat: /grill-me ou @grill-me (skill)
+Grill este plano de pacote descent no canônico.
+Pergunte: quem sequencia, quem decompõe plano, quem sela task, quem aceita entrega.
+Exigir fail-closed: pular fase ou build sem consensus deve falhar no terminal.
+Separar evidence-gate (depois da execução) de authorization-gate (antes do build).
+Filho nunca instala cvg/seamwise/taskspec.</pre>
+  <pre class="snip"># Linha 4 — chat: harness-define OU comando /novo-projeto salvar-grill
+Estruture o Q&amp;A do grill em 01-grill.md.
+Checklist: problema real, critérios testáveis, riscos de misturar papéis, escopo canônico vs filho.</pre>
+  <pre class="snip"># Linha 5 — Entrega 0 — harness-define ou skill new-adr (AINDA SEM harness-build)
+Registrar ADR: autoridade 100% harness — descent_gate, plan-review, authorization_gate, install propaga ao filho.
+PRD deve exigir: install em app-example equipa descent/ sem Converge no PATH.
+Produzir lista CHECK_* (IDEA, GRILL, ADR, PLAN, CONSENSUS, TASK_STAMP, SHIP) como contrato.
+Proibido: implementar Python em config/descent_gate nesta etapa.</pre>
+  <pre class="snip"># Linha 6 — chat: @harness-design
+Contexto: slug descent-native-install, 01-grill.md e ADR já existem.
+Gere PRD via /to-prd com critérios testáveis de install no filho.
+NÃO invoque /harness-architect — não montamos .claude de app; evoluímos config/ e install-harness.
+Ao final, preparar 03-harness.md listando kernels, contratos YAML e alterações no stack_map.</pre>
+  <pre class="snip"># Linha 7 — normalmente o harness-design dispara; se precisar manualmente:
+/to-prd
+(ou @to-prd com o mesmo contexto do 01-grill.md e do ADR)</pre>
+  <pre class="snip"># Linha 8 — comando após PRD.md gerado na raiz
+/novo-projeto salvar-prd</pre>
+  <pre class="snip"># Linha 10 — editar .claude/projetos/descent-native-install/03-harness.md
+Plano de implementação (canônico):
+- config/contracts/descent-workspace.yaml
+- config/descent_gate/ e config/authorization_gate/
+- templates descent no install
+- stack_map categoria descent
+- tests/install/ e example app-descent-min
+Explicitar: foundation inalterada em papéis; pacote descent aditivo.</pre>
+  <pre class="snip"># Linha 11 — chat: /to-tasks ou skill to-tasks
+Slug: descent-native-install.
+Quebre o PRD em exatamente 8 tasks em tasks/descent-native-install/01- até 08-.
+Mapeamento: 01 workspace · 02 descent_gate · 03 consensus/compose · 04 authorization
+· 05 stack_map · 06 wiring agents · 07 tests install · 08 example+ship.
+Cada task: critérios de aceite testáveis, escopo fechado, referência evidence-gate.</pre>
+  <pre class="snip"># Linha 12 — comando
+/novo-projeto salvar-tasks</pre>
+  <pre class="snip"># Linha 13 — task 01 · Entrega 1 (Workspace)
+@tasks/descent-native-install/01-workspace.md
+@harness-build
+Implemente SOMENTE a task 01. Não altere kernels das entregas 2–8 neste chat.
+Ao concluir: /validar · evidence-gate collect/check desta task · revisor se a DoD pedir.
+Brief (Entrega 1 — Workspace):
+- Criar config/contracts/descent-workspace.yaml (schema fechado, versionado).
+- Template descent/ (compose, consensus, etc.) pronto para COPY no install.
+- Registrar no plano o path no stack_map (implementação da categoria na task 05).
+- Critério: dry-run ou teste de install em diretório temporário cria scaffold descent/ sem erro.</pre>
+  <pre class="snip"># Linha 14 — task 02 · Entrega 2 (Condutor)
+@tasks/descent-native-install/02-descent-gate.md
+@harness-build
+Implemente SOMENTE a task 02. Depende do workspace (Entrega 1) já mergeada.
+Ao concluir: /validar · evidence-gate collect/check · pytest que falha ao pular fase (fail-closed).
+Brief (Entrega 2 — Condutor):
+- Pacote config/descent_gate/: next, pre, CHECK_* alinhados ao contrato YAML.
+- CLI ou módulo python -m config.descent_gate — sem binários Converge no PATH.
+- Skill/command /descent-next (ou equivalente) só roteia; kernel arbitra sim/não.
+- Testes negativos: pre exit ≠ 0 sem handoff/consensus quando aplicável.</pre>
+  <pre class="snip"># Linha 15 — task 03 · Entrega 3 (Barreira e plano)
+@tasks/descent-native-install/03-consensus-compose.md
+@harness-build
+Implemente SOMENTE a task 03. Não misture selo (Entrega 4) neste diff.
+Ao concluir: /validar · evidence-gate · CHECK_CONSENSUS e CHECK_PLAN fail-closed em pytest.
+Brief (Entrega 3 — Barreira e plano):
+- consensus/receipt.yaml no template descent; compose/ + plan-review skill.
+- CHECK_CONSENSUS antes de liberar build; CHECK_PLAN antes de /to-tasks na trilha descida.
+- Wiring consultivo adversarial-judge na trilha; tasks nascem signed_off false até stamp.
+- Documentar diferença: plano revisado ≠ evidence verde.</pre>
+  <pre class="snip"># Linha 16 — task 04 · Entrega 4 (Selo e aceite)
+@tasks/descent-native-install/04-authorization-gate.md
+@harness-build
+Implemente SOMENTE a task 04. authorization_gate é ortogonal a evidence-gate.
+Ao concluir: /validar · evidence-gate · testes provando evidence ≠ stamp ≠ accept.
+Brief (Entrega 4 — Selo e aceite):
+- config/authorization_gate/: stamp (pré-build) + accept (pós-revisor).
+- harness-build wiring: não executar task sem TASK_STAMP válido quando trilha descida ativa.
+- Contrato YAML + CLI stamp/accept; exit codes fail-closed.
+- Pytest: merge/evidence verde sozinho não substitui carimbo.</pre>
+  <pre class="snip"># Linha 17 — task 05 · Entrega 5 (stack_map)
+@tasks/descent-native-install/05-stack-map-descent.md
+@harness-build
+Implemente SOMENTE a task 05.
+Ao concluir: /validar · evidence-gate · teste que install plan lista categoria descent opt-in.
+Brief (Entrega 5 — Install stack_map):
+- Atualizar .claude/skills/install-harness/scripts/stack_map.json: categoria descent.
+- COPY templates + refs kernels; KEEP seeds foundation; reinstall não apaga .harness/ do filho.
+- Documentar no cheatsheet o que o humano confirma no Install Plan.</pre>
+  <pre class="snip"># Linha 17 — task 06 · Entrega 6 (wiring agents)
+@tasks/descent-native-install/06-wiring-agents.md
+@harness-build
+Implemente SOMENTE a task 06. Espelhar .claude → .cursor na mesma sessão.
+Ao concluir: /validar · evidence-gate · agents/commands referenciam /descent-next e gates sem misturar papéis.
+Brief (Entrega 6 — Wiring):
+- Ajustar harness-build / harness-ship / plan-review para trilha descida quando marker ativo.
+- Commands e skills: roteiam; não implementam CHECK no markdown sozinho.
+- Atualizar install-harness SKILL se paths de propagacao mudarem.</pre>
+  <pre class="snip"># Linha 17 — task 07 · Entrega 7 (tests install)
+@tasks/descent-native-install/07-tests-install.md
+@harness-build
+Implemente SOMENTE a task 07.
+Ao concluir: /validar · evidence-gate · pytest tests/install/ verde no canônico.
+Brief (Entrega 7 — Testes install):
+- tests/install/: fixture temp dir, install-harness dry-run ou subprocess controlado.
+- Assert: filho recebe descent/ + módulos config.*_gate importáveis.
+- Sem rede; sem secret real; placeholders only em maps.</pre>
+  <pre class="snip"># Linha 18 — task 08 · Entrega 8 (qualificar + example)
+@tasks/descent-native-install/08-example-ship.md
+@harness-build
+Implemente SOMENTE a task 08 (example app + docs filho + eval_golden se no escopo da task).
+Ao concluir: /validar · evidence-gate · example reproduz bloqueio pre/stamp.
+Brief (Entrega 8 — Qualificar):
+- examples/app-descent-min/ (ou path acordado no PRD): dogfood pós-install.
+- Cheatsheet do filho: ordem descent vs foundation.
+- Preparar ship canônico (não substitui harness-ship abaixo).</pre>
+  <pre class="snip"># Linha 18 — fechamento SDD (após task 08 mergeada)
+@harness-ship
+Fechar fluxo descent-native-install: scorecard, sync-context, eval ship-gate conforme DoD canônico.
+Depois: /novo-projeto shippar
+Terminal: ./install-harness /caminho/app-exemplo
+Provar no filho: python -m config.descent_gate pre --slug … falha sem artefato; stamp idem.</pre>
+  <table class="matrix">
+    <thead><tr><th>Comando ou agent</th><th>Tipo</th><th>Quando (linha)</th></tr></thead>
+    <tbody>
+      <tr><td>/nova-branch</td><td>command</td><td>1</td></tr>
+      <tr><td>/novo-projeto</td><td>command</td><td>2</td></tr>
+      <tr><td>/grill-me</td><td>skill</td><td>3</td></tr>
+      <tr><td>harness-define</td><td>agent</td><td>4–5</td></tr>
+      <tr><td>new-adr</td><td>skill</td><td>5 opcional</td></tr>
+      <tr><td>harness-design</td><td>agent</td><td>6–7</td></tr>
+      <tr><td>/to-prd</td><td>skill</td><td>7</td></tr>
+      <tr><td>/novo-projeto salvar-prd</td><td>command</td><td>8</td></tr>
+      <tr><td>adversarial-judge</td><td>agent</td><td>9 opcional</td></tr>
+      <tr><td>/to-tasks</td><td>skill</td><td>11</td></tr>
+      <tr><td>/novo-projeto salvar-tasks</td><td>command</td><td>12</td></tr>
+      <tr><td>harness-build</td><td>agent</td><td>13–18 (tasks 01–08)</td></tr>
+      <tr><td>/validar</td><td>command</td><td>cada task build</td></tr>
+      <tr><td>harness-ship</td><td>agent</td><td>18</td></tr>
+      <tr><td>/novo-projeto shippar</td><td>command</td><td>18</td></tr>
+      <tr><td>./install-harness</td><td>script</td><td>18 (prova no filho)</td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p><strong>Na planta.</strong> <b>Leitura rápida:</b> você <b>não</b> cola Entregas 0–8 no <code>/novo-projeto</code>. Você <b>percorre o SDD</b>: brainstorm (2) → <b>grill (3–4)</b> → define + ADR Entrega 0 (5) → design + PRD (6–10) → <b>to-tasks (11–12)</b> → <b>build</b> com <b>um prompt por linha 13–18</b> (tasks 01–08) → <b>ship + install</b> no fechamento da linha 18.</p>
+    <p><b><code>STATUS.md</code>:</b> <code>cat .claude/projetos/descent-native-install/STATUS.md</code> — retome na linha que a fase SDD indicar.</p>
+  </div>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">Retomar projeto</div><div class="cv">STATUS.md diz fase 0 → linha 3 grill · fase 1 → linha 6 design · tasks criadas → linha 13 build</div></div>
+  <div class="callout" style="--c:var(--red)"><div class="ck">Não fazer</div><div class="cv">harness-architect neste slug · colar todas Entregas no chat · pular salvar-grill</div></div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv"><strong>SDD 0–4 na ordem · grill-me incluso · Entrega 0 no define · Entregas 1–8 no build · linha 18 no filho.</strong></div></div>
+</div>
+</section>
+
+<section id="disco">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">08</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Hoje vs alvo</div>
+      <h2>Onde editar (canônico) vs rodar (filho).</h2>
+      <p class="intro">Paralelo ao <a href="../html-leitura/06-como-aproximar.html">guia 06, sessão 08 — Onde fica no disco</a>: <strong>canônico</strong> = onde você <strong>escreve</strong> kernels e install; <strong>filho</strong> = onde você <strong>roda</strong> <code>./install-harness</code> e prova bloqueios. Coluna <strong>Path</strong> = editar <strong>antes</strong> de propagar.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Planta da fábrica do kit e planta do apartamento — martelar no endereço certo.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Não crie <code>config/descent_gate/</code> <b>no filho</b> até o kernel existir no <b>canônico</b> e o install copiar refs.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Propriedade</th><th>Harness hoje</th><th>Alvo</th><th>Path canônico</th></tr></thead>
+    <tbody>
+      <tr><td>Sequenciar</td><td>context_builder</td><td>descent_gate</td><td>config/descent_gate/</td></tr>
+      <tr><td>Decompor</td><td>to-tasks</td><td>compose + plan-review</td><td>templates descent/compose/</td></tr>
+      <tr><td>Barreira</td><td>consultivo</td><td>consensus fail-closed</td><td>descent/consensus/receipt.yaml</td></tr>
+      <tr><td>Selar</td><td>evidence critérios</td><td>authorization_gate</td><td>config/authorization_gate/</td></tr>
+      <tr><td>Aceitar</td><td>revisor</td><td>accept record</td><td>wiring harness-build + revisor</td></tr>
+      <tr><td>Propagar</td><td>foundation</td><td>+ descent</td><td>install-harness stack_map.json</td></tr>
+    </tbody>
+  </table>
+  <pre class="snip"># Evoluir (canônico):
+edit config/contracts/descent-workspace.yaml
+edit .claude/skills/install-harness/scripts/stack_map.json
+
+# Provar (filho):
+./install-harness /path/meu-app
+cd /path/meu-app &amp;&amp; python -m config.descent_gate pre --slug meu-projeto --phase 3</pre>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Cross-link: <a href="../html-leitura/06-como-aproximar.html">06 sessão 08</a> · <a href="../html-leitura/04-harness-canonico-v2.html">04 harness</a> · <a href="../../harness-master-class/html/01-orquestracao.html">master class orquestração</a>.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv"><strong>Canônico = código dos gates; filho = produto equipado.</strong></div></div>
+</div>
+</section>
+
+<section id="revisao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">09</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Checagem</div>
+      <h2>Obra alinhada ao guia 06.</h2>
+      <p class="intro">Mesma história: trio = referência; entrega = harness + install no app.</p>
+    </div>
+  </div>
+  <div class="four">
+    <article class="card" style="--c:var(--purple)"><div class="label">Guia 06 sessão 02</div><h3>Papéis</h3><p>Sequenciar · decompor · selar · aceitar — kernels distintos</p></article>
+    <article class="card" style="--c:var(--accent)"><div class="label">Guia 07 sessão 02</div><h3>Mapa</h3><p>Lacuna (guia 06 sessão 03) → entrega no canônico</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Guia 07 sessão 05</div><h3>Fases</h3><p>Entregas técnicas 0–8 em uma visão</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Filho</div><h3>Install</h3><p>foundation + descent — sem trio</p></article>
+  </div>
+  <div class="check check-reveal">
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Este guia instala Converge/Seamwise/Task-Spec no filho?</span>
+      </summary>
+      <div class="chk-a"><strong>Não.</strong> Kernels <strong>nativos</strong> no canônico; <strong><code>/install-harness</code></strong> copia para o app.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">A ordem das sessões segue o guia 06?</span>
+      </summary>
+      <div class="chk-a"><strong>Sim:</strong> neste HTML, sessão 01 meta → 02 mapa (diagnóstico no guia 06 sessões 03–04) → 03 install (guia 06 sessão 05) → 04 kernels (guia 06 sessão 06) → 05 fases 0–8 → 06 armadilhas (guia 06 sessão 07) → 07 prompts SDD → 08 disco (guia 06 sessão 08) → 09 checagem.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Onde estão fases, prompts e paths?</span>
+      </summary>
+      <div class="chk-a"><strong>Sessão 05</strong> = mapa Entregas técnicas 0–8 · <strong>07</strong> = <strong>linhas 1–18 SDD</strong> + textos para colar · <strong>08</strong> = paths no disco.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">O grill-me entra onde?</span>
+      </summary>
+      <div class="chk-a"><strong>Linha 3–4</strong> da sessão <strong>07</strong>: <code>/grill-me</code> depois do <code>/novo-projeto</code>, depois <code>harness-define</code> ou <code>salvar-grill</code> → <code>01-grill.md</code>. <strong>Não</strong> pule se você segue SDD completo.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Onde colo Entrega 0 vs Entregas 1–8?</span>
+      </summary>
+      <div class="chk-a"><strong>Entrega 0</strong> (governança ADR) na <strong>linha 5</strong> — define/new-adr, <strong>sem</strong> harness-build. <strong>Entregas 1–8</strong> nas <strong>linhas 13–17</strong> — uma por task no <strong>harness-build</strong>.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">harness-architect neste projeto?</span>
+      </summary>
+      <div class="chk-a"><strong>Não</strong> — você evolui o <strong>canônico</strong>. Use <strong>harness-design</strong> + <strong>03-harness.md</strong> com plano <code>config/</code> e stack_map (linha 6 e 10).</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Próximo passo se estou zerado?</span>
+      </summary>
+      <div class="chk-a">Linha <strong>1</strong> <code>/nova-branch</code> → linha <strong>2</strong> <code>/novo-projeto</code> → linha <strong>3</strong> <code>/grill-me</code> — sessão <strong>07</strong>.</div>
+    </details>
+  </div>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Retomar diagnóstico</div><div class="cv"><a href="../html-leitura/06-como-aproximar.html">Guia 06 sessão 03</a> se precisar relembrar lacunas</div></div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv"><strong>Canônico evolui; filho receibe o kit — leia o guia 06 para o porquê; use o guia 07 para o como.</strong></div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="shell">
+  <div class="big">Sessão 7 · Implementação</div>
+  <p>Evoluir o canônico; propagar com install; filho com sequenciar · decompor · selar · aceitar nativos — mesmo princípio do trio, sem bins externos.</p>
+  <div class="sources">Sketch comparativo, sessão de arquitetura Dark Factory, leitura de outubro de 2026.</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const WORDS_PER_MINUTE = 210;
+  const bar = document.getElementById('progress');
+  const readtime = document.getElementById('readtime');
+
+  function paintProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  function estimateReadTime() {
+    const words = document.querySelector('main').innerText.trim().split(/\s+/).length;
+    readtime.textContent = '≈ ' + Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min';
+  }
+
+  function initOrbitMotion() {
+    const figure = document.querySelector('.orbit-figure--motion');
+    if (!figure) return;
+    const bodies = figure.querySelectorAll('.orbit-body');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bodies.forEach(function (g) {
+        const x = g.getAttribute('data-x');
+        const y = g.getAttribute('data-y');
+        if (x && y) g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        g.querySelectorAll('animateMotion').forEach(function (node) { node.remove(); });
+      });
+      return;
+    }
+    figure.classList.add('orbit-figure--live');
+  }
+
+  addEventListener('scroll', paintProgress, { passive: true });
+  paintProgress();
+  estimateReadTime();
+  initOrbitMotion();
+})();
+</script>
+</body>
+</html>

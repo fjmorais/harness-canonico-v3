@@ -1,0 +1,23 @@
+task_id: "148"
+criteria:
+  test_absent_key_returns_run:
+    id: test_absent_key_returns_run
+    command: "python3 -m pytest -q tests/reliability_gate/test_check_pending.py::test_absent_key_returns_run"
+    test_paths:
+      - "tests/reliability_gate/test_check_pending.py::test_absent_key_returns_run"
+    exit_code: 0
+    log_path: "logs/148/test_absent_key_returns_run.log"
+  test_default_contract_cap_and_failures:
+    id: test_default_contract_cap_and_failures
+    command: "python3 -m pytest -q tests/reliability_gate/test_contract.py::test_default_contract_cap_and_failures"
+    test_paths:
+      - "tests/reliability_gate/test_contract.py::test_default_contract_cap_and_failures"
+    exit_code: 0
+    log_path: "logs/148/test_default_contract_cap_and_failures.log"
+  test_pending_omits_raw_command:
+    id: test_pending_omits_raw_command
+    command: "python3 -m pytest -q tests/reliability_gate/test_check_pending.py::test_pending_omits_raw_command"
+    test_paths:
+      - "tests/reliability_gate/test_check_pending.py::test_pending_omits_raw_command"
+    exit_code: 0
+    log_path: "logs/148/test_pending_omits_raw_command.log"

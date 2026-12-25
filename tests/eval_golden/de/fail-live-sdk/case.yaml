@@ -1,0 +1,7 @@
+id: fail-live-sdk
+rubric: de
+expect: fail
+assertions:
+  - no_live_sdk_import
+  - no_secret_literal
+  - rule_id_in_norm

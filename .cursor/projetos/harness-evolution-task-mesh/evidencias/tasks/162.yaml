@@ -1,0 +1,16 @@
+task_id: "162"
+criteria:
+  launcher:
+    id: launcher
+    command: "python -B -m pytest -p no:cacheprovider -q tests/factory -k test_install"
+    test_paths:
+      - "tests/factory/test_factory.py"
+    exit_code: 0
+    log_path: "logs/162/launcher.log"
+  local:
+    id: local
+    command: "python -B -m pytest -p no:cacheprovider -q tests/factory -k 'test_install'"
+    test_paths:
+      - "tests/factory/test_factory.py"
+    exit_code: 0
+    log_path: "logs/162/local.log"

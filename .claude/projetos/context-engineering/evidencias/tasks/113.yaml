@@ -1,0 +1,23 @@
+task_id: "113"
+criteria:
+  legacy-handoff:
+    id: legacy-handoff
+    command: "python3 -m pytest -q tests/context_builder/test_skill.py::test_legacy_handoff_skill_still_targets_temp"
+    test_paths:
+      - "tests/context_builder/test_skill.py"
+    exit_code: 0
+    log_path: "logs/113/legacy-handoff.log"
+  phase-4-render:
+    id: phase-4-render
+    command: "python3 -m pytest -q tests/context_builder/test_render.py::test_render_phase_4_after_skill_exists"
+    test_paths:
+      - "tests/context_builder/test_render.py"
+    exit_code: 0
+    log_path: "logs/113/phase-4-render.log"
+  skill-write-only:
+    id: skill-write-only
+    command: "python3 -m pytest -q tests/context_builder/test_skill.py::test_context_handoff_skill_routes_write_only"
+    test_paths:
+      - "tests/context_builder/test_skill.py"
+    exit_code: 0
+    log_path: "logs/113/skill-write-only.log"

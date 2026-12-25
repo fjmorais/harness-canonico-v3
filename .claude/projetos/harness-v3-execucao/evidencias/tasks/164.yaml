@@ -1,0 +1,9 @@
+task_id: "164"
+criteria:
+  local:
+    id: local
+    command: "python -B -m pytest -p no:cacheprovider -q tests/factory -k 'sensitive_egress'"
+    test_paths:
+      - "tests/factory/test_factory.py"
+    exit_code: 0
+    log_path: "logs/164/local.log"

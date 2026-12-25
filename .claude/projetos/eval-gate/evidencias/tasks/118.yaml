@@ -1,0 +1,30 @@
+task_id: "118"
+criteria:
+  report-empty-exits-0:
+    id: report-empty-exits-0
+    command: "python3 -m pytest -q tests/eval_gate/test_cli.py::test_report_empty_suite_exits_0"
+    test_paths:
+      - "tests/eval_gate/test_cli.py::test_report_empty_suite_exits_0"
+    exit_code: 0
+    log_path: "logs/118/report-empty-exits-0.log"
+  run-empty-exits-1:
+    id: run-empty-exits-1
+    command: "python3 -m pytest -q tests/eval_gate/test_cli.py::test_run_empty_suite_exits_1"
+    test_paths:
+      - "tests/eval_gate/test_cli.py::test_run_empty_suite_exits_1"
+    exit_code: 0
+    log_path: "logs/118/run-empty-exits-1.log"
+  run-leaves-fixture:
+    id: run-leaves-fixture
+    command: "python3 -m pytest -q tests/eval_gate/test_cli.py::test_run_leaves_fixture_unchanged"
+    test_paths:
+      - "tests/eval_gate/test_cli.py::test_run_leaves_fixture_unchanged"
+    exit_code: 0
+    log_path: "logs/118/run-leaves-fixture.log"
+  run-report-offline:
+    id: run-report-offline
+    command: "python3 -m pytest -q tests/eval_gate/test_cli.py::test_run_and_report_work_offline"
+    test_paths:
+      - "tests/eval_gate/test_cli.py::test_run_and_report_work_offline"
+    exit_code: 0
+    log_path: "logs/118/run-report-offline.log"

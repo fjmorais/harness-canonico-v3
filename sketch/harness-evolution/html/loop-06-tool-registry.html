@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="De MCP sempre ligado a tool-registry + extras sob demanda.">
+<title>Guia de Leitura · Loop 6 de 7 · Tool-registry</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* shared.css */
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* guia.css */
+/* Tokens, film-grain e reduced-motion base: styles/shared.css (inlined antes). Não redeclare cores aqui. */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTCAMP DARK FACTORY — READING GUIDE DESIGN SYSTEM
+   tokens → atmosphere → hero → toc → sections → components → responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+::selection{background:var(--purple);color:var(--code-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* ── atmosphere ── */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));z-index:1000;box-shadow:0 0 14px rgba(74,158,255,.55)}
+.atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.18}
+.o1{width:48vw;height:48vw;background:var(--purple);left:-18vw;top:-15vw}
+.o2{width:42vw;height:42vw;background:var(--accent);right:-18vw;top:20vh;opacity:.12}
+.o3{width:36vw;height:36vw;background:var(--gold);left:35vw;bottom:-26vw;opacity:.07}
+.grid{
+ position:absolute;left:50%;bottom:-18%;width:150%;height:55%;
+ transform:translateX(-50%) perspective(1100px) rotateX(65deg);transform-origin:50% 0%;
+ background-image:linear-gradient(rgba(120,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.06) 1px,transparent 1px);
+ background-size:58px 58px;
+ -webkit-mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+ mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+}
+
+/* ── hero ── */
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hero{padding:90px 0 52px;min-height:78vh;display:flex;align-items:center}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+ font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+ background:var(--purple);padding:6px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(167,139,250,.25)
+}
+.tag::before{content:"◆";opacity:.7}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--purple);margin:24px 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(56px,8vw,104px);line-height:.88;letter-spacing:-2px}
+h1 span{color:var(--purple)}
+.lede{font-family:var(--editorial);font-size:clamp(20px,2.1vw,27px);line-height:1.45;color:var(--dim);max-width:56ch;margin-top:26px}
+.lede strong{color:var(--text);font-weight:600}
+.quote{margin-top:34px;padding-left:24px;border-left:2px solid var(--purple)}
+.quote b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,48px);font-weight:400;line-height:1.06}
+.quote span{font-family:var(--editorial);font-style:italic;color:var(--dim)}
+.hero-card,.card,.panel{
+ border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%),var(--surface);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 28px 70px -42px #000;
+}
+.hero-card{padding:28px}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.hero-card .n{font-family:var(--numeric);font-size:38px;font-weight:700;color:var(--cyan);margin-top:4px}
+.hero-card p{font-family:var(--editorial);color:var(--dim);margin:4px 0 0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.meta .m{border-left:1px solid var(--rule);padding-left:12px}
+.meta .m:first-child{border-left:0;padding-left:0}
+.meta .mk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute)}
+.meta .mv{font-family:var(--editorial);font-size:14px;color:var(--text);margin-top:4px}
+
+/* ── toc ── */
+nav.toc{
+ position:sticky;top:14px;z-index:20;margin:0 auto 44px;width:min(1180px,calc(100% - 40px));
+ background:rgba(17,17,20,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;
+ padding:10px;display:flex;gap:7px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)
+}
+nav.toc a{white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--surface3);color:var(--text)}
+
+/* ── sections ── */
+section{scroll-margin-top:80px;padding:54px 0}
+.section-head{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.num{font-family:var(--display);font-size:112px;line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.38)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.8px;margin-top:6px}
+.intro{font-family:var(--editorial);font-size:19px;line-height:1.55;color:var(--dim);max-width:72ch;margin-top:12px}
+.intro strong{color:var(--text);font-weight:600}
+.prose{font-family:var(--editorial);font-size:18px;color:var(--prose);line-height:1.72;max-width:78ch}
+.prose p{margin:0 0 18px}
+.prose strong{color:var(--text);font-weight:600}
+.prose code,.code{
+ font-family:var(--mono);font-size:.84em;color:var(--code-text);background:var(--code);border:1px solid var(--border);padding:2px 6px;border-radius:5px
+}
+
+/* ── components ── */
+.callout{
+ margin:26px 0;border:1px solid color-mix(in srgb,var(--c,var(--purple)) 58%,transparent);border-radius:14px;
+ padding:19px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--purple)) 12%,transparent),rgba(255,255,255,.015))
+}
+.callout .ck{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));margin-bottom:6px}
+.callout .cv{font-family:var(--editorial);font-size:18px;line-height:1.5;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;padding:22px;overflow:hidden}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:var(--c,var(--purple));box-shadow:0 0 18px var(--c,var(--purple))}
+.card .label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));font-weight:800}
+.card h3{font-size:28px;line-height:1.04;margin-top:10px}
+.card p,.card li{font-family:var(--editorial);font-size:15.5px;line-height:1.48;color:var(--dim)}
+.card strong{color:var(--text);font-weight:600}
+.card ul{padding-left:18px;margin:12px 0 0}
+.flow{display:grid;grid-template-columns:repeat(var(--steps,5),1fr);gap:7px;margin:24px 0}
+.pass{padding:14px 10px;border:1px solid var(--border);border-top:2px solid var(--pc,var(--gold));border-radius:10px;background:var(--surface);min-height:125px}
+.pass .pn{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--pc,var(--gold))}
+.pass .pt{font-family:var(--display);font-size:18px;line-height:1;margin-top:8px}
+.pass .pd{font-family:var(--editorial);font-size:11.5px;line-height:1.35;color:var(--dim);margin-top:7px}
+.pass.hot{box-shadow:0 0 28px -16px var(--pc,var(--gold));border-color:color-mix(in srgb,var(--pc,var(--gold)) 55%,transparent)}
+.timeline{border-left:2px solid rgba(167,139,250,.35);padding-left:20px;margin:24px 0}
+.ti{position:relative;padding:0 0 21px 4px}
+.ti::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--purple));box-shadow:0 0 14px var(--tc,var(--purple))}
+.ti .time{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--tc,var(--purple));font-weight:800}
+.ti .title{font-family:var(--display);font-size:24px;line-height:1.1;margin-top:4px}
+.ti .desc{font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:4px}
+.matrix{width:100%;border-collapse:collapse;margin:22px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:13px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute);background:rgba(255,255,255,.025)}
+.matrix td{font-family:var(--editorial);font-size:14.5px;color:var(--dim)}
+.matrix td:first-child{color:var(--text);font-weight:600}
+.rail{display:grid;gap:9px;margin:20px 0}
+.rr{display:grid;grid-template-columns:70px 160px 1fr;gap:15px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rr .rnum{font-family:var(--display);font-size:28px;color:var(--gold)}
+.rr .rname{font-family:var(--display);font-size:22px}
+.rr .rdesc{font-family:var(--editorial);color:var(--dim)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface)}
+.box{width:24px;height:24px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-family:var(--mono);font-size:12px}
+.chk div:last-child{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.4}
+.chk strong{color:var(--text);font-weight:600}
+
+/* ── footer ── */
+.footer{padding:52px 0 80px;border-top:1px solid var(--rule);margin-top:40px}
+.footer .big{font-family:var(--display);font-size:52px;line-height:1;color:var(--text)}
+.footer p{font-family:var(--editorial);color:var(--dim);max-width:70ch}
+.sources{font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--mute);margin-top:24px}
+.sources a,.prose a,.matrix a,.card a{color:var(--cyan)}
+.panel{padding:24px;margin-top:24px}
+.imagine{margin:0 0 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+ border:1px dashed color-mix(in srgb,var(--c,var(--gold)) 50%,transparent);border-radius:16px;padding:18px 20px;
+ background:color-mix(in srgb,var(--c,var(--gold)) 6%,transparent)}
+.imagine .ic{font-family:var(--display);font-size:40px;line-height:.8;color:var(--c,var(--gold))}
+.imagine .il{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:6px}
+.imagine p{margin:0;font-family:var(--editorial);font-size:18.5px;line-height:1.55;color:var(--text);font-style:italic}
+.takeaway{margin-top:28px;padding:16px 20px;border-left:3px solid var(--c,var(--green));background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.takeaway .tl{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--green))}
+.takeaway .tv{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.how div{border-top:2px solid var(--hc,var(--gold));padding-top:8px;font-family:var(--editorial);font-size:14px;color:var(--dim)}
+.how b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--hc,var(--gold))}
+pre.snip{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto;margin:20px 0;white-space:pre}
+details.beat{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+details.beat summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.beat summary::-webkit-details-marker{display:none}
+details.beat .bn{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold)}
+details.beat .bt{font-family:var(--display);font-size:22px}
+details.beat .why,details.beat .proof,details.beat .fail{margin:0;padding:0 16px 12px;font-family:var(--editorial);color:var(--dim)}
+details.beat pre.cmd{margin:0 16px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre-wrap}
+
+/* ── responsive / print / motion ── */
+@media(max-width:920px){
+ .hero-grid,.two,.three,.four,.how,.section-head,.check,.imagine{grid-template-columns:1fr}
+ .num{font-size:70px}.flow{grid-template-columns:repeat(3,1fr)}
+ .rr{grid-template-columns:50px 1fr}.rr .rdesc{grid-column:2}
+ .meta{grid-template-columns:1fr}.meta .m{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(max-width:600px){
+ .shell,nav.toc{width:min(100% - 24px,1180px)}
+ .hero{padding-top:60px}.hero-grid{gap:30px}h1{font-size:54px}
+ .flow{grid-template-columns:1fr 1fr}.prose{font-size:17px}
+}
+@media print{
+ .atmo,.progress,nav.toc{display:none!important}
+ body{background:#fff;color:#111}.hero,.card,.panel,.chk,.pass{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="atmo" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="tag">Loop 6 · tool-registry</span>
+      <div class="eyebrow">Anel Tools · P1</div>
+      <h1>Antes a oficina<br><span>com tudo ligado na tomada.</span></h1>
+      <p class="lede"><strong>Partial:</strong> MCPs carregados demais; tools sem contrato único. Loop 6 shipou <strong>dispatcher local</strong> + <code>.mcp.json</code> vazio + <code>extras-apply</code>/<code>clear-phase</code> (ADR 020).</p>
+      <div class="quote">
+        <b>“ok: true não significa que a tool rodou.”</b>
+        <span><b>Forte</b> no quadro out/2026.</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="k">tempo de leitura estimado</div>
+      <div class="n" id="readtime">≈ 10 min</div>
+      <p>Leitura contínua, pensada para revisão depois da aula.</p>
+      <div class="meta">
+        <div class="m"><div class="mk">Papel</div><div class="mv">Ferramentas</div></div>
+        <div class="m"><div class="mk">Lentes</div><div class="mv">Quem liga context7/postgres</div></div>
+        <div class="m"><div class="mk">Limite</div><div class="mv">Registry não sobe processo.</div></div>
+      </div>
+      <div class="how">
+        <div style="--hc:var(--gold)"><b>Imagine</b>o antes</div>
+        <div style="--hc:var(--accent)"><b>Por dentro</b>o loop</div>
+        <div style="--hc:var(--cyan)"><b>Na planta</b>disco + código</div>
+        <div style="--hc:var(--green)"><b>Leve daqui</b>ressalva</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sumário">
+  <a href="#baixa">01 · Classificação baixa</a>
+  <a href="#subida">02 · Como subiu</a>
+  <a href="#disco">03 · No disco</a>
+  <a href="#revisao">04 · Revisão</a>
+</nav>
+
+<main>
+
+<section id="baixa">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker" style="color:var(--red)">Antes do loop</div>
+      <h2>Partial — ruído e portas abertas.</h2>
+      <p class="intro">context7 e postgres vinham ligados; agente via tools fora da fase.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--red)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Oficina com todas as tomadas ocupadas desde o dia anterior — ruído antes de começar o trabalho.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Por que baixo:</b> excesso de integração + validação ad hoc.</p>
+    <p><b>Meta:</b> catálogo v1; <code>dispatch</code> com exits 0/1/2; extras só quando context-builder pede.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Ferramentas <b>forte</b> no quadro; ADR 020 documenta <code>.mcp.json</code> vazio no install.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--red)"><div class="tl">Leve daqui</div><div class="tv">Baixo = ferramenta visível antes de ser necessária.</div></div>
+</div>
+</section>
+
+<section id="subida">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">Antes → depois</div>
+      <h2>Dispatcher + interruptor MCP.</h2>
+      <p class="intro"><strong>Tools</strong> passou de <strong>partial</strong> a <strong>forte</strong> quando o install nasceu com <code>.mcp.json</code> vazio e extras só ligam quando a fase pede — ADR 020.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Quadro de disjuntores: context7 e postgres só sobem quando a receita da fase pede aquele forno.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Antes:</b> MCPs sempre carregados; validação ad hoc de argumentos.</p>
+    <p><b>Depois:</b> catálogo v1 em contrato; <code>dispatch</code> valida schema/teto/escalated sem subir processo; <code>extras-apply</code> / <code>clear-phase</code> no fim da fase.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Loop SDD: contrato tool-registry → engine → tests → install foundation; ortogonal ao context-builder (lista orienta, hook nega fora da fase).</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Antes</th><th>Depois</th><th>Onde ver</th></tr></thead>
+    <tbody>
+      <tr><td>MCP barulho</td><td><code>mcpServers: {}</code> no install</td><td><code>.mcp.json</code></td></tr>
+      <tr><td>Tool sem schema</td><td>exit 1/2 fechados</td><td><code>config/tool_registry/dispatch.py</code></td></tr>
+      <tr><td>Sempre ligado</td><td><code>clear</code> zera extras</td><td><code>config/tool_registry/extras.py</code></td></tr>
+    </tbody>
+  </table>
+  <pre class="snip"># config/tool_registry/extras.py
+def clear(self, dest: Path) -&gt; None:
+    _write(dest, {})</pre>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Lembrete</div><div class="cv">stdout <code>{"ok": true}</code> do dispatch <strong>não</strong> executa a tool — só confere.</div></div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv">Forte = contrato + interruptor + fase no comando de ligar.</div></div>
+</div>
+</section>
+
+<section id="disco">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">O que shipou</div>
+      <h2>Catálogo + interruptor MCP.</h2>
+      <p class="intro">Catálogo MCP: <code>config/tool_registry/mcp_catalog.json</code> (Cursor não lê direto).</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Quadro de disjuntores: só sobe a chave da fase que pediu luz.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <code>dispatch</code> valida schema; <code>extras-apply</code> grava <code>.mcp.json</code>; <code>clear-phase</code> desliga.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Trecho de <code>extras.py</code> abaixo mostra <code>clear</code> voltando ao <code>{}</code> — espelho do ADR 020.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Peça</th><th>Caminho</th></tr></thead>
+    <tbody>
+      <tr><td>Contrato</td><td><code>config/contracts/tool-registry.yaml</code></td></tr>
+      <tr><td>Engine</td><td><code>config/tool_registry/</code> (<code>dispatch</code>, <code>extras-apply</code>, <code>extras-clear</code>)</td></tr>
+      <tr><td>Interruptor IDE</td><td><code>.mcp.json</code> (nasce <code>mcpServers: {}</code>)</td></tr>
+      <tr><td>Cheatsheet</td><td><code>docs/tool-registry-cheatsheet.md</code></td></tr>
+    </tbody>
+  </table>
+  <pre class="snip"># config/tool_registry/extras.py
+def clear(self, dest: Path) -&gt; None:
+    _write(dest, {})</pre>
+  <pre class="snip">python -m config.tool_registry extras-apply --tools context7 --dest .mcp.json</pre>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Classificação hoje</div><div class="cv"><strong>Forte</strong> — integração desliga no <code>clear-phase</code>.</div></div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv">Ferramentas fortes = contrato + interruptor + fase no comando.</div></div>
+</div>
+</section>
+
+<section id="revisao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Checklist</div>
+      <h2>Duas perguntas.</h2>
+      <p class="intro">Conferir vs executar.</p>
+    </div>
+  </div>
+  <div class="check">
+    <div class="chk"><div class="box">✓</div><div>O que stdout <code>{"ok": true}</code> <strong>não</strong> garante.</div></div>
+    <div class="chk"><div class="box">✓</div><div>Onde nasce vazio o <code>.mcp.json</code>.</div></div>
+  </div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv">Registry é recepção, não obra.</div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="shell">
+  <div class="big">Harness evolution · Ferramentas</div>
+  <p>Dispatch confere; Cursor executa.</p>
+  <div class="sources">ADR 011, 020 · config/tool_registry/</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const WORDS_PER_MINUTE = 210;
+  const bar = document.getElementById('progress');
+  const readtime = document.getElementById('readtime');
+
+  function paintProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  function estimateReadTime() {
+    const words = document.querySelector('main').innerText.trim().split(/\s+/).length;
+    readtime.textContent = '≈ ' + Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min';
+  }
+
+  addEventListener('scroll', paintProgress, { passive: true });
+  paintProgress();
+  estimateReadTime();
+})();
+</script>
+</body>
+</html>

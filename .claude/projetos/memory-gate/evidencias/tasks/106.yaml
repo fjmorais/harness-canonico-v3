@@ -1,0 +1,23 @@
+task_id: "106"
+criteria:
+  adr-006:
+    id: adr-006
+    command: "python3 -m pytest -q tests/memory_gate/test_docs.py::test_adr_006_records_scope_and_wonts"
+    test_paths:
+      - "tests/memory_gate/test_docs.py"
+    exit_code: 0
+    log_path: "logs/106/adr-006.log"
+  cheatsheet:
+    id: cheatsheet
+    command: "python3 -m pytest -q tests/memory_gate/test_docs.py::test_cheatsheet_orthogonality_and_procedural_rule"
+    test_paths:
+      - "tests/memory_gate/test_docs.py"
+    exit_code: 0
+    log_path: "logs/106/cheatsheet.log"
+  context-guides:
+    id: context-guides
+    command: "python3 -m pytest -q tests/memory_gate/test_docs.py::test_context_guides_mention_memory_gate"
+    test_paths:
+      - "tests/memory_gate/test_docs.py"
+    exit_code: 0
+    log_path: "logs/106/context-guides.log"

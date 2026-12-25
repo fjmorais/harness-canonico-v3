@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>{{PAGE_TITLE}}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308080a'/%3E%3Cpath d='M16 6l7 10-7 10-7-10z' fill='%234a9eff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+{{STYLES}}
+</style>
+</head>
+<body>
+
+<!-- global living background -->
+<div class="atmosphere" aria-hidden="true">
+  <div class="aurora"><b></b></div>
+  <div class="grid-floor"></div>
+</div>
+
+<!-- navigation chrome -->
+<div class="deck-progress" aria-hidden="true"></div>
+<div class="deck-counter" id="hud" aria-hidden="true">
+  <span class="dc-act" id="dcAct">ABERTURA</span>
+  <span><span class="dc-n" id="n">01</span> / <span id="total">00</span></span>
+  <span class="dc-bar" id="dcBar"></span>
+</div>
+<nav class="deck-tracker" id="tracker" aria-label="Navegação de slides"></nav>
+
+<div class="deck">
+{{SLIDES}}
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const ACCENT = {
+    purple: ['var(--purple)', 'rgba(167,139,250,0.45)'],
+    accent: ['var(--accent)', 'rgba(74,158,255,0.45)'],
+    cyan:   ['var(--cyan)',   'rgba(34,211,238,0.45)'],
+    green:  ['var(--green)',  'rgba(63,185,80,0.45)'],
+    gold:   ['var(--gold)',   'rgba(212,175,55,0.45)'],
+    red:    ['var(--red)',    'rgba(248,81,73,0.45)'],
+    silver: ['var(--silver)', 'rgba(176,190,197,0.40)']
+  };
+
+  const deck = document.querySelector('.deck');
+  const progress = document.querySelector('.deck-progress');
+  const hud = document.getElementById('hud');
+  const dcAct = document.getElementById('dcAct');
+  const dcBar = document.getElementById('dcBar');
+  const counterN = document.getElementById('n');
+  const counterTotal = document.getElementById('total');
+  const tracker = document.getElementById('tracker');
+  const slides = Array.from(deck.querySelectorAll('section.slide'));
+  const total = slides.length;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pad = (v) => String(v).padStart(2, '0');
+  const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
+
+  /* ── HUD: act label + one segment per slide ── */
+  function buildHud() {
+    counterTotal.textContent = pad(total);
+    counterN.textContent = pad(total ? 1 : 0);
+    slides.forEach(() => {
+      const seg = document.createElement('span');
+      seg.className = 'dc-seg';
+      dcBar.appendChild(seg);
+    });
+    return Array.from(dcBar.children);
+  }
+
+  function paintHud(segs, idx) {
+    const slide = slides[idx];
+    if (!slide) return;
+    const [color, glow] = ACCENT[slide.dataset.accent] || ACCENT.accent;
+    dcAct.textContent = slide.dataset.act || '';
+    hud.style.setProperty('--dc-c', color);
+    hud.style.setProperty('--dc-glow', glow);
+    tracker.style.setProperty('--dc-c', color);
+    segs.forEach((seg, i) => {
+      seg.classList.toggle('passed', i < idx);
+      seg.classList.toggle('current', i === idx);
+    });
+  }
+
+  /* ── tracker: one clickable dot per slide ── */
+  function buildTracker() {
+    return slides.map((slide, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.setAttribute('aria-label', 'Ir para o slide ' + (i + 1));
+      dot.addEventListener('click', () => slide.scrollIntoView({ behavior: scrollBehavior() }));
+      tracker.appendChild(dot);
+      return dot;
+    });
+  }
+
+  function paintTracker(dots, idx) {
+    dots.forEach((dot, i) => {
+      dot.className = i === idx ? 'dot current' : (i < idx ? 'dot passed' : 'dot');
+    });
+  }
+
+  /* ── scroll position → progress, counter, HUD, tracker ── */
+  function bindScroll(segs, dots) {
+    let currentIdx = -1;
+    deck.addEventListener('scroll', () => {
+      const scrollTotal = deck.scrollHeight - deck.clientHeight;
+      progress.style.width = (scrollTotal > 0 ? (deck.scrollTop / scrollTotal) * 100 : 0) + '%';
+      if (!total) return;
+      const idx = Math.min(total - 1, Math.round(deck.scrollTop / deck.clientHeight));
+      if (idx === currentIdx) return;
+      currentIdx = idx;
+      counterN.textContent = pad(idx + 1);
+      paintTracker(dots, idx);
+      paintHud(segs, idx);
+    }, { passive: true });
+  }
+
+  /* ── keyboard: ↓ → space PageDown advance · ↑ ← PageUp back · Home/End ── */
+  function bindKeyboard() {
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const h = deck.clientHeight;
+      const behavior = scrollBehavior();
+      const actions = {
+        ArrowDown: () => deck.scrollBy({ top: h, behavior }),
+        ArrowRight: () => deck.scrollBy({ top: h, behavior }),
+        ' ': () => deck.scrollBy({ top: h, behavior }),
+        PageDown: () => deck.scrollBy({ top: h, behavior }),
+        ArrowUp: () => deck.scrollBy({ top: -h, behavior }),
+        ArrowLeft: () => deck.scrollBy({ top: -h, behavior }),
+        PageUp: () => deck.scrollBy({ top: -h, behavior }),
+        Home: () => deck.scrollTo({ top: 0, behavior }),
+        End: () => deck.scrollTo({ top: deck.scrollHeight, behavior })
+      };
+      const action = actions[e.key];
+      if (action) { e.preventDefault(); action(); }
+    });
+  }
+
+  /* ── reveal: active slide ⇒ .is-active + .reveal children get .in ── */
+  function setActive(slide, active) {
+    slide.classList.toggle('is-active', active);
+    slide.querySelectorAll('.reveal').forEach((r) => r.classList.toggle('in', active));
+  }
+
+  function bindReveal() {
+    if (!('IntersectionObserver' in window)) {
+      slides.forEach((s) => setActive(s, true));
+      return;
+    }
+    document.body.classList.add('anim-ready');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        const active = en.isIntersecting && en.intersectionRatio >= 0.5;
+        if (active !== en.target.classList.contains('is-active')) setActive(en.target, active);
+      });
+    }, { root: deck, threshold: [0, 0.5, 0.85] });
+    slides.forEach((s) => observer.observe(s));
+    if (slides[0]) setActive(slides[0], true);
+  }
+
+  /* ── spotlight: --mx/--my on the deck + --px/--py per card ── */
+  function bindSpotlight() {
+    let raf = 0, cx = 0, cy = 0;
+    function apply() {
+      raf = 0;
+      deck.style.setProperty('--mx', (cx / window.innerWidth * 100).toFixed(2) + '%');
+      deck.style.setProperty('--my', (cy / window.innerHeight * 100).toFixed(2) + '%');
+      const active = deck.querySelector('.slide.is-active');
+      if (!active) return;
+      active.querySelectorAll('.card').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        el.style.setProperty('--px', ((cx - r.left) / r.width * 100).toFixed(2) + '%');
+        el.style.setProperty('--py', ((cy - r.top) / r.height * 100).toFixed(2) + '%');
+      });
+    }
+    deck.addEventListener('pointermove', (e) => {
+      cx = e.clientX; cy = e.clientY;
+      if (!raf) raf = requestAnimationFrame(apply);
+    }, { passive: true });
+  }
+
+  const segs = buildHud();
+  const dots = buildTracker();
+  bindScroll(segs, dots);
+  bindKeyboard();
+  bindReveal();
+  bindSpotlight();
+  if (total) { paintTracker(dots, 0); paintHud(segs, 0); }
+})();
+</script>
+
+</body>
+</html>

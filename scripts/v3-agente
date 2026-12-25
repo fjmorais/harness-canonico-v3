@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Harness V3 — operações de agente (planner ou worker) como um comando só.
+#
+# Chama as funções de scripts/v3-orca.sh sem `source` e sem argumentos com variáveis, para
+# que a permissão do agente possa aprovar uma regra simples, por exemplo
+# Bash(scripts/v3-agente *) no Grok Build ou em outro cliente com regras por comando.
+#
+# Requer no ambiente:
+#   HARNESS_ROOT        caminho absoluto do checkout principal, onde vive o estado da V3
+#   HARNESS_SLUG        slug da iniciativa
+#   HARNESS_AGENT_KEYS  pasta das chaves dos agentes; a chave do ator é $HARNESS_AGENT_KEYS/<ator>
+#
+# Só oferece operações de agente. Decisões humanas (confirm, approve, authorize, accept,
+# reject, handoff) não existem aqui: são assinadas pelo titular, no terminal dele.
+# Guias: docs/harness-v3-grok-build.md, docs/harness-v3-hermes.md, docs/harness-v3-orca.md
+set -euo pipefail
+
+uso() {
+  cat >&2 <<'TXT'
+uso: scripts/v3-agente <operação> [argumentos]
+  next                                  próximo passo da iniciativa
+  inspect                               estado da iniciativa
+  registrar <ator> <stage> <arquivo>    record assinado (planner)
+  planejar  <ator> <plano.json>         plan assinado (planner)
+  entregar  <tarefa> <ator>             claim, execute e submit da pasta atual (worker)
+  conferir  <tarefa>                    compara a pasta atual com a proposta aceita
+TXT
+  exit 2
+}
+
+falha() { echo "v3-agente: $*" >&2; exit 2; }
+
+[ $# -ge 1 ] || uso
+: "${HARNESS_ROOT:?defina HARNESS_ROOT (checkout principal)}"
+: "${HARNESS_SLUG:?defina HARNESS_SLUG (slug da iniciativa)}"
+
+chave() {  # chave ATOR — caminho da chave do ator, que precisa existir
+  local ator=$1
+  : "${HARNESS_AGENT_KEYS:?defina HARNESS_AGENT_KEYS (pasta das chaves dos agentes)}"
+  case "$ator" in ''|*/*|.*) falha "ator inválido: $ator" ;; esac
+  [ -f "$HARNESS_AGENT_KEYS/$ator" ] || falha "chave ausente para o ator $ator"
+  printf '%s\n' "$HARNESS_AGENT_KEYS/$ator"
+}
+
+absoluto() {  # absoluto ARQUIVO — caminho absoluto de um arquivo que existe
+  [ -f "$1" ] || falha "arquivo ausente: $1"
+  printf '%s/%s\n' "$(cd "$(dirname "$1")" && pwd -P)" "$(basename "$1")"
+}
+
+# shellcheck source=v3-orca.sh
+source "$(dirname "$0")/v3-orca.sh"
+
+operacao=$1
+shift
+case "$operacao" in
+  next | inspect)
+    [ $# -eq 0 ] || uso
+    v3 "$operacao" "$HARNESS_SLUG"
+    ;;
+  registrar)
+    [ $# -eq 3 ] || uso
+    corpo=$(python3 -c 'import json,sys; print(json.dumps({"stage": sys.argv[1], "path": sys.argv[2]}))' "$2" "$3")
+    k=$(chave "$1")
+    v3_assinar "$k" record "$corpo" --actor "$1"
+    ;;
+  planejar)
+    [ $# -eq 2 ] || uso
+    k=$(chave "$1")
+    plano=$(absoluto "$2")
+    v3_assinar "$k" plan "@$plano" --actor "$1"
+    ;;
+  entregar)
+    [ $# -eq 2 ] || uso
+    k=$(chave "$2")
+    v3_entregar "$1" "$2" "$k"
+    ;;
+  conferir)
+    [ $# -eq 1 ] || uso
+    v3_conferir "$1"
+    ;;
+  *)
+    uso
+    ;;
+esac

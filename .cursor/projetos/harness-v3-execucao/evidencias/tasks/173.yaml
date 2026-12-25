@@ -1,0 +1,9 @@
+task_id: "173"
+criteria:
+  local:
+    id: local
+    command: "python -B -m pytest -p no:cacheprovider -q tests/factory -k 'provider_transport and hermes'"
+    test_paths:
+      - "tests/factory/test_factory.py"
+    exit_code: 0
+    log_path: "logs/173/local.log"

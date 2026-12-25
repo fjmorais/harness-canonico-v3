@@ -1,0 +1,14 @@
+phase: 3
+slug: tool-registry
+kb:
+  - .claude/kb/testing/index.md
+skills:
+  - .claude/skills/gen-tests/SKILL.md
+tools:
+  - Read
+  - Write
+  - Edit
+  - Bash
+  - TodoWrite
+sources:
+  - python -m config.memory_gate prefetch --slug {slug}

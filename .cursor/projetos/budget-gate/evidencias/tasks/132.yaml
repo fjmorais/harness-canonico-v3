@@ -1,0 +1,23 @@
+task_id: "132"
+criteria:
+  test_adr_009_scope_and_wonts:
+    id: test_adr_009_scope_and_wonts
+    command: "python3 -m pytest -q tests/budget_gate/test_docs.py::test_adr_009_scope_and_wonts"
+    test_paths:
+      - "tests/budget_gate/test_docs.py"
+    exit_code: 0
+    log_path: "logs/132/test_adr_009_scope_and_wonts.log"
+  test_cheatsheet_local_counter_and_orthogonality:
+    id: test_cheatsheet_local_counter_and_orthogonality
+    command: "python3 -m pytest -q tests/budget_gate/test_docs.py::test_cheatsheet_local_counter_and_orthogonality"
+    test_paths:
+      - "tests/budget_gate/test_docs.py"
+    exit_code: 0
+    log_path: "logs/132/test_cheatsheet_local_counter_and_orthogonality.log"
+  test_guides_mention_budget_gate:
+    id: test_guides_mention_budget_gate
+    command: "python3 -m pytest -q tests/budget_gate/test_docs.py::test_guides_mention_budget_gate"
+    test_paths:
+      - "tests/budget_gate/test_docs.py"
+    exit_code: 0
+    log_path: "logs/132/test_guides_mention_budget_gate.log"

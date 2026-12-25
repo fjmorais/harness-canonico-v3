@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Referência Converge+Seamwise+Task-Spec — papéis, lacunas do harness hoje, mapa do que evoluir no canônico; passo a passo no guia 07.">
+<title>Guia de Leitura · Sessão 6 de 6 · Mantenedor do canônico</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* shared.css */
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* guia.css */
+/* Tokens, film-grain e reduced-motion base: styles/shared.css (inlined antes). Não redeclare cores aqui. */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTCAMP DARK FACTORY — READING GUIDE DESIGN SYSTEM
+   tokens → atmosphere → hero → toc → sections → components → responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+::selection{background:var(--purple);color:var(--code-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* ── atmosphere ── */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));z-index:1000;box-shadow:0 0 14px rgba(74,158,255,.55)}
+.atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.18}
+.o1{width:48vw;height:48vw;background:var(--purple);left:-18vw;top:-15vw}
+.o2{width:42vw;height:42vw;background:var(--accent);right:-18vw;top:20vh;opacity:.12}
+.o3{width:36vw;height:36vw;background:var(--gold);left:35vw;bottom:-26vw;opacity:.07}
+.grid{
+ position:absolute;left:50%;bottom:-18%;width:150%;height:55%;
+ transform:translateX(-50%) perspective(1100px) rotateX(65deg);transform-origin:50% 0%;
+ background-image:linear-gradient(rgba(120,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.06) 1px,transparent 1px);
+ background-size:58px 58px;
+ -webkit-mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+ mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+}
+
+/* ── hero ── */
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hero{padding:56px 0 36px;min-height:0;display:block}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+ font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+ background:var(--purple);padding:6px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(167,139,250,.25)
+}
+.tag::before{content:"◆";opacity:.7}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--purple);margin:24px 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(44px,5.8vw,78px);line-height:.94;letter-spacing:-1.5px}
+.hero h1{font-size:clamp(36px,4.6vw,56px);line-height:1.02;letter-spacing:-1px}
+h1 span{color:var(--purple)}
+.lede{font-family:var(--editorial);font-size:clamp(18px,1.85vw,22px);line-height:1.62;color:var(--dim);max-width:62ch;margin-top:20px}
+.lede strong{color:var(--text);font-weight:600}
+.quote{margin-top:28px;padding-left:20px;border-left:2px solid var(--rule)}
+.quote > b{display:block;font-family:var(--editorial);font-size:clamp(17px,1.6vw,20px);font-weight:600;font-style:italic;color:var(--text);line-height:1.5}
+.quote span{font-family:var(--editorial);font-style:normal;color:var(--mute);font-size:15px;line-height:1.55;display:block;margin-top:10px}
+.quote span b{font-family:inherit;font-size:inherit;font-style:inherit;font-weight:600;color:var(--prose)}
+.hero-card,.card,.panel{
+ border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%),var(--surface);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 28px 70px -42px #000;
+}
+.hero-card{padding:22px 24px;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 12px 40px -28px #000}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.hero-card .n{font-family:var(--numeric);font-size:28px;font-weight:700;color:var(--cyan);margin-top:4px}
+.hero-card p{font-family:var(--editorial);font-size:14px;color:var(--dim);margin:6px 0 0;line-height:1.5}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.meta .m{border-left:1px solid var(--rule);padding-left:12px}
+.meta .m:first-child{border-left:0;padding-left:0}
+.meta .mk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute)}
+.meta .mv{font-family:var(--editorial);font-size:14px;color:var(--text);margin-top:4px}
+
+/* ── camadas map (master class — após hero, antes do sumário) ── */
+.camadas-map{
+ padding:8px 0 44px;margin-bottom:4px;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(180deg,rgba(167,139,250,.04),transparent 42%);
+}
+.camadas-map-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.camadas-map-kicker{
+ font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:0 0 8px
+}
+.camadas-map h2{font-size:clamp(28px,3.2vw,42px);line-height:1.05;margin:0 0 10px}
+.camadas-map-tagline{
+ font-family:var(--editorial);font-size:17px;line-height:1.5;color:var(--dim);margin:0 0 18px;max-width:48ch
+}
+.camadas-map-tagline strong{color:var(--text);font-weight:600}
+.orbit-figure{margin:0}
+.orbit-figure svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.orbit-figure--motion.orbit-figure--live .orbit-sun{
+ animation:orbit-sun-pulse 4.2s ease-in-out infinite
+}
+.orbit-figure--motion.orbit-figure--live .orbit-ring--active{
+ animation:orbit-ring-glow 3.6s ease-in-out infinite
+}
+@keyframes orbit-sun-pulse{
+ 0%,100%{filter:drop-shadow(0 0 16px rgba(251,191,36,.45))}
+ 50%{filter:drop-shadow(0 0 22px rgba(251,191,36,.72))}
+}
+@keyframes orbit-ring-glow{
+ 0%,100%{opacity:.88}
+ 50%{opacity:1}
+}
+.orbit-sun{fill:var(--gold);filter:drop-shadow(0 0 16px rgba(251,191,36,.5))}
+.orbit-sun-label{font-family:var(--mono);font-size:10px;fill:var(--text);font-weight:700}
+.orbit-ring{fill:none}
+.orbit-ring--active{filter:drop-shadow(0 0 6px rgba(167,139,250,.35))}
+.orbit-node{opacity:.7}
+.orbit-node--active{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.orbit-node-label{font-family:var(--mono);font-size:10px;font-weight:700;opacity:.85}
+.orbit-active-label{font-family:var(--mono);font-size:12px;font-weight:800;fill:var(--text)}
+.orbit-figure figcaption{
+ font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:12px;line-height:1.45
+}
+.orbit-figure figcaption strong{color:var(--purple)}
+.camadas-legend{
+ list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px
+}
+.camada-leg a{
+ display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+ padding:10px 12px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:inherit;
+ transition:border-color .15s,background .15s
+}
+.camada-leg a:hover{border-color:var(--border);background:var(--surface2)}
+.camada-leg .cl-n{
+ grid-row:1/span 2;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--lc);align-self:center
+}
+.camada-leg .cl-t{font-family:var(--display);font-size:17px;line-height:1.1;color:var(--text)}
+.camada-leg .cl-d{
+ grid-column:2;font-family:var(--editorial);font-size:13px;line-height:1.35;color:var(--mute)
+}
+.camada-leg--active a{
+ border-color:color-mix(in srgb,var(--lc) 55%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,transparent),transparent 70%);
+ box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 40%,transparent)
+}
+.camada-leg--active .cl-t{color:var(--text)}
+
+/* ── toc ── */
+nav.toc{
+ position:sticky;top:14px;z-index:20;margin:0 auto 44px;width:min(1180px,calc(100% - 40px));
+ background:rgba(17,17,20,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;
+ padding:10px;display:flex;gap:7px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)
+}
+nav.toc a{white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--surface3);color:var(--text)}
+
+/* ── sections ── */
+section{scroll-margin-top:80px;padding:54px 0}
+.section-head{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.num{font-family:var(--display);font-size:112px;line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.38)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.8px;margin-top:6px}
+.intro{font-family:var(--editorial);font-size:19px;line-height:1.55;color:var(--dim);max-width:72ch;margin-top:12px}
+.intro strong{color:var(--text);font-weight:600}
+.prose{font-family:var(--editorial);font-size:18px;color:var(--prose);line-height:1.72;max-width:78ch}
+.prose p{margin:0 0 18px}
+.prose strong{color:var(--text);font-weight:600}
+.prose code,.code{
+ font-family:var(--mono);font-size:.84em;color:var(--code-text);background:var(--code);border:1px solid var(--border);padding:2px 6px;border-radius:5px
+}
+
+/* ── components ── */
+.callout{
+ margin:26px 0;border:1px solid color-mix(in srgb,var(--c,var(--purple)) 58%,transparent);border-radius:14px;
+ padding:19px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--purple)) 12%,transparent),rgba(255,255,255,.015))
+}
+.callout .ck{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));margin-bottom:6px}
+.callout .cv{font-family:var(--editorial);font-size:18px;line-height:1.5;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;padding:22px;overflow:hidden}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:var(--c,var(--purple));box-shadow:0 0 18px var(--c,var(--purple))}
+.card .label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));font-weight:800}
+.card h3{font-size:28px;line-height:1.04;margin-top:10px}
+.card p,.card li{font-family:var(--editorial);font-size:15.5px;line-height:1.48;color:var(--dim)}
+.card strong{color:var(--text);font-weight:600}
+.card ul{padding-left:18px;margin:12px 0 0}
+.flow{display:grid;grid-template-columns:repeat(var(--steps,5),1fr);gap:7px;margin:24px 0}
+.pass{padding:14px 10px;border:1px solid var(--border);border-top:2px solid var(--pc,var(--gold));border-radius:10px;background:var(--surface);min-height:125px}
+.pass .pn{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--pc,var(--gold))}
+.pass .pt{font-family:var(--display);font-size:18px;line-height:1;margin-top:8px}
+.pass .pd{font-family:var(--editorial);font-size:11.5px;line-height:1.35;color:var(--dim);margin-top:7px}
+.pass.hot{box-shadow:0 0 28px -16px var(--pc,var(--gold));border-color:color-mix(in srgb,var(--pc,var(--gold)) 55%,transparent)}
+.timeline{border-left:2px solid rgba(167,139,250,.35);padding-left:20px;margin:24px 0}
+.ti{position:relative;padding:0 0 21px 4px}
+.ti::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--purple));box-shadow:0 0 14px var(--tc,var(--purple))}
+.ti .time{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--tc,var(--purple));font-weight:800}
+.ti .title{font-family:var(--display);font-size:24px;line-height:1.1;margin-top:4px}
+.ti .desc{font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:4px}
+.matrix{width:100%;border-collapse:collapse;margin:22px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:13px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute);background:rgba(255,255,255,.025)}
+.matrix td{font-family:var(--editorial);font-size:14.5px;color:var(--dim)}
+.matrix td:first-child{color:var(--text);font-weight:600}
+.rail{display:grid;gap:9px;margin:20px 0}
+.rr{display:grid;grid-template-columns:70px 160px 1fr;gap:15px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rr .rnum{font-family:var(--display);font-size:28px;color:var(--gold)}
+.rr .rname{font-family:var(--display);font-size:22px}
+.rr .rdesc{font-family:var(--editorial);color:var(--dim)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.check-reveal{grid-template-columns:1fr;gap:12px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface)}
+.box{width:24px;height:24px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-family:var(--mono);font-size:12px}
+.chk div:last-child{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.4}
+.chk strong{color:var(--text);font-weight:600}
+details.chk-reveal{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+details.chk-reveal summary{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px 16px;cursor:pointer;list-style:none}
+details.chk-reveal summary::-webkit-details-marker{display:none}
+.chk-toggle{width:28px;height:28px;border:1px solid var(--purple);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:18px;font-weight:700;line-height:1;color:var(--purple);transition:transform .2s ease,background .2s ease}
+details.chk-reveal[open] .chk-toggle{transform:rotate(45deg);background:rgba(167,139,250,.12)}
+.chk-q{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.45}
+.chk-q strong{color:var(--text);font-weight:600}
+.chk-a{padding:0 16px 16px 60px;font-family:var(--editorial);font-size:15px;line-height:1.5;color:var(--dim);border-top:1px solid var(--rule)}
+.chk-a strong{color:var(--text)}
+
+/* ── footer ── */
+.footer{padding:52px 0 80px;border-top:1px solid var(--rule);margin-top:40px}
+.footer .big{font-family:var(--display);font-size:52px;line-height:1;color:var(--text)}
+.footer p{font-family:var(--editorial);color:var(--dim);max-width:70ch}
+.sources{font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--mute);margin-top:24px}
+.sources a,.prose a,.matrix a,.card a{color:var(--cyan)}
+.panel{padding:24px;margin-top:24px}
+.imagine{margin:0 0 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+ border:1px dashed color-mix(in srgb,var(--c,var(--gold)) 50%,transparent);border-radius:16px;padding:18px 20px;
+ background:color-mix(in srgb,var(--c,var(--gold)) 6%,transparent)}
+.imagine .ic{font-family:var(--display);font-size:40px;line-height:.8;color:var(--c,var(--gold))}
+.imagine .il{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:6px}
+.imagine p{margin:0;font-family:var(--editorial);font-size:18.5px;line-height:1.55;color:var(--text);font-style:italic}
+.takeaway{margin-top:28px;padding:16px 20px;border-left:3px solid var(--c,var(--green));background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.takeaway .tl{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--green))}
+.takeaway .tv{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.how div{border-top:2px solid var(--hc,var(--gold));padding-top:8px;font-family:var(--editorial);font-size:14px;color:var(--dim)}
+.how b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--hc,var(--gold))}
+.snip-head{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:22px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.snip-head .snip-lang{font-weight:600;color:var(--cyan);text-transform:none;letter-spacing:.5px}
+pre.snip{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto;margin:0 0 20px;white-space:pre}
+.snip-head+pre.snip{border-top-left-radius:0;border-top-right-radius:0;margin-top:0;border-top-color:transparent}
+figure.fig{margin:28px 0 24px}
+figure.fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:14px;background:var(--code);box-shadow:0 24px 60px -40px #000}
+figure.fig .fig-cap{margin-top:10px;font-family:var(--editorial);font-size:14px;line-height:1.45;color:var(--dim)}
+figure.fig .fig-cap a{color:var(--cyan)}
+figure.fig-embed{margin:28px 0 24px}
+iframe.fig-live{display:block;width:100%;min-height:min(720px,85vh);border:0;border-radius:14px;background:#0f1419;box-shadow:0 24px 60px -40px #000}
+details.beat{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+details.beat summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.beat summary::-webkit-details-marker{display:none}
+details.beat .bn{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold)}
+details.beat .bt{font-family:var(--display);font-size:22px}
+details.beat .why,details.beat .proof,details.beat .fail{margin:0;padding:0 16px 12px;font-family:var(--editorial);color:var(--dim)}
+details.beat pre.cmd{margin:0 16px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre-wrap}
+
+/* ── responsive / print / motion ── */
+@media(max-width:920px){
+ .camadas-map-grid{grid-template-columns:1fr}
+ .hero-grid,.two,.three,.four,.how,.section-head,.check,.imagine{grid-template-columns:1fr}
+ .num{font-size:70px}.flow{grid-template-columns:repeat(3,1fr)}
+ .rr{grid-template-columns:50px 1fr}.rr .rdesc{grid-column:2}
+ .meta{grid-template-columns:1fr}.meta .m{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(max-width:600px){
+ .shell,nav.toc{width:min(100% - 24px,1180px)}
+ .hero{padding-top:60px}.hero-grid{gap:30px}h1{font-size:42px;line-height:1}
+ .flow{grid-template-columns:1fr 1fr}.prose{font-size:17px}
+}
+@media print{
+ .atmo,.progress,nav.toc{display:none!important}
+ body{background:#fff;color:#111}.hero,.card,.panel,.chk,.pass{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .orbit-figure--motion.orbit-figure--live .orbit-sun,
+ .orbit-figure--motion.orbit-figure--live .orbit-ring--active{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="atmo" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="tag">Guia de leitura · Sessão 6</span>
+      <div class="eyebrow">Evoluir o harness · referência trio</div>
+      <h1>O mesmo princípio,<br><span>dentro do método.</span></h1>
+      <p class="lede">Você quer que o <strong>harness v2</strong> incorpore as <strong>melhores propriedades</strong> de Converge, Seamwise e Task-Spec — <strong>sem</strong> instalar esses produtos no app filho. O trio é <strong>referência de design</strong>: papéis separados, ordem conferível no disco, sequência que <strong>não pode ser quebrada</strong> na máquina. Este guia diz <strong>o que falta hoje</strong> e <strong>o que evoluir</strong>; o <strong>07</strong> traz o passo a passo.</p>
+      <div class="quote">
+        <b>“Um instalador para propagar. Peças separadas para decidir.”</b>
+        <span>Sessão 02 — princípio e papéis. Sessão 03 — lacunas. Sessão 04 — mapa de evolução. Guia 07 — implementar no canônico e propagar com install.</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="k">tempo de leitura estimado</div>
+      <div class="n" id="readtime">≈ 10 min</div>
+      <p>Converge, Seamwise e Task-Spec aparecem aqui só como espelho — o entregável é código harness nativo.</p>
+      <div class="meta">
+        <div class="m"><div class="mk">Papel</div><div class="mv">Mantenedor do canônico</div></div>
+        <div class="m"><div class="mk">Lentes</div><div class="mv">papéis, lacunas, evolução</div></div>
+        <div class="m"><div class="mk">Limite</div><div class="mv">Diagnóstico e mapa — implementação só no HTML 07.</div></div>
+      </div>
+      <div class="how">
+        <div style="--hc:var(--purple)"><b>02</b>Princípio do trio → papéis</div>
+        <div style="--hc:var(--red)"><b>03</b>O que o harness não tem</div>
+        <div style="--hc:var(--accent)"><b>04</b>O que evoluir (kernels)</div>
+        <div style="--hc:var(--green)"><b>07</b>Passo a passo no canônico</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sumário">
+  <a href="#meta">01 · Sua meta</a>
+  <a href="#papeis">02 · Papéis e sequência</a>
+  <a href="#lacunas">03 · O que falta hoje</a>
+  <a href="#evoluir">04 · O que evoluir</a>
+  <a href="#instalador">05 · Um install · módulos separados</a>
+  <a href="#ordem">06 · Ordem e kernels existentes</a>
+  <a href="#riscos">07 · Erros ao evoluir</a>
+  <a href="#disco">08 · No disco</a>
+  <a href="#revisao">09 · Síntese</a>
+</nav>
+
+<main>
+
+<section id="meta">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">Uma linha</div>
+      <h2>Trazer o rigor do trio para dentro do harness.</h2>
+      <p class="intro"><strong>Não</strong> é vendor Converge/Seamwise/Task-Spec no <code>stack_map</code>. <strong>É</strong> reimplementar o <strong>mesmo modo de funcionamento</strong> com kernels Python, skills e wiring — propagados por <strong><code>/install-harness</code></strong> no repo filho.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Você estuda três manuais de segurança de fábricas diferentes e escreve o regulamento <strong>da sua</strong> planta — mesmas regras, equipamento seu.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Quatro princípios definem <b>como</b> evoluir o harness — o trio é espelho, não pacote a instalar no filho.</p>
+  </div>
+  <div class="four">
+    <article class="card" style="--c:var(--purple)"><div class="label">1</div><h3>Uma dona por decisão</h3><p>Sequenciar · decompor · selar · aceitar — <strong>papéis distintos</strong>. Dois verbos no mesmo kernel destrói confiança.</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">2</div><h3>Evidência no disco</h3><p>Próximo passo = <strong>artefato + recibo</strong> verificável. Chat orienta; não substitui gate.</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">3</div><h3>Sequência inviolável</h3><p>Pular etapa <strong>falha na máquina</strong> (exit 1, fail-closed) — não só desobediência ao agent.</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">4</div><h3>Um install no filho</h3><p>Foundation <strong>+</strong> pacote descida quando shippar. <strong>Sem</strong> bins trio no PATH.</p></article>
+  </div>
+  <div class="two">
+    <article class="card" style="--c:var(--accent)"><div class="label">Na planta · trio</div><h3>Converge <b>sequencia</b> motores externos</h3><ul><li>Recusa Seamwise com dispatch_authority indevido</li><li>Decompor ≠ autorizar execução</li></ul></article>
+    <article class="card" style="--c:var(--purple)"><div class="label">No harness alvo</div><h3>descent_gate <b>sequencia</b></h3><ul><li>compose <strong>decompõe</strong></li><li>authorization_gate <strong>sela</strong> — três kernels, três perguntas</li></ul></article>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Mesma fronteira, implementação nativa: evoluir no <b>canônico</b>, propagar com <b><code>/install-harness</code></b> — filho não baixa Converge/Seamwise/Task-Spec.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv"><strong>Referência trio; evolução no canônico; filho recebe o kit pelo install.</strong></div></div>
+</div>
+</section>
+
+<section id="papeis">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">Tabela + fluxo</div>
+      <h2>Quem faz o quê — e a ordem que não pode pular.</h2>
+      <p class="intro"><strong>Uma tabela</strong> (trio · hoje · alvo) e <strong>um fluxo</strong> (passos 0–6). Lacunas detalhadas na sessão <strong>03</strong>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Num teatro, o regente não toca todos os instrumentos. Trocar de cena sem o sinal do regente é erro — não atalho criativo.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Converge</b> sequencia · <b>Seamwise</b> decompõe · <b>Task-Spec</b> sela e aceita · <b>chat</b> captura/redige. No harness <b>alvo</b>, cada coluna da direita substitui bins externos por <b>kernel nativo</b> — uma dona por linha.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Papel</th><th>Trio (referência)</th><th>Harness hoje</th><th>Harness alvo</th></tr></thead>
+    <tbody>
+      <tr><td>Capturar</td><td>chat/skills · artefato + gate</td><td>brainstorm · prosa</td><td>descent/capture · CHECK fase</td></tr>
+      <tr><td>Sequenciar</td><td>cvg next · pre · CHECK_*</td><td>context_builder handoff</td><td>descent_gate · /descent-next</td></tr>
+      <tr><td>Decompor</td><td>compose · digest · ≠ autorizar</td><td>design · to-tasks solto</td><td>compose · plan-review · receipt</td></tr>
+      <tr><td>Barreira pré-build</td><td>CHECK_CONSENSUS</td><td>grill · PRD consultivo</td><td>consensus fail-closed</td></tr>
+      <tr><td>Selar</td><td>stamp · signed_off false</td><td>evidence ≠ selo revisão</td><td>authorization_gate</td></tr>
+      <tr><td>Aceitar</td><td>accept · supervisor</td><td>revisor · entregas.jsonl</td><td>accept record</td></tr>
+      <tr><td>Executar</td><td>loop após stamp</td><td>harness-build</td><td>build só com stamp válido</td></tr>
+    </tbody>
+  </table>
+  <div class="flow" style="--steps:7">
+    <div class="pass hot" style="--pc:var(--purple)"><div class="pn">0</div><div class="pt">Capture</div><div class="pd">Capturar — artefato no disco</div></div>
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">1</div><div class="pt">Intent</div><div class="pd">Sequenciar — sem build autônomo</div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">2</div><div class="pt">Plano</div><div class="pd">Decompor — digest reviewado</div></div>
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">3</div><div class="pt">Barreira</div><div class="pd">Consensus — fail-closed</div></div>
+    <div class="pass" style="--pc:var(--green)"><div class="pn">4</div><div class="pt">Folhas</div><div class="pd">Materializar — sem selo</div></div>
+    <div class="pass" style="--pc:var(--red)"><div class="pn">5</div><div class="pt">Selo</div><div class="pd">Autorizar — então executar</div></div>
+    <div class="pass" style="--pc:var(--silver)"><div class="pn">6</div><div class="pt">Aceite</div><div class="pd">Supervisor — após evidência</div></div>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> <b>Ordem:</b> pular passo = pre ou gate <b>exit 1</b> — arquivo no disco <b>não</b> basta. <b>Fronteira:</b> decompor e selar <b>nunca</b> no mesmo kernel (lição do trio, sessão <b>01</b>).</p>
+  </div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv"><strong>Tabela = papéis · fluxo = ordem · sessão 03 = o que falta fechar.</strong></div></div>
+</div>
+</section>
+
+<section id="lacunas">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker" style="color:var(--red)">Tabela + par</div>
+      <h2>O que ainda falta para o harness agir como o trio.</h2>
+      <p class="intro">Aqui comparamos <strong>o que o trio exige na prática</strong>, <strong>o que o harness já faz</strong> e <strong>o que ainda precisa nascer no framework</strong>. Use a tabela como checklist de leitura; o <strong>como implementar</strong> fica nas sessões <strong>04</strong> e no guia <strong>07</strong>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--red)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Na obra só há placa “tenha bilhete”. A catraca da planta ainda não foi instalada.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Lacuna</b> significa: o método <b>parece</b> ordenado (agents, handoffs, revisor), mas <b>nada no terminal impede</b> pular uma fase ou confundir “arquivo existe” com “está aprovado”. No trio, um comando de verificação (<b>pre</b>) <b>recusa</b> seguir e devolve erro — isso é <b>ordem mecânica</b>.</p>
+    <p><b>Fail-closed</b> (“fecha se falhar”): se falta consentimento humano ou artefato obrigatório, o fluxo <b>para</b> — não continua “porque o chat concordou”. <b>Selo</b> é aprovação explícita <b>antes</b> de executar código; <b>evidence-gate</b> prova <b>depois</b> que os critérios da task foram atendidos — são momentos diferentes.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Lacuna</th><th>O que o trio faz (em português)</th><th>Harness hoje</th><th>Onde queremos chegar</th></tr></thead>
+    <tbody>
+      <tr><td>Quem manda na ordem</td><td>Comando verifica disco antes da fase; se falta peça, <strong>para com erro</strong></td><td>Handoff de texto entre fases (útil, mas <strong>fácil de pular</strong>)</td><td>Motor <strong>descent_gate</strong>: mesma ideia do <code>pre</code>, nativo no harness</td></tr>
+      <tr><td>Barreira antes do build</td><td>Último “sim” humano <strong>registrado</strong> antes da máquina codificar</td><td>Grill e PRD <strong>orientam</strong>; não <strong>travam</strong> build sozinhos</td><td>Recibo de <strong>consensus</strong> que <strong>bloqueia</strong> fase 3 sem aceite</td></tr>
+      <tr><td>Plano antes das tasks</td><td>Plano <strong>revisado</strong>; só depois nasce fila de trabalho</td><td><strong>to-tasks</strong> pode rodar <strong>sem</strong> plano amarrado; judge <strong>não impede</strong> merge</td><td><strong>plan-review</strong> obrigatório + receipt no disco</td></tr>
+      <tr><td>Autorizar execução</td><td>Carimbo <strong>antes</strong> do loop; task existe mas <strong>não</strong> pode rodar</td><td>Evidence prova testes <strong>depois</strong>; <strong>não</strong> substitui “humano autorizou esta revisão”</td><td><strong>authorization_gate</strong> (selo) separado do manifesto de evidência</td></tr>
+      <tr><td>Aceitar entrega</td><td>Supervisor <strong>distinto</strong> fecha a entrega após prova</td><td>Revisor + linha em entregas.jsonl (<strong>parcial</strong>, mistura papéis)</td><td>Registro de <strong>accept</strong> claro + revisor</td></tr>
+      <tr><td>Pastas da descida</td><td>Árvore fixa por fase (ideia, plano, consensus…)</td><td>Tasks espalhadas; <strong>sem</strong> “gavetas” descent</td><td>Template <strong>descent/</strong> copiado no install</td></tr>
+      <tr><td>Painel ao vivo</td><td>Só <strong>observa</strong>; não aprova</td><td>fluxo-events <strong>ok</strong> — manter assim</td><td><strong>Não</strong> transformar live.html em gate</td></tr>
+      <tr><td>Comandos perigosos</td><td>Freio de shell</td><td>agent-policies <strong>ok</strong></td><td>Manter; <strong>não</strong> usar para ordem SDD</td></tr>
+      <tr><td>Levar método ao app</td><td>Três produtos no produto</td><td>Um <strong>install-harness</strong> (foundation)</td><td>Acrescentar pacote <strong>descent</strong> no plano</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <article class="card" style="--c:var(--green)"><div class="label">Já ajuda muito</div><h3>Foundation</h3><ul><li>Memória, contexto por fase, evidências de task, políticas de shell, eval, revisor — <strong>não jogue fora</strong></li></ul></article>
+    <article class="card" style="--c:var(--red)"><div class="label">Falta construir</div><h3>Pacote descida</h3><ul><li>Condutor, compose, selo, accept e pastas — <strong>backlog do canônico</strong></li></ul></article>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Exemplo <b>antifraude</b>: hoje dá para avançar com harness “clássico” (tasks + evidence) — guia <b>04</b>. <b>Depois da evolução</b>, a mesma história exige <b>consensus</b> antes do build e <b>selo</b> antes da task, como no trio — sem instalar Converge no app.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--red)"><div class="tl">Leve daqui</div><div class="tv"><strong>Lacuna = diferença entre orientar no chat e impedir na máquina.</strong></div></div>
+</div>
+</section>
+
+<section id="evoluir">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">Tabela + trilho</div>
+      <h2>O que construir no canônico — e o que o filho passa a receber.</h2>
+      <p class="intro">Cada lacuna da sessão <strong>03</strong> vira <strong>peça de código ou contrato</strong> no repositório <strong>framework</strong> (<code>agent-harness-canonico-v2</code>). Quando estiver pronta, <strong><code>/install-harness</code></strong> copia essas peças para o <strong>seu app</strong> — você <strong>não</strong> instala Converge/Seamwise/Task-Spec no app.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>A fábrica do kit (canônico) ganha novas peças; a obra (filho) recebe a caixa já montada no caminhão <code>./install-harness</code>.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Canônico</b> = onde você <b>desenvolve</b> o método (Python, YAML, skills, testes). <b>Filho</b> = seu produto (API, pipeline, app) — só <b>recebe</b> cópia. <b>Install Plan</b> = lista que o humano confirma antes de copiar; bloco <b>descent</b> será o pacote “trilha trio nativa”.</p>
+    <p><b>Uma dona por linha:</b> quem sequencia <b>não</b> sela; quem decompõe <b>não</b> substitui evidence. A coluna <b>Não fazer</b> evita atalhos que <b>parecem</b> prontos e <b>quebram</b> confiança.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Lacuna (sessão 03)</th><th>O que entregar (significado)</th><th>Onde codificar no canônico</th><th>Evitar</th></tr></thead>
+    <tbody>
+      <tr><td>Condutor</td><td>Comando “posso entrar nesta fase?” com <strong>sim/não mecânico</strong></td><td>Pasta <strong>descent_gate</strong> + skill <strong>/descent-next</strong></td><td>Misturar sequência com decomposição ou selo</td></tr>
+      <tr><td>Barreira</td><td>Arquivo de <strong>consensus</strong> que build <strong>recusa</strong> ignorar</td><td>Pasta <strong>consensus</strong> + agents obedecendo</td><td>Só texto “lembre de pedir OK” no agent</td></tr>
+      <tr><td>Plano</td><td>Revisão de plano <strong>antes</strong> de gerar tasks</td><td><strong>compose/</strong> + skill plan-review</td><td><strong>to-tasks</strong> solto sem receipt</td></tr>
+      <tr><td>Selo</td><td>“Humano autorizou <strong>esta</strong> task <strong>agora</strong>”</td><td><strong>authorization_gate</strong></td><td>Usar evidence-gate como se fosse selo</td></tr>
+      <tr><td>Accept</td><td>“Entrega <strong>aceita</strong> por supervisor”</td><td>Schema accept + stop no harness-build</td><td>Executor marcar própria task como done</td></tr>
+      <tr><td>Workspace</td><td>Pastas padrão por slug (capture, compose…)</td><td>Template <strong>descent</strong> no install</td><td>Só markdown solto em tasks/</td></tr>
+      <tr><td>Propagação</td><td>App filho ganha foundation <strong>+</strong> descida</td><td><strong>stack_map</strong> categoria descent</td><td>Copiar repos trio para dentro do install</td></tr>
+    </tbody>
+  </table>
+  <div class="rail">
+    <div class="rr"><div class="rnum">1</div><div class="rname">Decidir</div><div class="rdesc">Guia 07 fase 0 — ADR “quem decide o quê”</div></div>
+    <div class="rr"><div class="rnum">2</div><div class="rname">Construir</div><div class="rdesc">Fases 1–5 — pastas, condutor, plano, selo</div></div>
+    <div class="rr"><div class="rnum">3</div><div class="rname">Empacotar</div><div class="rdesc">Fases 6–8 — install, wiring, teste em app exemplo</div></div>
+    <div class="rr"><div class="rnum">4</div><div class="rname">Provar</div><div class="rdesc">/validar no canônico + evidências de task SDD</div></div>
+    <div class="rr"><div class="rnum">5</div><div class="rname">Usar</div><div class="rdesc">install no app — tentar pular fase e ver <strong>bloqueio</strong></div></div>
+  </div>
+  <div class="two">
+    <article class="card" style="--c:var(--accent)"><div class="label">Provar no framework</div><h3>Antes do install</h3><ul><li>Testes e SDD no canônico — gates com erro quando falta artefato</li></ul></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Provar no app</div><h3>Depois do install</h3><ul><li>App exemplo: build <strong>não</strong> começa sem consensus/selo válidos</li></ul></article>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> <b>Próximo passo concreto:</b> abrir guia <b>07</b>, fase <b>0</b> — documentar autoridade (ADR) <b>antes</b> de escrever o primeiro <code>if exit 1</code>. Isso evita kernel que “faz tudo”.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv"><strong>Construir no canônico · copiar no filho · provar com bloqueio real.</strong></div></div>
+</div>
+</section>
+
+<section id="instalador">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Porta única</div>
+      <h2><code>/install-harness</code> propaga — sem fundir autoridades num binário.</h2>
+      <p class="intro">O humano confirma um plano; o filho ganha <code>.cursor/</code> + kernels. <strong>Pacote descida</strong> = módulo <strong>opt-in</strong> no mapa — papéis <strong>separados</strong> dentro do framework.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Um portal matricula em cursos diferentes. Uma entrada não transforma três disciplinas numa aula só.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Porta única</b> para o mantenedor do app. <b>Kernels ortogonais</b> por pergunta: sequencia · decompõe · sela · aceita · evidence · policies · fluxo observador.</p>
+    <p>Reinstall = KEEP seeds; nova categoria <code>descent</code> aparece no plano quando o canônico shippar o pacote.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Install Plan futuro: bloco foundation (hoje) + bloco descent (pacote descida) — humano confirma uma vez; filho não baixa trio.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv"><strong>Install une a experiência; não une as autoridades.</strong></div></div>
+</div>
+</section>
+
+<section id="ordem">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">06</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Tabela + par</div>
+      <h2>Cada peça responde uma pergunta — só uma.</h2>
+      <p class="intro"><strong>Kernel</strong> aqui = ferramenta mecânica (CLI/hook) que <strong>responde uma pergunta</strong> sim/não ou grava um recibo. Evoluir o harness <strong>não</strong> é inventar um “super-comando” — é <strong>completar</strong> a trilha descida <strong>sem</strong> roubar trabalho dos kernels que já existem.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Cada fechadura abre uma porta só. A chave mestra que abre tudo anula o propósito das fechaduras.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Pense em <b>duas camadas</b>: (1) <b>Foundation</b> — memória, contexto, evidência de task, freio de shell, painel live — já shipou; (2) <b>Pacote descida</b> — condutor, plano amarrado, selo, accept — <b>a construir</b>. A camada 2 <b>não substitui</b> a 1; <b>complementa</b>.</p>
+    <p>Se <b>evidence-gate</b> virar “libera build”, você perde o <b>selo</b>. Se <b>live.html</b> virar “pode codar”, você perde o <b>CHECK</b>. A tabela fixa <b>quem pergunta o quê</b>.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Peça</th><th>Pergunta que ela responde</th><th>Situação hoje</th><th>Papel na evolução</th></tr></thead>
+    <tbody>
+      <tr><td>descent_gate (novo)</td><td>“A fase anterior fechou no disco?”</td><td>Não existe ainda</td><td><strong>Condutor</strong> — equivalente ao <code>pre</code> do trio, nativo</td></tr>
+      <tr><td>context_builder</td><td>“O handoff da fase anterior existe?”</td><td>Só checa texto HANDOFF</td><td>Exigir <strong>artefatos</strong> — <strong>não</strong> vira condutor sozinho</td></tr>
+      <tr><td>authorization_gate (novo)</td><td>“Humano autorizou executar <strong>esta</strong> task?”</td><td>Não existe selo dedicado</td><td><strong>Carimbo</strong> antes do harness-build</td></tr>
+      <tr><td>evidence-gate</td><td>“Os critérios de aceite da task foram provados?”</td><td>Já funciona (manifesto)</td><td><strong>Manter</strong> — prova <strong>depois</strong> da execução</td></tr>
+      <tr><td>adversarial-judge</td><td>“O plano foi contestado de forma séria?”</td><td>Opinião consultiva</td><td>Na trilha descida: <strong>bloquear</strong> até resolver</td></tr>
+      <tr><td>fluxo-events</td><td>“O que rodou, em que ordem?”</td><td>live.html telemetria</td><td><strong>Só observar</strong> — nunca substituir gate</td></tr>
+      <tr><td>agent-policies</td><td>“Este comando shell é destrutivo?”</td><td>Bloqueia rm etc.</td><td><strong>Manter</strong> — não decide fase SDD</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <article class="card" style="--c:var(--purple)"><div class="label">Pacote descida (novo)</div><h3>Sequência + plano + selo + accept</h3><ul><li>Peças que imitam <strong>disciplina</strong> do trio</li></ul></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Foundation (já veio no install)</div><h3>Contexto + prova + freio + painel</h3><ul><li>Continua igual — <strong>não misturar</strong> papéis</li></ul></article>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Erro comum na implementação: “já temos evidence, não precisa de selo”. Isso <b>reabre</b> a lacuna da sessão <b>03</b> — teste verde <b>não</b> é permissão para começar a codar.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv"><strong>Uma pergunta · uma peça · sem chave mestra.</strong></div></div>
+</div>
+</section>
+
+<section id="riscos">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">07</div>
+    <div>
+      <div class="kicker" style="color:var(--red)">Tabela + par</div>
+      <h2>Atalhos que parecem boa ideia e enfraquecem o método.</h2>
+      <p class="intro">Ao implementar (sessão <strong>04</strong>, guia <strong>07</strong>), estes erros <strong>repetem</strong> o que o trio <strong>evita</strong>. Use a tabela na revisão de código e no ADR de autoridade.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--red)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Um formulário único “aprovo tudo” substitui quatro assinaturas — rápido e inauditável.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Copiar o trio</b> não é colocar nomes parecidos no README — é manter <b>decisões separadas</b> auditáveis. Cada armadilha abaixo <b>junta</b> duas decisões que deveriam ficar <b>independentes</b>.</p>
+    <p>Se algo “acelera o demo” mas <b>remove</b> erro mecânico ao pular fase, você voltou ao harness <b>orientado só por chat</b> — exatamente o que a sessão <b>03</b> descreve como lacuna.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Armadilha</th><th>Como aparece no dia a dia</th><th>Por que é grave</th><th>O que fazer em vez disso</th></tr></thead>
+    <tbody>
+      <tr><td>Dois papéis num comando</td><td>“Gerar plano <strong>e</strong> já liberar build” num script só</td><td>Plano <strong>parece</strong> permissão; ninguém sabe quem selou</td><td><strong>compose</strong> gera · <strong>consensus</strong> aceita · <strong>stamp</strong> autoriza — passos distintos</td></tr>
+      <tr><td>Regra só no agent</td><td>Texto “não pule fase” no markdown</td><td>Outro agente ou humano <strong>edita</strong> arquivos adiante</td><td><strong>pre</strong> com código de saída ≠ 0 + hook na fase ativa</td></tr>
+      <tr><td>Painel vira gate</td><td>“Vi no live que deu certo, pode seguir”</td><td>Telemetria <strong>não</strong> é veredito</td><td>CHECK no terminal; live <strong>só</strong> observa</td></tr>
+      <tr><td>Teste vira selo</td><td>“Pytest passou, pode mergear” <strong>antes</strong> de autorizar task</td><td>Prova <strong>depois</strong> ≠ permissão <strong>antes</strong></td><td><strong>authorization_gate</strong> antes · evidence <strong>depois</strong></td></tr>
+      <tr><td>Colar produto trio</td><td>Install puxa Seamwise/Task-Spec dentro do app</td><td>Dois métodos, duas versões, autoridade confusa</td><td>Só código <strong>nativo</strong> Python no canônico</td></tr>
+      <tr><td>Super-CLI</td><td>Um <code>harness-go</code> faz sequência+selo+accept</td><td>Impossível auditar <strong>quem</strong> decidiu</td><td>Um kernel por pergunta (sessão <strong>06</strong>)</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <article class="card" style="--c:var(--red)"><div class="label">Sinal de alerta</div><h3>Nomes bonitos</h3><ul><li>“Gate universal”, “modo turbo”, “integração completa”</li></ul></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Sinal saudável</div><h3>Perguntas claras</h3><ul><li>“Quem sequenciou?” “Quem selou?” “Onde está o recibo?”</li></ul></article>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No trio, Converge <b>rejeita</b> motor que quer <b>despachar</b> o que só deveria <b>decompor</b>. Na revisão do canônico, pergunte: <b>este PR mistura verbos?</b> Se sim, alinhe à sessão <b>06</b> antes de merge.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--red)"><div class="tl">Leve daqui</div><div class="tv"><strong>Atalho que remove erro mecânico = lacuna de volta.</strong></div></div>
+</div>
+</section>
+
+<section id="disco">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">08</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Hoje vs alvo</div>
+      <h2>Onde editar (canônico) vs onde rodar (filho).</h2>
+      <p class="intro">Coluna <strong>alvo</strong> = pacote descida quando implementado (guia 07).</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Planta da fábrica do kit e planta do apartamento — você sabe onde martelar em cada endereço.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Canônico:</b> editar contratos, kernels, templates, stack_map. <b>Filho:</b> rodar install, SDD, gates — <b>sem</b> compilar trio no app.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Papel / propriedade</th><th>Hoje no canônico</th><th>Alvo (propagado no install)</th></tr></thead>
+    <tbody>
+      <tr><td>Sequenciar</td><td>context_builder</td><td>config/descent_gate/</td></tr>
+      <tr><td>Decompor</td><td>to-tasks · design</td><td>descent/compose/ · plan-review</td></tr>
+      <tr><td>Barreira</td><td>consultivo</td><td>consensus/receipt.yaml</td></tr>
+      <tr><td>Selar</td><td>critérios task</td><td>config/authorization_gate/</td></tr>
+      <tr><td>Aceitar</td><td>revisor · entregas</td><td>accept record</td></tr>
+      <tr><td>Observar</td><td>fluxo-events</td><td>manter</td></tr>
+      <tr><td>Propagar</td><td>stack_map foundation</td><td>+ categoria descent</td></tr>
+    </tbody>
+  </table>
+  <div class="snip-head">Fluxo do mantenedor <span class="snip-lang">bash</span></div>
+  <pre class="snip"># 1) Evoluir no canônico (guia 07)
+# 2) Propagar
+./install-harness /path/meu-app
+# 3) Usar no filho — SDD com descent/, pre antes de build</pre>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Comparativo install lado a lado: guia <b>05</b>. Detalhe harness foundation: guia <b>04</b>.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv"><strong>Canônico = código dos gates; filho = produto equipado.</strong></div></div>
+</div>
+</section>
+
+<section id="revisao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">09</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Checagem</div>
+      <h2>O que você quer — em uma página.</h2>
+      <p class="intro">Use as respostas abaixo para <strong>explicar o projeto</strong> a outra pessoa ou para <strong>retomar</strong> depois de pausa. Trio = <strong>referência</strong>; entrega = <strong>harness evoluído</strong> + install no app.</p>
+    </div>
+  </div>
+  <div class="four">
+    <article class="card" style="--c:var(--purple)"><div class="label">Princípio</div><h3>Papéis separados</h3><p>Quem sequencia, decompõe, sela e aceita <strong>não</strong> é a mesma função</p></article>
+    <article class="card" style="--c:var(--red)"><div class="label">Hoje</div><h3>Lacunas</h3><p>Ordem ainda <strong>pode</strong> ser quebrada — sessão <strong>03</strong></p></article>
+    <article class="card" style="--c:var(--accent)"><div class="label">Evoluir</div><h3>Mapa</h3><p><strong>O quê</strong> construir — sessão <strong>04</strong>; <strong>como</strong> — guia <strong>07</strong></p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Filho</div><h3>Install</h3><p>Seu app recebe método por <strong>/install-harness</strong> — sem trio instalado</p></article>
+  </div>
+  <div class="check check-reveal">
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Qual é a meta deste estudo?</span>
+      </summary>
+      <div class="chk-a"><strong>Trazer para dentro do harness</strong> o que torna Converge+Seamwise+Task-Spec confiáveis: <strong>papéis claros</strong> (quem faz cada tipo de decisão) e <strong>ordem que a máquina respeita</strong> (não só texto no agent). Você <strong>não</strong> precisa instalar esses três produtos no repositório do app — evolui o <strong>framework canônico</strong> e propaga com <strong>install-harness</strong>.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Quem sequencia, decompõe, sela e aceita?</span>
+      </summary>
+      <div class="chk-a">No <strong>trio</strong>, Converge <strong>sequencia</strong> (próximo passo e verificações), Seamwise <strong>decompõe</strong> (plano e costuras), Task-Spec <strong>sela</strong> (autoriza executar uma task) e <strong>aceita</strong> (supervisor fecha a entrega). No <strong>harness alvo</strong>, isso vira peças nativas: <strong>descent_gate</strong>, <strong>compose/plan-review</strong>, <strong>authorization_gate</strong> e <strong>accept record</strong> — ver tabela sessão <strong>02</strong>. <strong>Capturar ideia</strong> continua no chat/agents; o condutor <strong>só avança</strong> se o disco tiver o que precisa.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">O que falta no harness hoje?</span>
+      </summary>
+      <div class="chk-a">Hoje o harness <strong>orienta</strong> bem (agents, handoff, revisor, evidence), mas <strong>falta travar</strong> como o trio: verificação <strong>antes</strong> da fase (<code>pre</code>), <strong>consensus</strong> antes do build, <strong>selo</strong> distinto de “testes passaram”, pastas <strong>descent</strong> e plano <strong>amarrado</strong> antes de <code>/to-tasks</code>. A sessão <strong>03</strong> lista linha a linha; resumo: <strong>chat não pode ser a única catraca</strong>.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">O que fazer na prática?</span>
+      </summary>
+      <div class="chk-a"><strong>1)</strong> Ler sessões <strong>02–04</strong> deste guia para alinhar vocabulário. <strong>2)</strong> Abrir guia <strong>07</strong> e seguir fases <strong>0–8</strong> no repositório <strong>canônico</strong> (ADR primeiro, depois kernels, depois install no mapa). <strong>3)</strong> Rodar <strong><code>/install-harness</code></strong> em um <strong>app de exemplo</strong> e provar que <strong>pular</strong> consensus ou selo <strong>falha</strong> — não só “o agent pediu desculpas”.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Devo instalar Converge, Seamwise e Task-Spec no mesmo repo do harness?</span>
+      </summary>
+      <div class="chk-a"><strong>Não</strong> — fora do escopo deste estudo. Misturar <strong>dois métodos</strong> (trio + harness) no mesmo app gera <strong>dois condutores</strong> e confusão de autoridade. A meta é <strong>um</strong> método harness <strong>evoluído</strong>, inspirado no trio. Se quiser o trio <strong>literal</strong>, use os guias <strong>01–03</strong> no produto — é outro caminho, não este.</div>
+    </details>
+  </div>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Próximo</div><div class="cv">Guia <strong>07</strong>, fase <strong>0</strong> — ADR de autoridade nativa antes de codificar gates</div></div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv"><strong>Referência trio · evolução no canônico · rigor no filho via install.</strong></div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="shell">
+  <div class="big">Sessão 6 · O que evoluir</div>
+  <p>Meta = mesmo princípio do trio dentro do harness (papéis separados, sequência verificável). Lacunas na sessão 03; mapa na 04; obra no guia 07.</p>
+  <div class="sources">Sketch comparativo do harness canônico v2, leitura de 16 de outubro de 2026.</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const WORDS_PER_MINUTE = 210;
+  const bar = document.getElementById('progress');
+  const readtime = document.getElementById('readtime');
+
+  function paintProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  function estimateReadTime() {
+    const words = document.querySelector('main').innerText.trim().split(/\s+/).length;
+    readtime.textContent = '≈ ' + Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min';
+  }
+
+  function initOrbitMotion() {
+    const figure = document.querySelector('.orbit-figure--motion');
+    if (!figure) return;
+    const bodies = figure.querySelectorAll('.orbit-body');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bodies.forEach(function (g) {
+        const x = g.getAttribute('data-x');
+        const y = g.getAttribute('data-y');
+        if (x && y) g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        g.querySelectorAll('animateMotion').forEach(function (node) { node.remove(); });
+      });
+      return;
+    }
+    figure.classList.add('orbit-figure--live');
+  }
+
+  addEventListener('scroll', paintProgress, { passive: true });
+  paintProgress();
+  estimateReadTime();
+  initOrbitMotion();
+})();
+</script>
+</body>
+</html>

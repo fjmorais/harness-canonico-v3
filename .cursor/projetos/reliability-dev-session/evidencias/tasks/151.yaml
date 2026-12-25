@@ -1,0 +1,30 @@
+task_id: "151"
+criteria:
+  test_missing_file_is_first_run:
+    id: test_missing_file_is_first_run
+    command: "python3 -m pytest -q tests/reliability_gate/test_cap_io.py::test_missing_file_is_first_run"
+    test_paths:
+      - "tests/reliability_gate/test_cap_io.py::test_missing_file_is_first_run"
+    exit_code: 0
+    log_path: "logs/151/test_missing_file_is_first_run.log"
+  test_over_cap_does_not_rotate:
+    id: test_over_cap_does_not_rotate
+    command: "python3 -m pytest -q tests/reliability_gate/test_cap_io.py::test_over_cap_does_not_rotate"
+    test_paths:
+      - "tests/reliability_gate/test_cap_io.py::test_over_cap_does_not_rotate"
+    exit_code: 0
+    log_path: "logs/151/test_over_cap_does_not_rotate.log"
+  test_over_cap_returns_ask:
+    id: test_over_cap_returns_ask
+    command: "python3 -m pytest -q tests/reliability_gate/test_cap_io.py::test_over_cap_returns_ask"
+    test_paths:
+      - "tests/reliability_gate/test_cap_io.py::test_over_cap_returns_ask"
+    exit_code: 0
+    log_path: "logs/151/test_over_cap_returns_ask.log"
+  test_unreadable_ledger_fail_closed:
+    id: test_unreadable_ledger_fail_closed
+    command: "python3 -m pytest -q tests/reliability_gate/test_cap_io.py::test_unreadable_ledger_fail_closed"
+    test_paths:
+      - "tests/reliability_gate/test_cap_io.py::test_unreadable_ledger_fail_closed"
+    exit_code: 0
+    log_path: "logs/151/test_unreadable_ledger_fail_closed.log"

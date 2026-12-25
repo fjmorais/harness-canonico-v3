@@ -1,0 +1,30 @@
+task_id: "135"
+criteria:
+  test_claude_pr_exits_2:
+    id: test_claude_pr_exits_2
+    command: "python3 -m pytest -q tests/agent_policies/test_generate_pr.py::test_claude_pr_exits_2"
+    test_paths:
+      - "tests/agent_policies/test_generate_pr.py"
+    exit_code: 0
+    log_path: "logs/135/test_claude_pr_exits_2.log"
+  test_cursor_pr_permission_deny:
+    id: test_cursor_pr_permission_deny
+    command: "python3 -m pytest -q tests/agent_policies/test_generate_pr.py::test_cursor_pr_permission_deny"
+    test_paths:
+      - "tests/agent_policies/test_generate_pr.py"
+    exit_code: 0
+    log_path: "logs/135/test_cursor_pr_permission_deny.log"
+  test_generate_includes_deny_and_pr:
+    id: test_generate_includes_deny_and_pr
+    command: "python3 -m pytest -q tests/agent_policies/test_generate_pr.py::test_generate_includes_deny_and_pr"
+    test_paths:
+      - "tests/agent_policies/test_generate_pr.py"
+    exit_code: 0
+    log_path: "logs/135/test_generate_includes_deny_and_pr.log"
+  test_pr_message_mentions_pull_request:
+    id: test_pr_message_mentions_pull_request
+    command: "python3 -m pytest -q tests/agent_policies/test_generate_pr.py::test_pr_message_mentions_pull_request"
+    test_paths:
+      - "tests/agent_policies/test_generate_pr.py"
+    exit_code: 0
+    log_path: "logs/135/test_pr_message_mentions_pull_request.log"

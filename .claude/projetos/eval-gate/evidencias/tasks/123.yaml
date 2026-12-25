@@ -1,0 +1,30 @@
+task_id: "123"
+criteria:
+  check-ignores-missing-eval:
+    id: check-ignores-missing-eval
+    command: "python3 -m pytest -q tests/eval_gate/test_close.py::test_evidence_check_ignores_missing_eval"
+    test_paths:
+      - "tests/eval_gate/test_close.py::test_evidence_check_ignores_missing_eval"
+    exit_code: 0
+    log_path: "logs/123/check-ignores-missing-eval.log"
+  close-writes-eval-counts:
+    id: close-writes-eval-counts
+    command: "python3 -m pytest -q tests/eval_gate/test_close.py::test_close_writes_eval_counts"
+    test_paths:
+      - "tests/eval_gate/test_close.py::test_close_writes_eval_counts"
+    exit_code: 0
+    log_path: "logs/123/close-writes-eval-counts.log"
+  collect-does-not-run-eval:
+    id: collect-does-not-run-eval
+    command: "python3 -m pytest -q tests/eval_gate/test_close.py::test_collect_does_not_run_eval"
+    test_paths:
+      - "tests/eval_gate/test_close.py::test_collect_does_not_run_eval"
+    exit_code: 0
+    log_path: "logs/123/collect-does-not-run-eval.log"
+  scorecard-shows-fraction:
+    id: scorecard-shows-fraction
+    command: "python3 -m pytest -q tests/eval_gate/test_close.py::test_scorecard_shows_eval_fraction"
+    test_paths:
+      - "tests/eval_gate/test_close.py::test_scorecard_shows_eval_fraction"
+    exit_code: 0
+    log_path: "logs/123/scorecard-shows-fraction.log"

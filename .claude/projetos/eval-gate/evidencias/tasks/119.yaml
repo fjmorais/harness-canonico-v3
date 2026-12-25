@@ -1,0 +1,30 @@
+task_id: "119"
+criteria:
+  fail-all-pass-divergence:
+    id: fail-all-pass-divergence
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_de.py::test_de_expected_fail_passing_all_is_divergence"
+    test_paths:
+      - "tests/eval_gate/test_golden_de.py::test_de_expected_fail_passing_all_is_divergence"
+    exit_code: 0
+    log_path: "logs/119/fail-all-pass-divergence.log"
+  no-direct-identifier:
+    id: no-direct-identifier
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_de.py::test_de_fixtures_have_no_direct_identifier"
+    test_paths:
+      - "tests/eval_gate/test_golden_de.py::test_de_fixtures_have_no_direct_identifier"
+    exit_code: 0
+    log_path: "logs/119/no-direct-identifier.log"
+  pass-three-assertions:
+    id: pass-three-assertions
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_de.py::test_de_pass_holds_three_assertions"
+    test_paths:
+      - "tests/eval_gate/test_golden_de.py::test_de_pass_holds_three_assertions"
+    exit_code: 0
+    log_path: "logs/119/pass-three-assertions.log"
+  three-cases-polarities:
+    id: three-cases-polarities
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_de.py::test_de_has_three_cases_and_both_polarities"
+    test_paths:
+      - "tests/eval_gate/test_golden_de.py::test_de_has_three_cases_and_both_polarities"
+    exit_code: 0
+    log_path: "logs/119/three-cases-polarities.log"

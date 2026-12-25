@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Guia de leitura da master class do Agent Harness. Como retomar um trabalho interrompido sem repetir um efeito que já aconteceu.">
+<title>Guia de Leitura · Sessão 5 de 8 · Confiabilidade</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* shared.css */
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* guia.css */
+/* Tokens, film-grain e reduced-motion base: styles/shared.css (inlined antes). Não redeclare cores aqui. */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTCAMP DARK FACTORY — READING GUIDE DESIGN SYSTEM
+   tokens → atmosphere → hero → toc → sections → components → responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+::selection{background:var(--purple);color:var(--code-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* ── atmosphere ── */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));z-index:1000;box-shadow:0 0 14px rgba(74,158,255,.55)}
+.atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.18}
+.o1{width:48vw;height:48vw;background:var(--purple);left:-18vw;top:-15vw}
+.o2{width:42vw;height:42vw;background:var(--accent);right:-18vw;top:20vh;opacity:.12}
+.o3{width:36vw;height:36vw;background:var(--gold);left:35vw;bottom:-26vw;opacity:.07}
+.grid{
+ position:absolute;left:50%;bottom:-18%;width:150%;height:55%;
+ transform:translateX(-50%) perspective(1100px) rotateX(65deg);transform-origin:50% 0%;
+ background-image:linear-gradient(rgba(120,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.06) 1px,transparent 1px);
+ background-size:58px 58px;
+ -webkit-mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+ mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+}
+
+/* ── hero ── */
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hero{padding:90px 0 52px;min-height:78vh;display:flex;align-items:center}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+ font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+ background:var(--purple);padding:6px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(167,139,250,.25)
+}
+.tag::before{content:"◆";opacity:.7}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--purple);margin:24px 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(44px,5.8vw,78px);line-height:.94;letter-spacing:-1.5px}
+h1 span{color:var(--purple)}
+.lede{font-family:var(--editorial);font-size:clamp(20px,2.1vw,27px);line-height:1.45;color:var(--dim);max-width:56ch;margin-top:26px}
+.lede strong{color:var(--text);font-weight:600}
+.quote{margin-top:34px;padding-left:24px;border-left:2px solid var(--purple)}
+.quote b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,48px);font-weight:400;line-height:1.06}
+.quote span{font-family:var(--editorial);font-style:italic;color:var(--dim)}
+.hero-card,.card,.panel{
+ border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%),var(--surface);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 28px 70px -42px #000;
+}
+.hero-card{padding:28px}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.hero-card .n{font-family:var(--numeric);font-size:38px;font-weight:700;color:var(--cyan);margin-top:4px}
+.hero-card p{font-family:var(--editorial);color:var(--dim);margin:4px 0 0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.meta .m{border-left:1px solid var(--rule);padding-left:12px}
+.meta .m:first-child{border-left:0;padding-left:0}
+.meta .mk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute)}
+.meta .mv{font-family:var(--editorial);font-size:14px;color:var(--text);margin-top:4px}
+
+/* ── camadas map (master class — após hero, antes do sumário) ── */
+.camadas-map{
+ padding:8px 0 44px;margin-bottom:4px;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(180deg,rgba(167,139,250,.04),transparent 42%);
+}
+.camadas-map-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.camadas-map-kicker{
+ font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:0 0 8px
+}
+.camadas-map h2{font-size:clamp(28px,3.2vw,42px);line-height:1.05;margin:0 0 10px}
+.camadas-map-tagline{
+ font-family:var(--editorial);font-size:17px;line-height:1.5;color:var(--dim);margin:0 0 18px;max-width:48ch
+}
+.camadas-map-tagline strong{color:var(--text);font-weight:600}
+.orbit-figure{margin:0}
+.orbit-figure svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.orbit-figure--motion.orbit-figure--live .orbit-sun{
+ animation:orbit-sun-pulse 4.2s ease-in-out infinite
+}
+.orbit-figure--motion.orbit-figure--live .orbit-ring--active{
+ animation:orbit-ring-glow 3.6s ease-in-out infinite
+}
+@keyframes orbit-sun-pulse{
+ 0%,100%{filter:drop-shadow(0 0 16px rgba(251,191,36,.45))}
+ 50%{filter:drop-shadow(0 0 22px rgba(251,191,36,.72))}
+}
+@keyframes orbit-ring-glow{
+ 0%,100%{opacity:.88}
+ 50%{opacity:1}
+}
+.orbit-sun{fill:var(--gold);filter:drop-shadow(0 0 16px rgba(251,191,36,.5))}
+.orbit-sun-label{font-family:var(--mono);font-size:10px;fill:var(--text);font-weight:700}
+.orbit-ring{fill:none}
+.orbit-ring--active{filter:drop-shadow(0 0 6px rgba(167,139,250,.35))}
+.orbit-node{opacity:.7}
+.orbit-node--active{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.orbit-node-label{font-family:var(--mono);font-size:10px;font-weight:700;opacity:.85}
+.orbit-active-label{font-family:var(--mono);font-size:12px;font-weight:800;fill:var(--text)}
+.orbit-figure figcaption{
+ font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:12px;line-height:1.45
+}
+.orbit-figure figcaption strong{color:var(--purple)}
+.camadas-legend{
+ list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px
+}
+.camada-leg a{
+ display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+ padding:10px 12px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:inherit;
+ transition:border-color .15s,background .15s
+}
+.camada-leg a:hover{border-color:var(--border);background:var(--surface2)}
+.camada-leg .cl-n{
+ grid-row:1/span 2;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--lc);align-self:center
+}
+.camada-leg .cl-t{font-family:var(--display);font-size:17px;line-height:1.1;color:var(--text)}
+.camada-leg .cl-d{
+ grid-column:2;font-family:var(--editorial);font-size:13px;line-height:1.35;color:var(--mute)
+}
+.camada-leg--active a{
+ border-color:color-mix(in srgb,var(--lc) 55%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,transparent),transparent 70%);
+ box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 40%,transparent)
+}
+.camada-leg--active .cl-t{color:var(--text)}
+
+/* ── toc ── */
+nav.toc{
+ position:sticky;top:14px;z-index:20;margin:0 auto 44px;width:min(1180px,calc(100% - 40px));
+ background:rgba(17,17,20,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;
+ padding:10px;display:flex;gap:7px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)
+}
+nav.toc a{white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--surface3);color:var(--text)}
+
+/* ── sections ── */
+section{scroll-margin-top:80px;padding:54px 0}
+.section-head{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.num{font-family:var(--display);font-size:112px;line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.38)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.8px;margin-top:6px}
+.intro{font-family:var(--editorial);font-size:19px;line-height:1.55;color:var(--dim);max-width:72ch;margin-top:12px}
+.intro strong{color:var(--text);font-weight:600}
+.prose{font-family:var(--editorial);font-size:18px;color:var(--prose);line-height:1.72;max-width:78ch}
+.prose p{margin:0 0 18px}
+.prose strong{color:var(--text);font-weight:600}
+.prose code,.code{
+ font-family:var(--mono);font-size:.84em;color:var(--code-text);background:var(--code);border:1px solid var(--border);padding:2px 6px;border-radius:5px
+}
+
+/* ── components ── */
+.callout{
+ margin:26px 0;border:1px solid color-mix(in srgb,var(--c,var(--purple)) 58%,transparent);border-radius:14px;
+ padding:19px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--purple)) 12%,transparent),rgba(255,255,255,.015))
+}
+.callout .ck{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));margin-bottom:6px}
+.callout .cv{font-family:var(--editorial);font-size:18px;line-height:1.5;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;padding:22px;overflow:hidden}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:var(--c,var(--purple));box-shadow:0 0 18px var(--c,var(--purple))}
+.card .label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));font-weight:800}
+.card h3{font-size:28px;line-height:1.04;margin-top:10px}
+.card p,.card li{font-family:var(--editorial);font-size:15.5px;line-height:1.48;color:var(--dim)}
+.card strong{color:var(--text);font-weight:600}
+.card ul{padding-left:18px;margin:12px 0 0}
+.flow{display:grid;grid-template-columns:repeat(var(--steps,5),1fr);gap:7px;margin:24px 0}
+.pass{padding:14px 10px;border:1px solid var(--border);border-top:2px solid var(--pc,var(--gold));border-radius:10px;background:var(--surface);min-height:125px}
+.pass .pn{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--pc,var(--gold))}
+.pass .pt{font-family:var(--display);font-size:18px;line-height:1;margin-top:8px}
+.pass .pd{font-family:var(--editorial);font-size:11.5px;line-height:1.35;color:var(--dim);margin-top:7px}
+.pass.hot{box-shadow:0 0 28px -16px var(--pc,var(--gold));border-color:color-mix(in srgb,var(--pc,var(--gold)) 55%,transparent)}
+.timeline{border-left:2px solid rgba(167,139,250,.35);padding-left:20px;margin:24px 0}
+.ti{position:relative;padding:0 0 21px 4px}
+.ti::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--purple));box-shadow:0 0 14px var(--tc,var(--purple))}
+.ti .time{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--tc,var(--purple));font-weight:800}
+.ti .title{font-family:var(--display);font-size:24px;line-height:1.1;margin-top:4px}
+.ti .desc{font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:4px}
+.matrix{width:100%;border-collapse:collapse;margin:22px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:13px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute);background:rgba(255,255,255,.025)}
+.matrix td{font-family:var(--editorial);font-size:14.5px;color:var(--dim)}
+.matrix td:first-child{color:var(--text);font-weight:600}
+.rail{display:grid;gap:9px;margin:20px 0}
+.rr{display:grid;grid-template-columns:70px 160px 1fr;gap:15px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rr .rnum{font-family:var(--display);font-size:28px;color:var(--gold)}
+.rr .rname{font-family:var(--display);font-size:22px}
+.rr .rdesc{font-family:var(--editorial);color:var(--dim)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.check-reveal{grid-template-columns:1fr;gap:12px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface)}
+.box{width:24px;height:24px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-family:var(--mono);font-size:12px}
+.chk div:last-child{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.4}
+.chk strong{color:var(--text);font-weight:600}
+details.chk-reveal{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+details.chk-reveal summary{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px 16px;cursor:pointer;list-style:none}
+details.chk-reveal summary::-webkit-details-marker{display:none}
+.chk-toggle{width:28px;height:28px;border:1px solid var(--purple);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:18px;font-weight:700;line-height:1;color:var(--purple);transition:transform .2s ease,background .2s ease}
+details.chk-reveal[open] .chk-toggle{transform:rotate(45deg);background:rgba(167,139,250,.12)}
+.chk-q{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.45}
+.chk-q strong{color:var(--text);font-weight:600}
+.chk-a{padding:0 16px 16px 60px;font-family:var(--editorial);font-size:15px;line-height:1.5;color:var(--dim);border-top:1px solid var(--rule)}
+.chk-a strong{color:var(--text)}
+
+/* ── footer ── */
+.footer{padding:52px 0 80px;border-top:1px solid var(--rule);margin-top:40px}
+.footer .big{font-family:var(--display);font-size:52px;line-height:1;color:var(--text)}
+.footer p{font-family:var(--editorial);color:var(--dim);max-width:70ch}
+.sources{font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--mute);margin-top:24px}
+.sources a,.prose a,.matrix a,.card a{color:var(--cyan)}
+.panel{padding:24px;margin-top:24px}
+.imagine{margin:0 0 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+ border:1px dashed color-mix(in srgb,var(--c,var(--gold)) 50%,transparent);border-radius:16px;padding:18px 20px;
+ background:color-mix(in srgb,var(--c,var(--gold)) 6%,transparent)}
+.imagine .ic{font-family:var(--display);font-size:40px;line-height:.8;color:var(--c,var(--gold))}
+.imagine .il{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:6px}
+.imagine p{margin:0;font-family:var(--editorial);font-size:18.5px;line-height:1.55;color:var(--text);font-style:italic}
+.takeaway{margin-top:28px;padding:16px 20px;border-left:3px solid var(--c,var(--green));background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.takeaway .tl{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--green))}
+.takeaway .tv{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.how div{border-top:2px solid var(--hc,var(--gold));padding-top:8px;font-family:var(--editorial);font-size:14px;color:var(--dim)}
+.how b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--hc,var(--gold))}
+.snip-head{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:22px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.snip-head .snip-lang{font-weight:600;color:var(--cyan);text-transform:none;letter-spacing:.5px}
+pre.snip{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto;margin:0 0 20px;white-space:pre}
+.snip-head+pre.snip{border-top-left-radius:0;border-top-right-radius:0;margin-top:0;border-top-color:transparent}
+figure.fig{margin:28px 0 24px}
+figure.fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:14px;background:var(--code);box-shadow:0 24px 60px -40px #000}
+figure.fig .fig-cap{margin-top:10px;font-family:var(--editorial);font-size:14px;line-height:1.45;color:var(--dim)}
+figure.fig .fig-cap a{color:var(--cyan)}
+figure.fig-embed{margin:28px 0 24px}
+iframe.fig-live{display:block;width:100%;min-height:min(720px,85vh);border:0;border-radius:14px;background:#0f1419;box-shadow:0 24px 60px -40px #000}
+details.beat{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+details.beat summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.beat summary::-webkit-details-marker{display:none}
+details.beat .bn{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold)}
+details.beat .bt{font-family:var(--display);font-size:22px}
+details.beat .why,details.beat .proof,details.beat .fail{margin:0;padding:0 16px 12px;font-family:var(--editorial);color:var(--dim)}
+details.beat pre.cmd{margin:0 16px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre-wrap}
+
+/* ── responsive / print / motion ── */
+@media(max-width:920px){
+ .camadas-map-grid{grid-template-columns:1fr}
+ .hero-grid,.two,.three,.four,.how,.section-head,.check,.imagine{grid-template-columns:1fr}
+ .num{font-size:70px}.flow{grid-template-columns:repeat(3,1fr)}
+ .rr{grid-template-columns:50px 1fr}.rr .rdesc{grid-column:2}
+ .meta{grid-template-columns:1fr}.meta .m{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(max-width:600px){
+ .shell,nav.toc{width:min(100% - 24px,1180px)}
+ .hero{padding-top:60px}.hero-grid{gap:30px}h1{font-size:42px;line-height:1}
+ .flow{grid-template-columns:1fr 1fr}.prose{font-size:17px}
+}
+@media print{
+ .atmo,.progress,nav.toc{display:none!important}
+ body{background:#fff;color:#111}.hero,.card,.panel,.chk,.pass{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .orbit-figure--motion.orbit-figure--live .orbit-sun,
+ .orbit-figure--motion.orbit-figure--live .orbit-ring--active{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="atmo" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="tag">Master class · Agent Harness</span>
+      <div class="eyebrow">Guia de leitura · Camada 5 de 8</div>
+      <h1>Caiu no meio?<br><span>Não repita o estrago.</span></h1>
+      <p class="lede">Nos capítulos <a href="../html/01-orquestracao.html">1</a>–<a href="../html/04-ferramentas.html">4</a>, o <strong><code>relatorio-mensal</code></strong> ganhou <strong>ordem</strong>, <strong>pacote por fase</strong>, <strong>lições entre sessões</strong> e <strong>ferramentas com conferência antes de rodar</strong>. A sessão ainda <strong>cai</strong> — rede, bateria, janela fechada. Reabrir o chat é fácil; o difícil é saber se aquele passo que <strong>mexe no mundo</strong> (publicar arquivo, disparar job) <strong>já terminou lá fora</strong>. Esta camada responde: <strong>como voltar sem repetir a consequência?</strong></p>
+      <div class="quote">
+        <b>“O bilhete diz que o passo começou. Não diz o comando e não termina o passo.”</b>
+        <span>A camada está forte no quadro de 15 de outubro. Ela lembra e pergunta. Não conserta nada sozinha.</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="k">tempo de leitura estimado</div>
+      <div class="n" id="readtime">≈ 10 min</div>
+      <p>Continua a história do pedido de exemplo. Leia na ordem. Cada capítulo usa o anterior.</p>
+      <div class="meta">
+        <div class="m"><div class="mk">Papel</div><div class="mv">Confiabilidade</div></div>
+        <div class="m"><div class="mk">Lentes</div><div class="mv">Quem retoma o trabalho e quem decide o próximo passo</div></div>
+        <div class="m"><div class="mk">Limite</div><div class="mv">Sem religar trabalho e sem reparar dado.</div></div>
+      </div>
+      <div class="how">
+        <div style="--hc:var(--purple)"><b>O fio</b>o mesmo projeto, sessão interrompida</div>
+        <div style="--hc:var(--gold)"><b>Imagine</b>a cena, em linguagem de todo dia</div>
+        <div style="--hc:var(--accent)"><b>Por dentro</b>a ideia, sem jargão</div>
+        <div style="--hc:var(--cyan)"><b>Na planta</b>o harness de verdade</div>
+        <div style="--hc:var(--green)"><b>Leve daqui</b>uma frase</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<section class="camadas-map" aria-labelledby="camadas-map-title">
+  <div class="shell camadas-map-grid">
+    <div class="camadas-map-viz">
+      <p class="camadas-map-kicker">Mapa do harness</p>
+      <h2 id="camadas-map-title">As 8 camadas em órbita</h2>
+      <p class="camadas-map-tagline">Quase todo o valor fica <strong>ao redor</strong> do loop do agente — não só no modelo.</p>
+      <figure class="orbit-figure orbit-figure--motion">
+        <svg viewBox="0 0 600 400" role="img" aria-label="Oito órbitas elípticas; camada 5 em destaque">
+          <g class="orbit-tilt" transform="rotate(-18 300 200)">
+          <circle class="orbit-sun" cx="300.0" cy="200.0" r="20" />
+          <text class="orbit-sun-label" x="300.0" y="205.0" text-anchor="middle">Agent loop</text>
+          <ellipse class="orbit-ring" data-layer="1" cx="300.0" cy="200.0" rx="60.0" ry="21.6" style="stroke:var(--purple);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="2" cx="300.0" cy="200.0" rx="84.0" ry="30.2" style="stroke:var(--cyan);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="3" cx="300.0" cy="200.0" rx="108.0" ry="38.9" style="stroke:var(--accent);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="4" cx="300.0" cy="200.0" rx="132.0" ry="47.5" style="stroke:var(--gold);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring orbit-ring--active" data-layer="5" cx="300.0" cy="200.0" rx="156.0" ry="56.2" style="stroke:var(--green);opacity:0.92;stroke-width:2.4px" />
+          <ellipse class="orbit-ring" data-layer="6" cx="300.0" cy="200.0" rx="180.0" ry="64.8" style="stroke:var(--cyan);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="7" cx="300.0" cy="200.0" rx="204.0" ry="73.4" style="stroke:var(--silver);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="8" cx="300.0" cy="200.0" rx="228.0" ry="82.1" style="stroke:var(--red);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <g class="orbit-body" data-layer="1" data-x="322.5" data-y="180.0"><animateMotion dur="61s" repeatCount="indefinite" calcMode="linear" path="M 322.48 179.97 A 60.00 21.60 0 1 0 277.52 220.03 A 60.00 21.60 0 1 0 322.48 179.97" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--purple)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--purple)">1</text></g>
+          <g class="orbit-body" data-layer="2" data-x="367.1" data-y="181.8"><animateMotion dur="70s" repeatCount="indefinite" calcMode="linear" path="M 367.09 181.80 A 84.00 30.24 0 1 0 232.91 218.20 A 84.00 30.24 0 1 0 367.09 181.80" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--cyan)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--cyan)">2</text></g>
+          <g class="orbit-body" data-layer="3" data-x="407.4" data-y="195.9"><animateMotion dur="79s" repeatCount="indefinite" calcMode="linear" path="M 407.41 195.94 A 108.00 38.88 0 1 0 192.59 204.06 A 108.00 38.88 0 1 0 407.41 195.94" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--accent)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--accent)">3</text></g>
+          <g class="orbit-body" data-layer="4" data-x="419.6" data-y="220.1"><animateMotion dur="88s" repeatCount="indefinite" calcMode="linear" path="M 419.63 220.08 A 132.00 47.52 0 1 0 180.37 179.92 A 132.00 47.52 0 1 0 419.63 220.08" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--gold)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--gold)">4</text></g>
+          <g class="orbit-body" data-layer="5" data-x="387.2" data-y="246.6"><animateMotion dur="97s" repeatCount="indefinite" calcMode="linear" path="M 387.23 246.56 A 156.00 56.16 0 1 0 212.77 153.44 A 156.00 56.16 0 1 0 387.23 246.56" /><circle class="orbit-node orbit-node--active" cx="0" cy="0" r="9" style="fill:var(--green)" /><text class="orbit-active-label" x="0" y="-14" text-anchor="middle" style="fill:var(--green)">5 · Confiabilidade</text></g>
+          <g class="orbit-body" data-layer="6" data-x="309.4" data-y="264.7"><animateMotion dur="106s" repeatCount="indefinite" calcMode="linear" path="M 309.42 264.71 A 180.00 64.80 0 1 0 290.58 135.29 A 180.00 64.80 0 1 0 309.42 264.71" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--cyan)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--cyan)">6</text></g>
+          <g class="orbit-body" data-layer="7" data-x="204.2" data-y="264.8"><animateMotion dur="115s" repeatCount="indefinite" calcMode="linear" path="M 204.23 264.84 A 204.00 73.44 0 1 0 395.77 135.16 A 204.00 73.44 0 1 0 204.23 264.84" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--silver)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--silver)">7</text></g>
+          <g class="orbit-body" data-layer="8" data-x="104.6" data-y="242.3"><animateMotion dur="124s" repeatCount="indefinite" calcMode="linear" path="M 104.57 242.27 A 228.00 82.08 0 1 0 495.43 157.73 A 228.00 82.08 0 1 0 104.57 242.27" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--red)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--red)">8</text></g>
+          </g>
+        </svg>
+        <figcaption>Você está na <strong>camada 5 de 8</strong> — Confiabilidade</figcaption>
+      </figure>
+    </div>
+    <ol class="camadas-legend" aria-label="Lista das camadas">
+        <li class="camada-leg" style="--lc:var(--purple)"><a href="01-orquestracao.html"><span class="cl-n">1</span><span class="cl-t">Orquestração</span><span class="cl-d">Ordem do fluxo, recibo e painel.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--cyan)"><a href="02-contexto.html"><span class="cl-n">2</span><span class="cl-t">Contexto</span><span class="cl-d">Pacote certo por fase e passagem.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--accent)"><a href="03-memoria.html"><span class="cl-n">3</span><span class="cl-t">Memória</span><span class="cl-d">Lições entre sessões, com carimbo.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--gold)"><a href="04-ferramentas.html"><span class="cl-n">4</span><span class="cl-t">Ferramentas</span><span class="cl-d">Contrato, conferência e MCP sob demanda.</span></a></li>
+        <li class="camada-leg camada-leg--active" style="--lc:var(--green)"><a href="05-confiabilidade.html"><span class="cl-n">5</span><span class="cl-t">Confiabilidade</span><span class="cl-d">Retomar sem repetir o efeito.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--cyan)"><a href="06-avaliacao.html"><span class="cl-n">6</span><span class="cl-t">Avaliação</span><span class="cl-d">Prova offline e juiz no fechamento.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--silver)"><a href="07-custo.html"><span class="cl-n">7</span><span class="cl-t">Custo</span><span class="cl-d">Contador local de turnos e minutos.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--red)"><a href="08-governanca.html"><span class="cl-n">8</span><span class="cl-t">Governança</span><span class="cl-d">Freio de shell e três estados honestos.</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Sumário">
+  <a href="#problema">01 · O problema</a>
+  <a href="#bilhete">02 · O bilhete</a>
+  <a href="#pergunta">03 · A pergunta</a>
+  <a href="#disco">04 · Na planta</a>
+  <a href="#trava">05 · A trava</a>
+  <a href="#antes">06 · Setembro</a>
+  <a href="#hoje">07 · Hoje</a>
+  <a href="#construcao">08 · Como foi feito</a>
+  <a href="#revisao">09 · Revisão</a>
+</nav>
+
+<main>
+
+<section id="problema">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Por que existe</div>
+      <h2>Repetir um passo pode ser pior do que não terminá-lo.</h2>
+      <p class="intro">Alguns passos são inofensivos de repetir. Outros, não. <strong>O problema é não saber em qual dos dois você está</strong> quando a conversa recomeça do zero.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--green)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Você está pagando uma conta pelo celular. Aperta confirmar e a tela trava. O aplicativo fecha. Quando você abre de novo, não aparece nem comprovante nem erro. Você paga de novo? Se pagar, pode pagar duas vezes. Se não pagar, a conta pode vencer. O que você queria era um bilhete dizendo “o pagamento começou às 14h02”.</p></div></div>
+  <div class="callout" style="--c:var(--purple)"><div class="ck">Fio dos capítulos 1–4</div><div class="cv">Confiabilidade <strong>não</strong> substitui o que veio antes. Ela entra quando o trabalho <strong>para no meio</strong> de um efeito real.</div></div>
+  <table class="matrix">
+    <thead><tr><th>Cap.</th><th>O que já estava resolvido</th><th>O que <b>este</b> cap. acrescenta</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../html/01-orquestracao.html">1</a></td><td>Ordem, recibo da tarefa, painel ao vivo</td><td>Não diz se o <strong>último comando</strong> terminou lá fora</td></tr>
+      <tr><td><a href="../html/02-contexto.html">2</a></td><td>Pacote certo por fase</td><td>Não retoma <strong>Dev Loop</strong> interrompido</td></tr>
+      <tr><td><a href="../html/03-memoria.html">3</a></td><td>Lição para o <strong>mês</strong> seguinte</td><td>Não marca “publicação <strong>começou</strong> hoje às 14h”</td></tr>
+      <tr><td><a href="../html/04-ferramentas.html">4</a></td><td>Conferir pedido de tool</td><td>Não lembra <strong>shell</strong> que já rodou pela metade</td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Confiabilidade, no harness, é <b>retomar sem repetir a consequência</b>. Um agente executa passos com efeito no mundo: criar tabela, publicar CSV, enviar arquivo. Se a sessão cai no meio, a próxima <b>não enxerga</b> a pasta compartilhada nem o banco — só o chat vazio.</p>
+    <p>Rodar de novo “por via das dúvidas” é natural e <b>perigoso</b>. Passo que publica pode publicar duas vezes. A camada guarda um <b>bilhete</b> antes do passo arriscado e, na volta, <b>pergunta</b> em vez de adivinhar.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No pedido de exemplo, o relatório mensal, uma tarefa do <b>Dev Loop</b> publica o CSV do mês numa pasta compartilhada. A sessão cai depois de <b>começar</b> a publicação. Na volta, o agente precisa saber: arquivo já está lá? <b>Pular</b> o passo ou <b>repetir</b> uma vez? Sem bilhete, vira palpite.</p>
+  </div>
+  <div class="prose">
+    <p>Passos que podem repetir sem estrago às vezes se chamam <strong>idempotentes</strong> (apertar o elevador cinco vezes ≠ transferir dinheiro cinco vezes). O harness <strong>não classifica</strong> sozinho cada passo do seu projeto. Por isso <strong>anota</strong> e, na dúvida, <strong>pergunta a você</strong>.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Peça</th><th>O que faz (em uma frase)</th><th>Não confundir com</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Recibo da tarefa</strong> (cap. 1)</td><td>Prova que a task passou nos testes</td><td>Bilhete de passo <strong>no meio</strong></td></tr>
+      <tr><td><strong>PROGRESS</strong> (Dev Loop)</td><td>Diário: em qual task você parou</td><td>Caderno de bilhetes (LEDGER)</td></tr>
+      <tr><td><strong>Reliability-gate</strong> (este cap.)</td><td>Lembra se passo arriscado <strong>começou / terminou</strong></td><td>Freio de shell (cap. 8)</td></tr>
+      <tr><td><strong>Freio</strong> (cap. 8)</td><td>Bloqueia comando <strong>antes</strong> de rodar</td><td>“Já rodou?” na retomada</td></tr>
+      <tr><td><strong>Memória</strong> (cap. 3)</td><td>Lição para outra <strong>sessão/mês</strong></td><td>Pendente de <strong>hoje às 14h</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv">O perigo não é parar no meio. É voltar e adivinhar.</div></div>
+</div>
+</section>
+
+<section id="bilhete">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">O modelo mental</div>
+      <h2>Antes do passo arriscado, deixe um bilhete na porta.</h2>
+      <p class="intro">O mecanismo é simples. Antes de começar, anota que começou. Ao terminar com sucesso, anota que terminou. <strong>A última anotação é a que vale.</strong></p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Um bilhete na porta do escritório. “Fui ao banco, 14h.” Se você voltar e o bilhete ainda estiver lá, sabe que a pessoa saiu e talvez não tenha voltado. Se ao lado estiver escrito “voltei, 14h40”, sabe que o assunto foi resolvido. O bilhete não diz o que a pessoa fez no banco. Só diz que foi e se voltou.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O harness mantém um <b>caderno de bilhetes</b> (ledger), arquivo que <b>só cresce</b> — nenhuma linha é apagada. Cada bilhete tem um <b>tipo de passo</b> (identificador) e um <b>estado</b>. Antes do comando rodar: <b>pendente</b>. Depois de sucesso: <b>concluído</b>. Se alguém decide rodar de novo: <b>limpo</b> — como se o bilhete anterior não contasse mais para “posso rodar?”.</p>
+    <p>Para saber o estado, leia a <b>última linha</b> daquele passo. Concluído → na retomada pode <b>pular</b>. Pendente → algo começou e <b>não sabemos</b> se terminou lá fora. Limpo ou ausente → pode <b>rodar</b>.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> <b>O caderno não guarda o texto do comando.</b> Guarda uma <b>impressão digital</b> (hash), o tipo de passo, estado e hora. Assim senha ou dado pessoal que estivesse no comando <b>não</b> vai parar no arquivo. Consequência: o caderno <b>não reexecuta</b> nada — só <b>lembra</b> para a pessoa decidir.</p>
+  </div>
+  <div class="prose">
+    <p>No instante em que grava <strong>pendente</strong>, o harness <strong>tranca</strong> o caderno só naquele momento (evita duas sessões achando que estão livres). O comando roda <strong>fora</strong> da tranca. Se o processo morrer, a tranca cai — é o mínimo para não haver dois bilhetes “pendente” do mesmo passo ao mesmo tempo.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Estado (leitura)</th><th>Significado</th><th>Nome técnico no arquivo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Pendente</strong></td><td>Começou; fim incerto</td><td><code>pending</code></td></tr>
+      <tr><td><strong>Concluído</strong></td><td>Terminou com sucesso; pode pular</td><td><code>committed</code></td></tr>
+      <tr><td><strong>Limpo</strong></td><td>Humano escolheu repetir; bilhete “zerado”</td><td><code>cleared</code></td></tr>
+    </tbody>
+  </table>
+  <div class="three">
+    <article class="card" style="--c:var(--gold)"><div class="label">Pendente</div><h3>Começou</h3><p>Bilhete na porta <strong>antes</strong> do passo.</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Concluído</div><h3>Terminou</h3><p>Sucesso. Na volta, <strong>pula</strong> sem rodar de novo.</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Limpo</div><h3>Repetir</h3><p>Alguém disse “pode rodar outra vez”.</p></article>
+  </div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv">O bilhete diz que começou e se terminou. Não diz o que foi feito.</div></div>
+</div>
+</section>
+
+<section id="pergunta">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">A regra de hoje</div>
+      <h2>Se parou no meio, a volta pergunta. Quem decide é a pessoa.</h2>
+      <p class="intro">Quando o bilhete diz <strong>pendente</strong>, o harness <strong>não escolhe sozinho</strong> entre pular, repetir ou zerar.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Um mecânico assume um carro que outro deixou pela metade. Na ficha: “troca de óleo iniciada”. Ele não sabe se o óleo novo já entrou. Não enche de novo por precaução, nem manda o carro sair assim. Pergunta ao dono ou abre o capô e <strong>confere lá fora</strong>.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Na retomada, o Dev Loop lê o caderno, acha <b>pendente</b> e <b>para com uma pergunta</b>. Três respostas — todas <b>humanas</b>. <b>Pular:</b> você viu lá fora que deu certo; grava <b>concluído</b> sem rodar. <b>Repetir:</b> não aconteceu ou repetir é seguro; grava <b>limpo</b> e o passo pode rodar. <b>Zerar:</b> limpar o estado daquela linha de trabalho quando fizer sentido.</p>
+    <p>O agente <b>não adivinha</b> olhando a pasta nem o banco. Ele só sabe o que está no bilhete. <b>A pergunta é o desenho</b>, não esquecimento de feature.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Volta a publicação do CSV pendente. Você abre a pasta compartilhada: arquivo do mês <b>está lá</b> → responde <b>pular</b> → caderno ganha <b>concluído</b>, build segue <b>sem</b> publicar de novo. Pasta <b>vazia</b> → <b>repetir</b> → publicação roda <b>uma vez</b>, com bilhete novo.</p>
+  </div>
+  <div class="callout" style="--c:var(--gold)"><div class="ck">A regra desta camada</div><div class="cv">O harness lembra que o passo <strong>começou</strong>. <strong>Não sabe se terminou lá fora.</strong> Quem sabe é você.</div></div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv">Na dúvida, o harness pergunta. Nunca adivinha.</div></div>
+</div>
+</section>
+
+<section id="disco">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Dev Loop e caderno</div>
+      <h2>O diário diz onde parou; o bilhete diz se o passo arriscado terminou.</h2>
+      <p class="intro"><strong>Onde isso mora de verdade:</strong> sobretudo no <strong>Dev Loop</strong> (tarefa pontual com <code>--resume</code>). O fluxo SDD do relatório mensal usa <strong>recibo</strong> e <strong>pacote</strong> dos caps. 1–2 — <strong>pastas diferentes</strong>, <strong>papéis diferentes</strong>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Duas gavetas na bancada. Uma é o <strong>diário de bordo</strong>: “estou na task 2, falta testar”. A outra é o <strong>prendedor de bilhetes</strong>: “a publicação <strong>começou</strong> às 14h — ainda pendente”.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b><code>PROGRESS_{NOME}.md</code></b> — diário retomável: tasks, decisões, o que já foi marcado. <b><code>LEDGER_{NOME}.jsonl</code></b> — bilhetes em fila, um por linha, <b>sem</b> texto do comando. Mesma pasta: <code>.claude/dev/progress/</code>.</p>
+    <p>Antes de um shell arriscado, o executor chama <b><code>check</code></b>. Se responder “pode rodar”, grava <b>pendente</b>, roda, e no sucesso grava <b>concluído</b>. Se a sessão cair com <b>pendente</b>, o próximo <b><code>check</code></b> devolve <b>pergunta</b> — não executa sozinho.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Publicar CSV do relatório mensal no Dev Loop: <code>check</code> → pending → comando de publicação → sucesso → committed. Queda no meio → <code>--resume</code> → status <b>pendente</b> → você olha <code>/exports</code> → pular ou repetir.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta:</strong> módulo <code>reliability_gate</code>, sem rede e <strong>sem</strong> rodar o comando por você. Só <strong><code>run</code></strong> autoriza o shell. <strong><code>skip</code></strong> também sai “ok”, mas <strong>não</strong> executa — você já disse que pode pular. CLI: <code>python -m config.reliability_gate</code> com verbos <code>check</code>, <code>record</code>, <code>status</code>, <code>skip</code>, <code>rerun</code>, <code>reset</code>.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>O quê</th><th>Para que serve (leigo)</th><th>Onde fica</th></tr></thead>
+    <tbody>
+      <tr><td>Plano da task</td><td>O que fazer, em que ordem</td><td><code>.claude/dev/tasks/PROMPT_{NOME}.md</code></td></tr>
+      <tr><td>Diário (PROGRESS)</td><td>Onde parou para <code>--resume</code></td><td><code>.claude/dev/progress/PROGRESS_{NOME}.md</code></td></tr>
+      <tr><td>Caderno (LEDGER)</td><td>Bilhetes pendente / concluído / limpo</td><td><code>.claude/dev/progress/LEDGER_{NOME}.jsonl</code></td></tr>
+      <tr><td>Regras da camada</td><td>Teto 2 MiB, trava de 3 validações</td><td><code>config/contracts/reliability-gate.yaml</code></td></tr>
+    </tbody>
+  </table>
+  <table class="matrix">
+    <thead><tr><th>Resposta do check</th><th>Significado</th><th>Pode rodar shell?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Pode rodar</strong> (<code>run</code>)</td><td>Primeira vez ou bilhete limpo</td><td>Sim</td></tr>
+      <tr><td><strong>Pular</strong> (<code>skip</code>)</td><td>Já concluído ou você marcou pular</td><td>Não — segue sem repetir</td></tr>
+      <tr><td><strong>Perguntar</strong> (<code>ask</code>)</td><td>Pendente, disjuntor ou caderno ilegível</td><td>Não — humano decide</td></tr>
+    </tbody>
+  </table>
+  <div class="flow" style="--steps:5">
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">1</div><div class="pt">Antes</div><div class="pd"><code>check</code> — último bilhete deste passo?</div></div>
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">2</div><div class="pt">Bilhete</div><div class="pd">Grava <strong>pendente</strong> (tranca só aqui)</div></div>
+    <div class="pass hot" style="--pc:var(--gold)"><div class="pn">3</div><div class="pt">Shell</div><div class="pd">Comando arriscado roda <strong>fora</strong> do módulo</div></div>
+    <div class="pass" style="--pc:var(--green)"><div class="pn">4</div><div class="pt">Sucesso</div><div class="pd">Grava <strong>concluído</strong></div></div>
+    <div class="pass" style="--pc:var(--silver)"><div class="pn">5</div><div class="pt">Queda</div><div class="pd">Pendente na volta → <strong>pergunta</strong>, não adivinha</div></div>
+  </div>
+  <div class="rail">
+    <div class="rr"><div class="rnum">A</div><div class="rname">PROGRESS</div><div class="rdesc">“Em qual task estou?”</div></div>
+    <div class="rr"><div class="rnum">B</div><div class="rname">LEDGER</div><div class="rdesc">“Este passo arriscado terminou?”</div></div>
+    <div class="rr"><div class="rnum">C</div><div class="rname">Pessoa</div><div class="rdesc">Olha <strong>lá fora</strong> e responde pular / repetir</div></div>
+  </div>
+  <div class="prose">
+    <p>Bloco <strong>opcional</strong> — forma de uma linha no caderno (valores ilustrativos):</p>
+  </div>
+  <div class="snip-head">Trecho · linha do LEDGER (sem comando, sem segredo) <span class="snip-lang">json</span></div>
+  <pre class="snip">{&quot;pattern_id&quot;:&quot;publish_csv&quot;,&quot;status&quot;:&quot;pending&quot;,
+ &quot;command_hash&quot;:&quot;a1b2…&quot;,&quot;ts&quot;:&quot;2026-10-16T14:02:00Z&quot;}</pre>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">SDD vs Dev Loop</div><div class="cv">Fluxo <strong>relatorio-mensal</strong> em cinco fases usa <strong>evidence-gate</strong> no fim da task — não substitui bilhete de shell no meio. Dev Loop é onde a camada 5 <strong>morou primeiro</strong>.</div></div>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Com o cap. 8 (depois)</div><div class="cv"><strong>Freio</strong> = “pode rodar <strong>este</strong> comando?” <strong>Caderno</strong> = “<strong>já</strong> rodou / ficou no meio?” Camadas diferentes.</div></div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv">PROGRESS diz onde parou; LEDGER diz se o passo arriscado terminou.</div></div>
+</div>
+</section>
+
+<section id="trava">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <div class="kicker" style="color:var(--red)">Três falhas</div>
+      <h2>Três validações vermelhas seguidas, e o Dev Loop para.</h2>
+      <p class="intro">Proteção <strong>extra</strong>, <strong>só no Dev Loop</strong>: quando o agente entra em ciclo “tenta, falha nos testes, tenta de novo” sem sair do lugar.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--red)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Disjuntor na caixa de luz. Curto uma vez — religa. Desarma de novo, e de novo — <strong>para de religar</strong> e chama eletricista. Insistir queima algo.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O Dev Loop roda <b>validação do projeto</b> (testes e checagens — no harness, o comando <b><code>/validar</code></b>). <b>Três falhas seguidas</b> na <b>mesma task</b> abrem um <b>disjuntor</b>: o loop para e devolve para uma pessoa.</p>
+    <p>Isso é <b>outro contador</b> do “circuit breaker” que para quando <b>não há progresso nenhum</b>. Um conta <b>vermelho no validar</b>. O outro percebe <b>estagnação</b>. Não misture na explicação.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Nos cadernos de <b>pipeline</b> e <b>fluxo SDD</b> (decisão 019), a trava das três validações <b>não</b> entra — só bilhete + pergunta. Lá existem outros freios; a trava ficou onde o laço tentar-validar do Dev Loop doía de verdade.</p>
+  </div>
+  <div class="prose">
+    <p>Disjuntor aberto? Olhe as <strong>três</strong> falhas juntas — quase sempre contam história (corrigiu A, quebrou B). <strong>Três vermelhos seguidos raramente são azar.</strong> É sinal de decisão que o agente não pode tomar sozinho.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--red)"><div class="tl">Leve daqui</div><div class="tv">Depois de três curtos seguidos, não se religa. Chama-se alguém.</div></div>
+</div>
+</section>
+
+<section id="antes">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">06</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">Como era antes</div>
+      <h2>Em setembro, a sessão era protegida, mas a volta não.</h2>
+      <p class="intro">O harness já impedia muitos estragos. Só não sabia dizer, depois de uma queda, <strong>o que já tinha acontecido</strong> no mundo real.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Prédio com alarme, extintor e porta corta-fogo. Seguro <strong>enquanto</strong> você está lá. Falta luz no meio da mudança — ninguém sabe quais caixas já desceram pelo elevador.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Deck de 17/set/2026: sessão protegida, <b>recuperação</b> ainda parcial. Já havia Dev Loop com PROGRESS e <code>--resume</code>, freio de shell, recibo por task. <b>Faltava</b> bilhete por efeito, pergunta na volta e disjuntor de validação.</p>
+    <p>Retomar sabia <b>qual task</b>. Não sabia se o <b>último comando</b> da task fez efeito. Parece detalhe até publicar <b>duas vezes</b>.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Confiabilidade foi o <b>sétimo</b> ciclo de construção — depois de contexto e ferramentas. Dev Loop primeiro; <b>no dia seguinte</b>, mesma lógica de bilhete para pipeline e fluxo (sem disjuntor de validar).</p>
+  </div>
+  <div class="prose">
+    <p><strong>Proteger</strong> ≠ <strong>recuperar</strong>. Freio impede estrago <strong>antes</strong>. Caderno ajuda <strong>depois</strong> da queda. Esta camada não mexe no freio — acrescenta <strong>memória curta</strong> do passo arriscado.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv">Em setembro havia alarme e extintor. Faltava saber quais caixas já tinham descido.</div></div>
+</div>
+</section>
+
+<section id="hoje">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">07</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Quadro de 15 de outubro</div>
+      <h2>Forte, com três cadernos e nenhum conserto automático.</h2>
+      <p class="intro">O quadro marca confiabilidade como <strong>forte</strong>. Três cadernos, mesmo gesto: <strong>sem comando na linha</strong>, volta <strong>pergunta</strong>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Três cadernos de recados numa casa grande — cozinha, garagem, escritório. Cada um registra o que <strong>começou</strong> naquele cômodo. Nenhum faz o trabalho. Nenhum recado se perde.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Dev Loop:</b> <code>LEDGER_{NOME}.jsonl</code> ao lado do PROGRESS. <b>Pipeline:</b> <code>LEDGER_PIPELINE_{PROJETO}.jsonl</code>. <b>Fluxo SDD:</b> <code>LEDGER_FLUXO_{SLUG}.jsonl</code>. Mesma pergunta se ficou <b>pendente</b>; <b>sem</b> trava de três validações fora do Dev Loop.</p>
+    <p>A camada <b>não</b> religa trabalho, <b>não</b> repara dado, <b>não</b> executa comando, <b>não</b> tem hook automático. Caderno ilegível ou cheio (2 MiB) → <b>para</b> (fail closed) — melhor parar do que repetir estrago <b>sem</b> bilhete.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Isso contrasta com painel ao vivo (cap. 1) e contador de custo (cap. 7), que <b>fail soft</b> — seguem mesmo se telemetria falhar. Aqui, seguir sem bilhete <b>arriscaria</b> repetir efeito.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Honestidade (§1.3):</strong> caderno é arquivo <strong>local</strong> — dá para editar à mão; não é prova contra má-fé. Ajuda quem retomou de boa-fé. <strong>Não</strong> substitui freio de shell. Gravar “ok” <strong>não</strong> prova que não havia dado sensível no caminho — por isso o <strong>texto do comando fica fora</strong>.</p>
+  </div>
+  <div class="two">
+    <article class="card" style="--c:var(--green)"><div class="label">Como contar</div><h3>Lembra e pergunta.</h3><ul><li>Bilhete antes do passo.</li><li>Comando fora do caderno.</li><li>Pessoa escolhe.</li><li>Sem caderno legível, para.</li></ul></article>
+    <article class="card" style="--c:var(--red)"><div class="label">Como não contar</div><h3>Conserta sozinho.</h3><ul><li>Guarda comando para repetir.</li><li>Religa o que caiu.</li><li>Agente escolhe pular.</li><li>Segue sem gravar.</li></ul></article>
+  </div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv">Três cadernos, nenhum conserto. Na dúvida, para e pergunta.</div></div>
+</div>
+</section>
+
+<section id="construcao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">08</div>
+    <div>
+      <div class="kicker" style="color:var(--silver)">A construção</div>
+      <h2>Primeiro o Dev Loop, um dia depois o resto.</h2>
+      <p class="intro">Duas decisões em dias seguidos. A segunda <strong>copia</strong> o bilhete; a trava de três validações <strong>fica</strong> só na linha principal.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--silver)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Regra de segurança na linha de montagem. No dia seguinte, outros setores pedem a mesma regra — <strong>sem</strong> o alarme extra que só a linha principal precisa.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>ADR 012 (14/out):</b> caderno Dev Loop, pendente antes do shell, concluído no sucesso, tranca só ao gravar pendente, fail closed, <b>sem</b> hook, disjuntor de três <b><code>/validar</code></b>. <b>ADR 019 (15/out):</b> cadernos pipeline e fluxo — mesma pergunta, <b>sem</b> disjuntor.</p>
+    <p>Sem agente “reliability officer”. Na instalação (<code>/install-harness</code>), o projeto recebe <b>só as regras</b> — o contrato YAML e o código do módulo. O arquivo <b><code>LEDGER_…jsonl</code> não vem criado</b> (diferente de memória ou evidence-gate, que plantam pasta em <code>.harness/</code>). O caderno <b>surge na primeira vez</b> que um passo arriscado ganha bilhete <b>pendente</b>.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Seis verbos CLI: <b>conferir</b>, <b>anotar</b>, <b>ver estado</b>, <b>pular</b>, <b>repetir</b>, <b>zerar</b>. Nenhum roda o passo. Execução continua com quem estava trabalhando.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Freio (cap. 8)</strong> e <strong>caderno</strong> não se chamam. Freio: “este comando <strong>pode</strong>?” Caderno: “este passo <strong>já</strong> começou?” Um passa no freio e ainda precisa de bilhete; bilhete <strong>não</strong> autoriza o que o freio bloqueia.</p>
+  </div>
+  <div class="callout" style="--c:var(--silver)"><div class="ck">E se eu quiser abrir no disco?</div><div class="cv">Três tabelas <strong>depois</strong> da primeira leitura. A seção <strong>04</strong> já conta o dia a dia.</div></div>
+  <table class="matrix">
+    <thead><tr><th>Ordem</th><th>Onde abrir</th><th>Em português claro</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Seção <strong>04</strong> deste guia</td><td>PROGRESS + LEDGER no Dev Loop</td></tr>
+      <tr><td>2</td><td><code>docs/reliability-gate-cheatsheet.md</code></td><td>Uma página: check, run, skip, ask</td></tr>
+      <tr><td>3</td><td><code>config/contracts/reliability-gate.yaml</code></td><td>Teto, versão, três falhas validar</td></tr>
+      <tr><td>4</td><td><code>config/reliability_gate/</code></td><td>Código do <code>check</code> / <code>record</code></td></tr>
+      <tr><td>5</td><td>ADR <strong>012</strong></td><td>Bilhete + disjuntor Dev Loop</td></tr>
+      <tr><td>6</td><td>ADR <strong>019</strong></td><td>Pipeline e fluxo, sem disjuntor</td></tr>
+      <tr><td>7</td><td><code>docs/get-started/DEV-LOOP.md</code></td><td>Retomada <code>--resume</code> que pergunta</td></tr>
+    </tbody>
+  </table>
+  <table class="matrix">
+    <thead><tr><th>Momento</th><th>O que acontece</th></tr></thead>
+    <tbody>
+      <tr><td>Antes do shell arriscado</td><td><code>check</code> → se ok, grava <strong>pendente</strong></td></tr>
+      <tr><td>Sucesso (exit 0)</td><td>Grava <strong>concluído</strong></td></tr>
+      <tr><td>Retomada com pendente</td><td><strong>Pergunta</strong> — pular / repetir / zerar</td></tr>
+      <tr><td>Três <code>/validar</code> vermelhos (Dev Loop)</td><td>Disjuntor — para a task</td></tr>
+    </tbody>
+  </table>
+  <table class="matrix">
+    <thead><tr><th>Não é reliability-gate</th><th>Onde ir</th></tr></thead>
+    <tbody>
+      <tr><td>Task passou nos testes?</td><td>Evidence-gate (cap. 1)</td></tr>
+      <tr><td>Comando destrutivo no terminal</td><td>Agent-policies (cap. 8)</td></tr>
+      <tr><td>Tool MCP fora da fase</td><td>Context-builder (cap. 2)</td></tr>
+      <tr><td>Lição mês seguinte</td><td>Memory-gate (cap. 3)</td></tr>
+      <tr><td>Formato do pedido de tool</td><td>Tool-registry (cap. 4)</td></tr>
+    </tbody>
+  </table>
+  <div class="rail">
+    <div class="rr"><div class="rnum">01</div><div class="rname">Bilhete</div><div class="rdesc">Pendente antes, concluído depois. ADR 012.</div></div>
+    <div class="rr"><div class="rnum">02</div><div class="rname">Disjuntor</div><div class="rdesc">Três validações vermelhas — só Dev Loop.</div></div>
+    <div class="rr"><div class="rnum">03</div><div class="rname">Outros cômodos</div><div class="rdesc">Pipeline e fluxo. ADR 019.</div></div>
+  </div>
+  <div class="takeaway" style="--c:var(--silver)"><div class="tl">Leve daqui</div><div class="tv">A regra nasceu na linha principal e foi copiada, sem o alarme extra.</div></div>
+</div>
+</section>
+
+<section id="revisao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">09</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Três frases</div>
+      <h2>Se você explica cada uma com o pedido de exemplo, a sessão valeu.</h2>
+      <p class="intro">Não decore verbos CLI. Guarde as <strong>três verdades</strong>, use o <strong>+</strong> na checagem se quiser cola, e feche o fluxo abaixo.</p>
+    </div>
+  </div>
+  <div class="three">
+    <article class="card" style="--c:var(--green)"><div class="label">Verdade 01</div><h3>Repetir pode estragar.</h3><p>Voltar e rodar de novo, por dúvida, é a reação perigosa.</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">Verdade 02</div><h3>O bilhete não é o comando.</h3><p>O caderno lembra que começou. Não guarda texto e não executa.</p></article>
+    <article class="card" style="--c:var(--red)"><div class="label">Verdade 03</div><h3>A pessoa decide.</h3><p>Pendente vira pergunta. Pular, repetir ou zerar é escolha humana.</p></article>
+  </div>
+  <div class="prose">
+    <p><strong>Desenhe de confiabilidade</strong> — publicação do CSV no relatório mensal (Dev Loop):</p>
+  </div>
+  <div class="flow" style="--steps:5">
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">1</div><div class="pt">Bilhete</div><div class="pd"><code>check</code> grava <strong>pendente</strong> antes de publicar</div></div>
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">2</div><div class="pt">Queda</div><div class="pd">Sessão morre — pasta lá fora incerta</div></div>
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">3</div><div class="pt">Retomada</div><div class="pd">LEDGER ainda <strong>pendente</strong> → harness <strong>pergunta</strong></div></div>
+    <div class="pass hot" style="--pc:var(--green)"><div class="pn">4</div><div class="pt">Você</div><div class="pd">Olha <code>/exports</code> → <strong>pular</strong> ou <strong>repetir</strong></div></div>
+    <div class="pass" style="--pc:var(--silver)"><div class="pn">↺</div><div class="pt">Segue</div><div class="pd">PROGRESS + próxima task — sem publicar duas vezes</div></div>
+  </div>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">Erro comum no desenho</div><div class="cv">Se o <strong>caderno</strong> também <strong>executa</strong> o shell, o desenho está errado. Se o <strong>agente</strong> escolhe pular sem perguntar com pendente, também.</div></div>
+  <div class="check check-reveal">
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Explicar, com o pagamento pelo celular, <strong>por que voltar e repetir é perigoso</strong>.</span>
+      </summary>
+      <div class="chk-a">Tela travou <strong>sem</strong> comprovante nem erro — repetir pode <strong>duplicar</strong> o efeito (dois pagamentos). Você precisava de “<strong>começou às 14h</strong>”, não de adivinhar.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Descrever os três estados do bilhete: <strong>pendente</strong>, <strong>concluído</strong> e <strong>limpo</strong>.</span>
+      </summary>
+      <div class="chk-a"><strong>Pendente</strong> = começou, fim incerto. <strong>Concluído</strong> = sucesso, pode pular na volta. <strong>Limpo</strong> = humano liberou repetir; última linha manda.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Dizer por que o caderno <strong>não guarda o comando</strong>.</span>
+      </summary>
+      <div class="chk-a">Evitar <strong>senha/PII</strong> no arquivo; o caderno <strong>lembra</strong>, não <strong>reexecuta</strong>. Só hash + tipo de passo + estado + hora.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Explicar por que o harness <strong>pergunta</strong> em vez de escolher.</span>
+      </summary>
+      <div class="chk-a">Não vê pasta, banco nem e-mail — só bilhete. Automatizar seria <strong>chute</strong>; chute é o que a camada elimina.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Dizer onde vale a <strong>trava das três validações</strong> e onde não vale.</span>
+      </summary>
+      <div class="chk-a"><strong>Só Dev Loop</strong> (três <strong><code>/validar</code></strong> vermelhos seguidos na mesma task). <strong>Pipeline</strong> e <strong>fluxo SDD</strong>: bilhete + pergunta, <strong>sem</strong> esse disjuntor.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Separar <strong>PROGRESS</strong> e <strong>LEDGER</strong>.</span>
+      </summary>
+      <div class="chk-a"><strong>PROGRESS</strong> = diário “em qual task parei”. <strong>LEDGER</strong> = bilhetes do passo <strong>arriscado</strong> (pendente/concluído/limpo). Mesma pasta, gavetas diferentes.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Separar <strong>caderno</strong>, <strong>freio de shell</strong> e <strong>recibo da task</strong>.</span>
+      </summary>
+      <div class="chk-a"><strong>Caderno</strong> = retomada “já rodou / ficou no meio?”. <strong>Freio</strong> = bloqueia <strong>antes</strong> de rodar. <strong>Recibo</strong> (evidence) = task <strong>pronta</strong> com prova — outro momento do fluxo.</div>
+    </details>
+  </div>
+  <div class="timeline">
+    <div class="ti" style="--tc:var(--purple)"><div class="time">17 de setembro</div><div class="title">O deck</div><div class="desc">Sessão protegida, volta sem garantia.</div></div>
+    <div class="ti" style="--tc:var(--gold)"><div class="time">14 de outubro</div><div class="title">Dev Loop</div><div class="desc">Bilhete, pergunta e disjuntor. ADR 012.</div></div>
+    <div class="ti" style="--tc:var(--green)"><div class="time">15 de outubro</div><div class="title">Pipeline e fluxo</div><div class="desc">Mais dois cadernos. Quadro forte. ADR 019.</div></div>
+  </div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv">Na próxima sessão, como provar que o harness não piorou.</div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="shell">
+  <div class="big">Master class · Camada 5 · Confiabilidade</div>
+  <p>Quando o trabalho para no meio, a volta não adivinha. Pergunta.</p>
+  <div class="sources">Capítulo da master class em sketch/harness-master-class, quadro de 15 de outubro de 2026 e plano em sketch/harness-evolution, deck de 17 de setembro de 2026. As analogias e o pedido de exemplo são deste guia.</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const WORDS_PER_MINUTE = 210;
+  const bar = document.getElementById('progress');
+  const readtime = document.getElementById('readtime');
+
+  function paintProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  function estimateReadTime() {
+    const words = document.querySelector('main').innerText.trim().split(/\s+/).length;
+    readtime.textContent = '≈ ' + Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min';
+  }
+
+  function initOrbitMotion() {
+    const figure = document.querySelector('.orbit-figure--motion');
+    if (!figure) return;
+    const bodies = figure.querySelectorAll('.orbit-body');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bodies.forEach(function (g) {
+        const x = g.getAttribute('data-x');
+        const y = g.getAttribute('data-y');
+        if (x && y) g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        g.querySelectorAll('animateMotion').forEach(function (node) { node.remove(); });
+      });
+      return;
+    }
+    figure.classList.add('orbit-figure--live');
+  }
+
+  addEventListener('scroll', paintProgress, { passive: true });
+  paintProgress();
+  estimateReadTime();
+  initOrbitMotion();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+task_id: "131"
+criteria:
+  test_budget_state_has_no_seed:
+    id: test_budget_state_has_no_seed
+    command: "python3 -m pytest -q tests/budget_gate/test_install.py::test_budget_state_has_no_seed"
+    test_paths:
+      - "tests/budget_gate/test_install.py"
+    exit_code: 0
+    log_path: "logs/131/test_budget_state_has_no_seed.log"
+  test_foundation_copies_contract_and_hooks:
+    id: test_foundation_copies_contract_and_hooks
+    command: "python3 -m pytest -q tests/budget_gate/test_install.py::test_foundation_copies_contract_and_hooks"
+    test_paths:
+      - "tests/budget_gate/test_install.py"
+    exit_code: 0
+    log_path: "logs/131/test_foundation_copies_contract_and_hooks.log"
+  test_gitignore_covers_budget_state:
+    id: test_gitignore_covers_budget_state
+    command: "python3 -m pytest -q tests/budget_gate/test_install.py::test_gitignore_covers_budget_state"
+    test_paths:
+      - "tests/budget_gate/test_install.py"
+    exit_code: 0
+    log_path: "logs/131/test_gitignore_covers_budget_state.log"
+  test_policies_hook_remains_and_budget_fail_open:
+    id: test_policies_hook_remains_and_budget_fail_open
+    command: "python3 -m pytest -q tests/budget_gate/test_install.py::test_policies_hook_remains_and_budget_fail_open"
+    test_paths:
+      - "tests/budget_gate/test_install.py"
+    exit_code: 0
+    log_path: "logs/131/test_policies_hook_remains_and_budget_fail_open.log"

@@ -1,0 +1,37 @@
+task_id: "154"
+criteria:
+  test_adr_012_scope_and_wonts:
+    id: test_adr_012_scope_and_wonts
+    command: "python3 -m pytest -q tests/reliability_gate/test_docs.py::test_adr_012_scope_and_wonts"
+    test_paths:
+      - "tests/reliability_gate/test_docs.py::test_adr_012_scope_and_wonts"
+    exit_code: 0
+    log_path: "logs/154/test_adr_012_scope_and_wonts.log"
+  test_cheatsheet_orthogonal_fail_closed:
+    id: test_cheatsheet_orthogonal_fail_closed
+    command: "python3 -m pytest -q tests/reliability_gate/test_docs.py::test_cheatsheet_orthogonal_fail_closed"
+    test_paths:
+      - "tests/reliability_gate/test_docs.py::test_cheatsheet_orthogonal_fail_closed"
+    exit_code: 0
+    log_path: "logs/154/test_cheatsheet_orthogonal_fail_closed.log"
+  test_foundation_copies_contract_without_seed:
+    id: test_foundation_copies_contract_without_seed
+    command: "python3 -m pytest -q tests/reliability_gate/test_install.py::test_foundation_copies_contract_without_seed"
+    test_paths:
+      - "tests/reliability_gate/test_install.py::test_foundation_copies_contract_without_seed"
+    exit_code: 0
+    log_path: "logs/154/test_foundation_copies_contract_without_seed.log"
+  test_gitignore_ledger_both_runtimes:
+    id: test_gitignore_ledger_both_runtimes
+    command: "python3 -m pytest -q tests/reliability_gate/test_install.py::test_gitignore_ledger_both_runtimes"
+    test_paths:
+      - "tests/reliability_gate/test_install.py::test_gitignore_ledger_both_runtimes"
+    exit_code: 0
+    log_path: "logs/154/test_gitignore_ledger_both_runtimes.log"
+  test_guides_mention_reliability_gate:
+    id: test_guides_mention_reliability_gate
+    command: "python3 -m pytest -q tests/reliability_gate/test_docs.py::test_guides_mention_reliability_gate"
+    test_paths:
+      - "tests/reliability_gate/test_docs.py::test_guides_mention_reliability_gate"
+    exit_code: 0
+    log_path: "logs/154/test_guides_mention_reliability_gate.log"

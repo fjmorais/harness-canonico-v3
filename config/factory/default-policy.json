@@ -1,0 +1,5 @@
+{
+  "targets": {"workspace": "local"},
+  "max_mode": "C",
+  "acceptance": "human"
+}

@@ -1,0 +1,30 @@
+task_id: "120"
+criteria:
+  fail-all-pass-divergence:
+    id: fail-all-pass-divergence
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_infra.py::test_infra_expected_fail_passing_all_is_divergence"
+    test_paths:
+      - "tests/eval_gate/test_golden_infra.py::test_infra_expected_fail_passing_all_is_divergence"
+    exit_code: 0
+    log_path: "logs/120/fail-all-pass-divergence.log"
+  mirror-md-to-mdc:
+    id: mirror-md-to-mdc
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_infra.py::test_infra_mirror_maps_md_to_mdc"
+    test_paths:
+      - "tests/eval_gate/test_golden_infra.py::test_infra_mirror_maps_md_to_mdc"
+    exit_code: 0
+    log_path: "logs/120/mirror-md-to-mdc.log"
+  pass-three-assertions:
+    id: pass-three-assertions
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_infra.py::test_infra_pass_holds_three_assertions"
+    test_paths:
+      - "tests/eval_gate/test_golden_infra.py::test_infra_pass_holds_three_assertions"
+    exit_code: 0
+    log_path: "logs/120/pass-three-assertions.log"
+  three-cases-polarities:
+    id: three-cases-polarities
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_infra.py::test_infra_has_three_cases_and_both_polarities"
+    test_paths:
+      - "tests/eval_gate/test_golden_infra.py::test_infra_has_three_cases_and_both_polarities"
+    exit_code: 0
+    log_path: "logs/120/three-cases-polarities.log"

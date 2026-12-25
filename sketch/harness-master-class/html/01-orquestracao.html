@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Guia de leitura da master class do Agent Harness. A ordem do trabalho, da conversa inicial à entrega, e quem confere cada passo.">
+<title>Guia de Leitura · Sessão 1 de 8 · Orquestração</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* shared.css */
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* guia.css */
+/* Tokens, film-grain e reduced-motion base: styles/shared.css (inlined antes). Não redeclare cores aqui. */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTCAMP DARK FACTORY — READING GUIDE DESIGN SYSTEM
+   tokens → atmosphere → hero → toc → sections → components → responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+::selection{background:var(--purple);color:var(--code-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* ── atmosphere ── */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));z-index:1000;box-shadow:0 0 14px rgba(74,158,255,.55)}
+.atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.18}
+.o1{width:48vw;height:48vw;background:var(--purple);left:-18vw;top:-15vw}
+.o2{width:42vw;height:42vw;background:var(--accent);right:-18vw;top:20vh;opacity:.12}
+.o3{width:36vw;height:36vw;background:var(--gold);left:35vw;bottom:-26vw;opacity:.07}
+.grid{
+ position:absolute;left:50%;bottom:-18%;width:150%;height:55%;
+ transform:translateX(-50%) perspective(1100px) rotateX(65deg);transform-origin:50% 0%;
+ background-image:linear-gradient(rgba(120,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.06) 1px,transparent 1px);
+ background-size:58px 58px;
+ -webkit-mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+ mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+}
+
+/* ── hero ── */
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hero{padding:90px 0 52px;min-height:78vh;display:flex;align-items:center}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+ font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+ background:var(--purple);padding:6px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(167,139,250,.25)
+}
+.tag::before{content:"◆";opacity:.7}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--purple);margin:24px 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(44px,5.8vw,78px);line-height:.94;letter-spacing:-1.5px}
+h1 span{color:var(--purple)}
+.lede{font-family:var(--editorial);font-size:clamp(20px,2.1vw,27px);line-height:1.45;color:var(--dim);max-width:56ch;margin-top:26px}
+.lede strong{color:var(--text);font-weight:600}
+.quote{margin-top:34px;padding-left:24px;border-left:2px solid var(--purple)}
+.quote b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,48px);font-weight:400;line-height:1.06}
+.quote span{font-family:var(--editorial);font-style:italic;color:var(--dim)}
+.hero-card,.card,.panel{
+ border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%),var(--surface);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 28px 70px -42px #000;
+}
+.hero-card{padding:28px}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.hero-card .n{font-family:var(--numeric);font-size:38px;font-weight:700;color:var(--cyan);margin-top:4px}
+.hero-card p{font-family:var(--editorial);color:var(--dim);margin:4px 0 0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.meta .m{border-left:1px solid var(--rule);padding-left:12px}
+.meta .m:first-child{border-left:0;padding-left:0}
+.meta .mk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute)}
+.meta .mv{font-family:var(--editorial);font-size:14px;color:var(--text);margin-top:4px}
+
+/* ── camadas map (master class — após hero, antes do sumário) ── */
+.camadas-map{
+ padding:8px 0 44px;margin-bottom:4px;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(180deg,rgba(167,139,250,.04),transparent 42%);
+}
+.camadas-map-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.camadas-map-kicker{
+ font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:0 0 8px
+}
+.camadas-map h2{font-size:clamp(28px,3.2vw,42px);line-height:1.05;margin:0 0 10px}
+.camadas-map-tagline{
+ font-family:var(--editorial);font-size:17px;line-height:1.5;color:var(--dim);margin:0 0 18px;max-width:48ch
+}
+.camadas-map-tagline strong{color:var(--text);font-weight:600}
+.orbit-figure{margin:0}
+.orbit-figure svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.orbit-figure--motion.orbit-figure--live .orbit-sun{
+ animation:orbit-sun-pulse 4.2s ease-in-out infinite
+}
+.orbit-figure--motion.orbit-figure--live .orbit-ring--active{
+ animation:orbit-ring-glow 3.6s ease-in-out infinite
+}
+@keyframes orbit-sun-pulse{
+ 0%,100%{filter:drop-shadow(0 0 16px rgba(251,191,36,.45))}
+ 50%{filter:drop-shadow(0 0 22px rgba(251,191,36,.72))}
+}
+@keyframes orbit-ring-glow{
+ 0%,100%{opacity:.88}
+ 50%{opacity:1}
+}
+.orbit-sun{fill:var(--gold);filter:drop-shadow(0 0 16px rgba(251,191,36,.5))}
+.orbit-sun-label{font-family:var(--mono);font-size:10px;fill:var(--text);font-weight:700}
+.orbit-ring{fill:none}
+.orbit-ring--active{filter:drop-shadow(0 0 6px rgba(167,139,250,.35))}
+.orbit-node{opacity:.7}
+.orbit-node--active{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.orbit-node-label{font-family:var(--mono);font-size:10px;font-weight:700;opacity:.85}
+.orbit-active-label{font-family:var(--mono);font-size:12px;font-weight:800;fill:var(--text)}
+.orbit-figure figcaption{
+ font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:12px;line-height:1.45
+}
+.orbit-figure figcaption strong{color:var(--purple)}
+.camadas-legend{
+ list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px
+}
+.camada-leg a{
+ display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+ padding:10px 12px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:inherit;
+ transition:border-color .15s,background .15s
+}
+.camada-leg a:hover{border-color:var(--border);background:var(--surface2)}
+.camada-leg .cl-n{
+ grid-row:1/span 2;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--lc);align-self:center
+}
+.camada-leg .cl-t{font-family:var(--display);font-size:17px;line-height:1.1;color:var(--text)}
+.camada-leg .cl-d{
+ grid-column:2;font-family:var(--editorial);font-size:13px;line-height:1.35;color:var(--mute)
+}
+.camada-leg--active a{
+ border-color:color-mix(in srgb,var(--lc) 55%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,transparent),transparent 70%);
+ box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 40%,transparent)
+}
+.camada-leg--active .cl-t{color:var(--text)}
+
+/* ── toc ── */
+nav.toc{
+ position:sticky;top:14px;z-index:20;margin:0 auto 44px;width:min(1180px,calc(100% - 40px));
+ background:rgba(17,17,20,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;
+ padding:10px;display:flex;gap:7px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)
+}
+nav.toc a{white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--surface3);color:var(--text)}
+
+/* ── sections ── */
+section{scroll-margin-top:80px;padding:54px 0}
+.section-head{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.num{font-family:var(--display);font-size:112px;line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.38)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.8px;margin-top:6px}
+.intro{font-family:var(--editorial);font-size:19px;line-height:1.55;color:var(--dim);max-width:72ch;margin-top:12px}
+.intro strong{color:var(--text);font-weight:600}
+.prose{font-family:var(--editorial);font-size:18px;color:var(--prose);line-height:1.72;max-width:78ch}
+.prose p{margin:0 0 18px}
+.prose strong{color:var(--text);font-weight:600}
+.prose code,.code{
+ font-family:var(--mono);font-size:.84em;color:var(--code-text);background:var(--code);border:1px solid var(--border);padding:2px 6px;border-radius:5px
+}
+
+/* ── components ── */
+.callout{
+ margin:26px 0;border:1px solid color-mix(in srgb,var(--c,var(--purple)) 58%,transparent);border-radius:14px;
+ padding:19px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--purple)) 12%,transparent),rgba(255,255,255,.015))
+}
+.callout .ck{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));margin-bottom:6px}
+.callout .cv{font-family:var(--editorial);font-size:18px;line-height:1.5;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;padding:22px;overflow:hidden}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:var(--c,var(--purple));box-shadow:0 0 18px var(--c,var(--purple))}
+.card .label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));font-weight:800}
+.card h3{font-size:28px;line-height:1.04;margin-top:10px}
+.card p,.card li{font-family:var(--editorial);font-size:15.5px;line-height:1.48;color:var(--dim)}
+.card strong{color:var(--text);font-weight:600}
+.card ul{padding-left:18px;margin:12px 0 0}
+.flow{display:grid;grid-template-columns:repeat(var(--steps,5),1fr);gap:7px;margin:24px 0}
+.pass{padding:14px 10px;border:1px solid var(--border);border-top:2px solid var(--pc,var(--gold));border-radius:10px;background:var(--surface);min-height:125px}
+.pass .pn{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--pc,var(--gold))}
+.pass .pt{font-family:var(--display);font-size:18px;line-height:1;margin-top:8px}
+.pass .pd{font-family:var(--editorial);font-size:11.5px;line-height:1.35;color:var(--dim);margin-top:7px}
+.pass.hot{box-shadow:0 0 28px -16px var(--pc,var(--gold));border-color:color-mix(in srgb,var(--pc,var(--gold)) 55%,transparent)}
+.timeline{border-left:2px solid rgba(167,139,250,.35);padding-left:20px;margin:24px 0}
+.ti{position:relative;padding:0 0 21px 4px}
+.ti::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--purple));box-shadow:0 0 14px var(--tc,var(--purple))}
+.ti .time{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--tc,var(--purple));font-weight:800}
+.ti .title{font-family:var(--display);font-size:24px;line-height:1.1;margin-top:4px}
+.ti .desc{font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:4px}
+.matrix{width:100%;border-collapse:collapse;margin:22px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:13px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute);background:rgba(255,255,255,.025)}
+.matrix td{font-family:var(--editorial);font-size:14.5px;color:var(--dim)}
+.matrix td:first-child{color:var(--text);font-weight:600}
+.rail{display:grid;gap:9px;margin:20px 0}
+.rr{display:grid;grid-template-columns:70px 160px 1fr;gap:15px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rr .rnum{font-family:var(--display);font-size:28px;color:var(--gold)}
+.rr .rname{font-family:var(--display);font-size:22px}
+.rr .rdesc{font-family:var(--editorial);color:var(--dim)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.check-reveal{grid-template-columns:1fr;gap:12px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface)}
+.box{width:24px;height:24px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-family:var(--mono);font-size:12px}
+.chk div:last-child{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.4}
+.chk strong{color:var(--text);font-weight:600}
+details.chk-reveal{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+details.chk-reveal summary{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px 16px;cursor:pointer;list-style:none}
+details.chk-reveal summary::-webkit-details-marker{display:none}
+.chk-toggle{width:28px;height:28px;border:1px solid var(--purple);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:18px;font-weight:700;line-height:1;color:var(--purple);transition:transform .2s ease,background .2s ease}
+details.chk-reveal[open] .chk-toggle{transform:rotate(45deg);background:rgba(167,139,250,.12)}
+.chk-q{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.45}
+.chk-q strong{color:var(--text);font-weight:600}
+.chk-a{padding:0 16px 16px 60px;font-family:var(--editorial);font-size:15px;line-height:1.5;color:var(--dim);border-top:1px solid var(--rule)}
+.chk-a strong{color:var(--text)}
+
+/* ── footer ── */
+.footer{padding:52px 0 80px;border-top:1px solid var(--rule);margin-top:40px}
+.footer .big{font-family:var(--display);font-size:52px;line-height:1;color:var(--text)}
+.footer p{font-family:var(--editorial);color:var(--dim);max-width:70ch}
+.sources{font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--mute);margin-top:24px}
+.sources a,.prose a,.matrix a,.card a{color:var(--cyan)}
+.panel{padding:24px;margin-top:24px}
+.imagine{margin:0 0 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+ border:1px dashed color-mix(in srgb,var(--c,var(--gold)) 50%,transparent);border-radius:16px;padding:18px 20px;
+ background:color-mix(in srgb,var(--c,var(--gold)) 6%,transparent)}
+.imagine .ic{font-family:var(--display);font-size:40px;line-height:.8;color:var(--c,var(--gold))}
+.imagine .il{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:6px}
+.imagine p{margin:0;font-family:var(--editorial);font-size:18.5px;line-height:1.55;color:var(--text);font-style:italic}
+.takeaway{margin-top:28px;padding:16px 20px;border-left:3px solid var(--c,var(--green));background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.takeaway .tl{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--green))}
+.takeaway .tv{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.how div{border-top:2px solid var(--hc,var(--gold));padding-top:8px;font-family:var(--editorial);font-size:14px;color:var(--dim)}
+.how b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--hc,var(--gold))}
+.snip-head{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:22px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.snip-head .snip-lang{font-weight:600;color:var(--cyan);text-transform:none;letter-spacing:.5px}
+pre.snip{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto;margin:0 0 20px;white-space:pre}
+.snip-head+pre.snip{border-top-left-radius:0;border-top-right-radius:0;margin-top:0;border-top-color:transparent}
+figure.fig{margin:28px 0 24px}
+figure.fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:14px;background:var(--code);box-shadow:0 24px 60px -40px #000}
+figure.fig .fig-cap{margin-top:10px;font-family:var(--editorial);font-size:14px;line-height:1.45;color:var(--dim)}
+figure.fig .fig-cap a{color:var(--cyan)}
+figure.fig-embed{margin:28px 0 24px}
+iframe.fig-live{display:block;width:100%;min-height:min(720px,85vh);border:0;border-radius:14px;background:#0f1419;box-shadow:0 24px 60px -40px #000}
+details.beat{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+details.beat summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.beat summary::-webkit-details-marker{display:none}
+details.beat .bn{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold)}
+details.beat .bt{font-family:var(--display);font-size:22px}
+details.beat .why,details.beat .proof,details.beat .fail{margin:0;padding:0 16px 12px;font-family:var(--editorial);color:var(--dim)}
+details.beat pre.cmd{margin:0 16px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre-wrap}
+
+/* ── responsive / print / motion ── */
+@media(max-width:920px){
+ .camadas-map-grid{grid-template-columns:1fr}
+ .hero-grid,.two,.three,.four,.how,.section-head,.check,.imagine{grid-template-columns:1fr}
+ .num{font-size:70px}.flow{grid-template-columns:repeat(3,1fr)}
+ .rr{grid-template-columns:50px 1fr}.rr .rdesc{grid-column:2}
+ .meta{grid-template-columns:1fr}.meta .m{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(max-width:600px){
+ .shell,nav.toc{width:min(100% - 24px,1180px)}
+ .hero{padding-top:60px}.hero-grid{gap:30px}h1{font-size:42px;line-height:1}
+ .flow{grid-template-columns:1fr 1fr}.prose{font-size:17px}
+}
+@media print{
+ .atmo,.progress,nav.toc{display:none!important}
+ body{background:#fff;color:#111}.hero,.card,.panel,.chk,.pass{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .orbit-figure--motion.orbit-figure--live .orbit-sun,
+ .orbit-figure--motion.orbit-figure--live .orbit-ring--active{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="atmo" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="tag">Master class · Agent Harness</span>
+      <div class="eyebrow">Guia de leitura · Camada 1 de 8</div>
+      <h1>Antes de pedir rapidez,<br><span>combine a ordem.</span></h1>
+      <p class="lede">Um agente de código consegue escrever muito em pouco tempo. O problema é que ele também consegue escrever <strong>a coisa errada</strong> em pouco tempo. Este guia abre com <strong>o que é harness</strong> (tudo ao redor do modelo) e, na camada 1, responde: <strong>quem faz o quê, em que ordem, e quem confere no fim?</strong></p>
+      <div class="quote">
+        <b>“Forte não quer dizer completo. Quer dizer que a ordem funciona e se mostra.”</b>
+        <span>A camada está forte no quadro de 15 de outubro. Ainda dá para pular uma etapa.</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="k">tempo de leitura estimado</div>
+      <div class="n" id="readtime">≈ 10 min</div>
+      <p>Uma história contínua, seguindo um pedido de exemplo pelo harness. Leia na ordem. Cada capítulo usa o anterior.</p>
+      <div class="meta">
+        <div class="m"><div class="mk">Papel</div><div class="mv">Orquestração</div></div>
+        <div class="m"><div class="mk">Lentes</div><div class="mv">Quem pede o trabalho e quem acompanha a entrega</div></div>
+        <div class="m"><div class="mk">Limite</div><div class="mv">Sem prometer uma trava que impeça pular fase. Ela não existe.</div></div>
+      </div>
+      <div class="how">
+        <div style="--hc:var(--purple)"><b>O harness</b>palco em volta do modelo</div>
+        <div style="--hc:var(--gold)"><b>Imagine</b>a cena, em linguagem de todo dia</div>
+        <div style="--hc:var(--accent)"><b>Por dentro</b>a ideia, sem jargão</div>
+        <div style="--hc:var(--cyan)"><b>Na planta</b>o harness de verdade</div>
+        <div style="--hc:var(--green)"><b>Leve daqui</b>uma frase</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<section class="camadas-map" aria-labelledby="camadas-map-title">
+  <div class="shell camadas-map-grid">
+    <div class="camadas-map-viz">
+      <p class="camadas-map-kicker">Mapa do harness</p>
+      <h2 id="camadas-map-title">As 8 camadas em órbita</h2>
+      <p class="camadas-map-tagline">Quase todo o valor fica <strong>ao redor</strong> do loop do agente — não só no modelo.</p>
+      <figure class="orbit-figure orbit-figure--motion">
+        <svg viewBox="0 0 600 400" role="img" aria-label="Oito órbitas elípticas; camada 1 em destaque">
+          <g class="orbit-tilt" transform="rotate(-18 300 200)">
+          <circle class="orbit-sun" cx="300.0" cy="200.0" r="20" />
+          <text class="orbit-sun-label" x="300.0" y="205.0" text-anchor="middle">Agent loop</text>
+          <ellipse class="orbit-ring orbit-ring--active" data-layer="1" cx="300.0" cy="200.0" rx="60.0" ry="21.6" style="stroke:var(--purple);opacity:0.92;stroke-width:2.4px" />
+          <ellipse class="orbit-ring" data-layer="2" cx="300.0" cy="200.0" rx="84.0" ry="30.2" style="stroke:var(--cyan);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="3" cx="300.0" cy="200.0" rx="108.0" ry="38.9" style="stroke:var(--accent);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="4" cx="300.0" cy="200.0" rx="132.0" ry="47.5" style="stroke:var(--gold);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="5" cx="300.0" cy="200.0" rx="156.0" ry="56.2" style="stroke:var(--green);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="6" cx="300.0" cy="200.0" rx="180.0" ry="64.8" style="stroke:var(--cyan);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="7" cx="300.0" cy="200.0" rx="204.0" ry="73.4" style="stroke:var(--silver);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="8" cx="300.0" cy="200.0" rx="228.0" ry="82.1" style="stroke:var(--red);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <g class="orbit-body" data-layer="1" data-x="322.5" data-y="180.0"><animateMotion dur="61s" repeatCount="indefinite" calcMode="linear" path="M 322.48 179.97 A 60.00 21.60 0 1 0 277.52 220.03 A 60.00 21.60 0 1 0 322.48 179.97" /><circle class="orbit-node orbit-node--active" cx="0" cy="0" r="9" style="fill:var(--purple)" /><text class="orbit-active-label" x="0" y="-14" text-anchor="middle" style="fill:var(--purple)">1 · Orquestração</text></g>
+          <g class="orbit-body" data-layer="2" data-x="367.1" data-y="181.8"><animateMotion dur="70s" repeatCount="indefinite" calcMode="linear" path="M 367.09 181.80 A 84.00 30.24 0 1 0 232.91 218.20 A 84.00 30.24 0 1 0 367.09 181.80" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--cyan)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--cyan)">2</text></g>
+          <g class="orbit-body" data-layer="3" data-x="407.4" data-y="195.9"><animateMotion dur="79s" repeatCount="indefinite" calcMode="linear" path="M 407.41 195.94 A 108.00 38.88 0 1 0 192.59 204.06 A 108.00 38.88 0 1 0 407.41 195.94" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--accent)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--accent)">3</text></g>
+          <g class="orbit-body" data-layer="4" data-x="419.6" data-y="220.1"><animateMotion dur="88s" repeatCount="indefinite" calcMode="linear" path="M 419.63 220.08 A 132.00 47.52 0 1 0 180.37 179.92 A 132.00 47.52 0 1 0 419.63 220.08" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--gold)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--gold)">4</text></g>
+          <g class="orbit-body" data-layer="5" data-x="387.2" data-y="246.6"><animateMotion dur="97s" repeatCount="indefinite" calcMode="linear" path="M 387.23 246.56 A 156.00 56.16 0 1 0 212.77 153.44 A 156.00 56.16 0 1 0 387.23 246.56" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--green)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--green)">5</text></g>
+          <g class="orbit-body" data-layer="6" data-x="309.4" data-y="264.7"><animateMotion dur="106s" repeatCount="indefinite" calcMode="linear" path="M 309.42 264.71 A 180.00 64.80 0 1 0 290.58 135.29 A 180.00 64.80 0 1 0 309.42 264.71" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--cyan)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--cyan)">6</text></g>
+          <g class="orbit-body" data-layer="7" data-x="204.2" data-y="264.8"><animateMotion dur="115s" repeatCount="indefinite" calcMode="linear" path="M 204.23 264.84 A 204.00 73.44 0 1 0 395.77 135.16 A 204.00 73.44 0 1 0 204.23 264.84" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--silver)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--silver)">7</text></g>
+          <g class="orbit-body" data-layer="8" data-x="104.6" data-y="242.3"><animateMotion dur="124s" repeatCount="indefinite" calcMode="linear" path="M 104.57 242.27 A 228.00 82.08 0 1 0 495.43 157.73 A 228.00 82.08 0 1 0 104.57 242.27" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--red)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--red)">8</text></g>
+          </g>
+        </svg>
+        <figcaption>Você está na <strong>camada 1 de 8</strong> — Orquestração</figcaption>
+      </figure>
+    </div>
+    <ol class="camadas-legend" aria-label="Lista das camadas">
+        <li class="camada-leg camada-leg--active" style="--lc:var(--purple)"><a href="01-orquestracao.html"><span class="cl-n">1</span><span class="cl-t">Orquestração</span><span class="cl-d">Ordem do fluxo, recibo e painel.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--cyan)"><a href="02-contexto.html"><span class="cl-n">2</span><span class="cl-t">Contexto</span><span class="cl-d">Pacote certo por fase e passagem.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--accent)"><a href="03-memoria.html"><span class="cl-n">3</span><span class="cl-t">Memória</span><span class="cl-d">Lições entre sessões, com carimbo.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--gold)"><a href="04-ferramentas.html"><span class="cl-n">4</span><span class="cl-t">Ferramentas</span><span class="cl-d">Contrato, conferência e MCP sob demanda.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--green)"><a href="05-confiabilidade.html"><span class="cl-n">5</span><span class="cl-t">Confiabilidade</span><span class="cl-d">Retomar sem repetir o efeito.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--cyan)"><a href="06-avaliacao.html"><span class="cl-n">6</span><span class="cl-t">Avaliação</span><span class="cl-d">Prova offline e juiz no fechamento.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--silver)"><a href="07-custo.html"><span class="cl-n">7</span><span class="cl-t">Custo</span><span class="cl-d">Contador local de turnos e minutos.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--red)"><a href="08-governanca.html"><span class="cl-n">8</span><span class="cl-t">Governança</span><span class="cl-d">Freio de shell e três estados honestos.</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Sumário">
+  <a href="#historia">01 · A pergunta</a>
+  <a href="#harness">02 · O que é harness</a>
+  <a href="#fases">03 · Cinco fases</a>
+  <a href="#disco">04 · No disco</a>
+  <a href="#devloop">05 · O atalho</a>
+  <a href="#prova">06 · Duas autoridades</a>
+  <a href="#antes">07 · Setembro</a>
+  <a href="#hoje">08 · Hoje</a>
+  <a href="#construcao">09 · Como foi feito</a>
+  <a href="#revisao">10 · Revisão</a>
+</nav>
+
+<main>
+
+<section id="historia">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Por que existe</div>
+      <h2>Um agente rápido sem ordem é só um erro mais rápido.</h2>
+      <p class="intro">O harness é tudo que fica <strong>em volta</strong> do modelo. Esta camada é a parte que decide a sequência do trabalho.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma cozinha de restaurante numa sexta à noite. O pedido chega no papel. Alguém separa os ingredientes. O cozinheiro prepara. O chefe olha o prato no passe antes de ele sair. Se o garçom levasse a panela direto do fogo para a mesa, às vezes daria certo. Mas ninguém saberia dizer por que deu errado nas outras vezes.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Orquestração é a <b>ordem do trabalho</b>. Um modelo de linguagem, sozinho, tende a fazer tudo ao mesmo tempo. Entende o pedido, decide a arquitetura, escreve o código e declara que terminou, tudo na mesma resposta. Quando algo sai errado, não há como saber em qual desses momentos o erro entrou.</p>
+    <p>O harness separa esses momentos. Primeiro se entende o problema. Depois se decide o que entra e o que fica de fora. Depois se escolhe a forma. Só então se constrói. E, no fim, alguém confere e fecha. Cada momento deixa um papel escrito, e o momento seguinte começa lendo esse papel, não a memória da conversa.</p>
+    <p>Esta camada tem uma particularidade. <b>Não existe um módulo chamado orquestração.</b> A ordem mora em três lugares. Nos agentes de cada fase, que carregam as instruções. Na prova por tarefa, que diz se o trabalho tem recibo. E no painel ao vivo, que mostra o que já correu.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Ao longo desta sessão vamos seguir um pedido de exemplo. Alguém pede ao agente um relatório novo num projeto que usa o harness. Sem orquestração, o agente abriria os arquivos e começaria a escrever. Com orquestração, o pedido entra por uma conversa inicial, vira um escopo com critérios que podem ser testados, ganha um desenho, é quebrado em tarefas, cada tarefa é construída e provada, e só então o fluxo fecha.</p>
+    <p>O pedido é inventado. O caminho que ele percorre é o caminho real do harness, o mesmo que o plano de evolução e o quadro de 15 de outubro descrevem.</p>
+  </div>
+  <div class="prose">
+    <p>Vale insistir num ponto, porque ele volta em todos os camadas. <strong>O harness não deixa o agente mais inteligente.</strong> Ele deixa o trabalho mais explícito. Cada fase que vira papel, cada critério que vira teste e cada entrega que vira recibo tira um pedaço do julgamento da cabeça de quem estava presente na conversa. Quando a sessão acaba, o papel fica. Quando outra pessoa, ou outro agente, chega amanhã, começa do papel e não de uma lembrança.</p>
+  </div>
+  <div class="three">
+    <article class="card" style="--c:var(--gold)"><div class="label">Fluxo completo</div><h3>O SDD</h3><p>Cinco fases para um trabalho com começo, meio e fim.</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Tarefa pontual</div><h3>O Dev Loop</h3><p>Um caminho mais curto para um conserto ou ajuste.</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Janela</div><h3>O painel</h3><p>Mostra o que estava previsto e o que de fato aconteceu.</p></article>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv">O primeira camada não acelera o agente. Ele dá nome a cada momento do trabalho.</div></div>
+</div>
+</section>
+
+<section id="harness">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">Em volta do modelo</div>
+      <h2>Harness é o palco, não o ator.</h2>
+      <p class="intro"><strong>Harness</strong> é tudo que fica <strong>ao redor</strong> do modelo de linguagem: instruções, ferramentas permitidas, memória entre sessões, provas mecânicas e a ordem do trabalho. O modelo <strong>pensa e escreve</strong>; o harness <strong>decide como o trabalho entra, passa de fase e fecha</strong>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Um teatro. O ator improvisa bem — mas sem roteiro, sem cenário fixo, sem maquinista e sem bilhete na porta, cada noite vira um show diferente e ninguém audita o que mudou. O harness é roteiro + cenário + regras de bastidor + recibo de entrada.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Ideia central:</b> tornar o trabalho com IA <b>explícito, repetível e auditável</b> no repositório. Conversa boa some quando a sessão acaba; agents, rules, skills, KBs, commands, artefatos em <code>.claude/projetos/{slug}/</code> e kernels em <code>config/*_gate/</code> ficam no git (ou no install do projeto).</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Peça</th><th>O que faz</th><th>Exemplos neste método</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Agents</strong></td><td>Papéis com instruções de fluxo</td><td><code>harness-brainstorm</code>, <code>harness-build</code>, <code>harness-ship</code></td></tr>
+      <tr><td><strong>Skills</strong></td><td>Playbooks reutilizáveis</td><td><code>install-harness</code>, <code>de-conformidade</code>, <code>context-handoff</code></td></tr>
+      <tr><td><strong>Rules</strong></td><td>Invariantes do projeto</td><td>SI/LGPD, DoD, git hygiene</td></tr>
+      <tr><td><strong>KBs</strong></td><td>Conhecimento de domínio</td><td>FastAPI, Databricks, RAG, …</td></tr>
+      <tr><td><strong>Commands</strong></td><td>Atalhos de fluxo</td><td><code>/validar</code>, <code>/nova-branch</code>, <code>/fluxo-live</code></td></tr>
+      <tr><td><strong>Kernels / gates</strong></td><td>Prova ou freio mecânico</td><td><code>evidence-gate</code>, <code>eval-gate</code>, <code>agent-policies</code>, <code>memory-gate</code></td></tr>
+      <tr><td><strong>Hooks</strong></td><td>Comportamento na sessão</td><td>Cursor <code>beforeShellExecution</code>, Claude PreToolUse</td></tr>
+      <tr><td><strong>Contexto por fase</strong></td><td>O que ler e gravar</td><td><code>context-manifest.yaml</code>, <code>HANDOFF.md</code></td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p><strong>Orquestração</strong> (este capítulo) amarra <strong>quando</strong> cada peça entra. Os outras camadas da master class aprofundam memória, ferramentas, prova, custo e governança.</p>
+  </div>
+  <div class="three">
+    <article class="card" style="--c:var(--green)"><div class="label">Vantagem 01</div><h3>Menos “o modelo achou”</h3><p>Critérios testáveis e handoff entre dias.</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Vantagem 02</div><h3>Gates ortogonais</h3><p>Prova ≠ freio de shell ≠ eval offline.</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">Vantagem 03</div><h3>Propagação</h3><p><code>/install-harness</code> do canônico + espelho Claude/Cursor.</p></article>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No <b>Agent Harness Method</b>, o repositório <b>canônico</b> é só o <b>framework</b> (agents, skills, rules). O produto vive no projeto filho: você roda <code>/install-harness</code> e ganha <code>.claude/</code> + <code>.cursor/</code> + seeds <code>.harness/</code> alinhados à stack (pipeline, vault, etc.).</p>
+  </div>
+  <div class="two">
+    <article class="card" style="--c:var(--cyan)"><div class="label">Nativo · Claude Code / Cursor</div><h3>Harness <b>da ferramenta</b></h3><ul><li><code>CLAUDE.md</code>, skills, subagentes, permissões, hooks.</li><li>Cursor: rules, agents, MCP, mesma sessão no editor.</li><li>Ótimo para iterar rápido no código do dia.</li></ul></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">Instalado · Agent Harness Method</div><h3>Harness <b>do seu repo</b></h3><ul><li>SDD em cinco fases + Dev Loop + painel live.</li><li>Gates: evidence, eval, policies, memory, DE.</li><li>Propaga via <code>/install-harness</code> — não troca a IDE.</li></ul></article>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Pergunta</th><th>Nativo (IDE + Claude Code)</th><th>Harness instalado (Method)</th></tr></thead>
+    <tbody>
+      <tr><td>Quem manda na ordem?</td><td>Você + prompts + defaults da ferramenta</td><td>Agents <code>harness-*</code> + handoff + context-builder</td></tr>
+      <tr><td>Prova de aceite</td><td>Testes que você rodar; hooks opcionais</td><td>Manifesto por task + <code>/validar</code> + evidence-gate</td></tr>
+      <tr><td>Memória entre sessões</td><td>Memória do produto / arquivos que você mantém</td><td>memory-gate (JSONL + MEMORY.md aprovados)</td></tr>
+      <tr><td>Governança shell</td><td>Permissões + políticas do app</td><td>agent-policies + githooks + playbook portal</td></tr>
+      <tr><td>Onde vive</td><td>Config da IDE / pasta <code>.claude</code> local</td><td><code>.claude/</code> + <code>.cursor/</code> versionados no <strong>seu</strong> repo</td></tr>
+      <tr><td>Melhor para</td><td>Explorar, consertar pontual, protótipo</td><td>Projeto multi-dia, time, LGPD/DE, entrega com recibo</td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>São complementares?</b> Sim. Você continua <b>no</b> Claude Code ou <b>no</b> Cursor — eles fornecem o <b>motor</b> (modelo, tools, UI). O harness instalado fornece o <b>processo</b> e os <b>contratos</b> do <b>seu</b> domínio. Analogia: a IDE é a estrada; o harness é o GPS + checklist + diário de bordo do <b>seu</b> caminhão de entrega.</p>
+    <p><b>Quando usar só o nativo:</b> spike de uma tarde, script isolado, leitura de código, quando o custo de fase + recibo não compensa.</p>
+    <p><b>Quando instalar o Method:</b> feature com critério de aceite, pipeline de dados, projeto com PII, várias sessões, revisão humana ou PR, necessidade de saber *o que* shipou e *com que prova*.</p>
+    <p><b>Quando usar os dois juntos:</b> quase sempre em produção de software sério — abra o projeto <b>com</b> harness no Cursor/Claude Code; invoque <code>/dev</code> ou <code>harness-build</code> dentro do runtime nativo; deixe hooks e gates rodarem na mesma sessão.</p>
+  </div>
+  <div class="callout" style="--c:var(--purple)"><div class="ck">Não confundir</div><div class="cv">“Claude Code já tem harness” = harness <strong>genérico</strong> do produto. “Meu harness” = harness <strong>do projeto</strong> — fluxo, stack, compliance — versionável e instalável via canônico.</div></div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv">Modelo = talento. Harness = turno, recibo e regra de casa.</div></div>
+</div>
+</section>
+
+<section id="fases">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">O caminho completo</div>
+      <h2>Cinco fases, cada uma deixa um papel.</h2>
+      <p class="intro">O nome técnico é <strong>SDD</strong>, desenvolvimento guiado por especificação. Na prática, são cinco conversas em sequência, cada uma com um dono.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>A reforma de uma casa. Primeiro você conversa com o arquiteto sobre o que quer. Depois ele escreve o que cabe no orçamento. Depois desenha a planta. Depois vem a obra, cômodo a cômodo. No fim, a vistoria, a entrega das chaves e o caderno com o que foi feito. Ninguém começa a quebrar parede na primeira conversa.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> As cinco fases têm nomes em inglês, porque são os nomes dos agentes. <b>Brainstorm</b> abre o problema e registra o que foi combinado. <b>Define</b> transforma a conversa em escopo, com critérios de aceite que um teste consegue verificar. <b>Design</b> escolhe a forma antes de qualquer linha de código. <b>Build</b> constrói tarefa por tarefa. <b>Ship</b> fecha, atualiza os documentos de contexto e confere a prova de cada tarefa do fluxo.</p>
+    <p>Existe ainda um sexto agente, o <b>iterate</b>, para quando algo muda no meio do caminho. Ele não é uma fase a mais. É a porta para voltar e ajustar sem fingir que a mudança não aconteceu.</p>
+    <p>A regra que amarra tudo é simples. Cada fase começa lendo o que a anterior escreveu. Se a conversa do brainstorm não virou papel, o define não tem de onde partir.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No nosso pedido de exemplo, o brainstorm registra que o relatório precisa sair por mês e que ninguém quer mexer no banco de produção. O define escreve critérios como “o relatório tem uma linha por cliente”. O design decide onde o código mora. O build cria as tarefas, cada uma com sua prova. O ship confere as provas, atualiza o contexto do projeto e fecha.</p>
+  </div>
+  <div class="flow" style="--steps:5">
+    <div class="pass hot" style="--pc:var(--gold)"><div class="pn">0</div><div class="pt">Brainstorm</div><div class="pd">Abre o problema. Registra o combinado.</div></div>
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">1</div><div class="pt">Define</div><div class="pd">Escopo e critérios que um teste verifica.</div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">2</div><div class="pt">Design</div><div class="pd">A forma, antes do código.</div></div>
+    <div class="pass" style="--pc:var(--green)"><div class="pn">3</div><div class="pt">Build</div><div class="pd">Tarefa por tarefa, cada uma com prova.</div></div>
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">4</div><div class="pt">Ship</div><div class="pd">Confere, atualiza o contexto, fecha.</div></div>
+  </div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv">Cada fase começa lendo o papel da anterior, não a memória da conversa.</div></div>
+</div>
+</section>
+
+<section id="disco">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Papel, não chat</div>
+      <h2>Cada fase grava arquivos. A seguinte abre esses arquivos.</h2>
+      <p class="intro">O agente <strong>pode</strong> esquecer a conversa. O harness assume que <strong>não</strong> pode esquecer o que está escrito no repositório. <code>{slug}</code> é o nome curto do projeto, o mesmo em <code>.claude/projetos/{slug}/</code> e em <code>tasks/{slug}/</code>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Turno de guarda num prédio. Quem sai não conta a história inteira de boca para quem entra. Deixa o caderno na mesa: o que aconteceu, o que ficou pendente, o que a próxima ronda precisa conferir. O turno novo começa <strong>lendo o caderno</strong>, não adivinhando.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Orquestração no disco</b> significa isto: cada fase SDD termina com artefatos versionáveis e, quase sempre, com um <b>handoff</b> em <code>.claude/projetos/{slug}/HANDOFF.md</code>. A fase seguinte <b>não</b> “adivinha” o chat — ela monta o pacote de leitura com o kernel <b>context-builder</b> (código Python no repositório, pasta <code>config/context_builder/</code>). Você <b>não</b> cria arquivos <code>render.py</code> no seu projeto; você <b>roda comandos</b> que o agente chama no enter/exit de cada fase.</p>
+    <p>O mesmo <code>{slug}</code> aparece em <b>três famílias de pasta</b> no SDD (no exemplo abaixo, <code>{slug}</code> = <code>relatorio-mensal</code>). <b>(A) Pasta do projeto SDD:</b> <code>.claude/projetos/relatorio-mensal/</code> — ideia, grill, PRD, handoff, telemetria <code>fluxo/</code> (cópia espelhada em <code>.cursor/projetos/relatorio-mensal/</code> se existir). <b>(B) Tarefas de build:</b> <code>tasks/relatorio-mensal/01-export.md</code> na <b>raiz do repo</b> do produto. <b>(C) Provas mecânicas:</b> <code>evidencias/tasks/01.yaml</code> e <code>evidencias/logs/01/</code> na raiz + uma linha em <code>metrics/entregas.jsonl</code>. Dev Loop usa <b>outros</b> caminhos (sessão <b>O atalho</b>).</p>
+    <p>Arquivos em <code>.harness/</code> (muitos gitignored) guardam <b>estado da sessão</b> (fase ativa, seeds de gates). Sustentam hooks; <b>não</b> substituem os arquivos versionados do slug.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Comando CLI</th><th>O que faz</th><th>Onde está o código</th></tr></thead>
+    <tbody>
+      <tr><td><code>python -m config.context_builder render --slug … --phase N</code></td><td>Monta o <strong>manifesto da fase</strong> (lista kb, skills, tools, sources — <strong>sem</strong> colar o corpo dos arquivos). A partir da fase 1, <strong>exige</strong> <code>HANDOFF.md</code> da fase N−1.</td><td>Pacote <code>config/context_builder/</code> (<code>render.py</code>, <code>handoff.py</code>, …)</td></tr>
+      <tr><td><code>python -m config.context_builder write --slug … --phase N</code></td><td>Grava ou substitui <strong><code>HANDOFF.md</code></strong> (decisões, pendências, arquivos, próximo passo) e acrescenta em <strong><code>HANDOFF-HISTORICO.md</code></strong>.</td><td>Mesmo pacote; skill <code>context-handoff</code> só roteia este write</td></tr>
+      <tr><td><code>python -m config.context_builder clear-phase</code></td><td>Desliga gate de fase ativa na sessão local.</td><td>Hook + <code>.harness/context/</code> (local)</td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Trate <b><code>render</code></b> como “<b>o que ler agora</b>” (enter da fase) e <b><code>write</code></b> como “<b>o que deixar escrito para o próximo</b>” (exit da fase). São <b>subcomandos da CLI</b>, não markdown que você nomeia à mão.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Fase</th><th>Agente</th><th>Grava (principal)</th><th>Caminho no exemplo <code>relatorio-mensal</code></th></tr></thead>
+    <tbody>
+      <tr><td>0 · Brainstorm</td><td>harness-brainstorm</td><td>Ideia + status + início telemetria</td><td><code>.claude/projetos/relatorio-mensal/00-ideia.md</code>, <code>STATUS.md</code>, <code>fluxo/events.jsonl</code></td></tr>
+      <tr><td>1 · Define</td><td>harness-define</td><td>Grill (+ judge opcional)</td><td><code>.claude/projetos/relatorio-mensal/01-grill.md</code></td></tr>
+      <tr><td>2 · Design</td><td>harness-design</td><td>PRD + desenho do harness do produto</td><td><code>.claude/projetos/relatorio-mensal/02-prd.md</code>, <code>03-harness.md</code> — <strong>ainda sem</strong> pasta <code>tasks/…</code></td></tr>
+      <tr><td>3 · Build (1º passo)</td><td><strong><code>/to-tasks</code></strong> (skill/comando)</td><td><strong>Cria</strong> os arquivos de task a partir do PRD</td><td><code>tasks/relatorio-mensal/01-export.md</code>, <code>02-validacao.md</code>, … (fatias verticais + critérios)</td></tr>
+      <tr><td>3 · Build (por task)</td><td><strong>harness-build</strong></td><td><strong>Executa</strong> uma task de cada vez</td><td>código do produto + prova (<code>evidencias/…</code>) + linha em <code>metrics/entregas.jsonl</code></td></tr>
+      <tr><td>4 · Ship</td><td>harness-ship</td><td>Retro + fechamento</td><td><code>.claude/projetos/relatorio-mensal/05-retro.md</code>, <code>STATUS.md</code> atualizado, <code>evidence_gate check</code> em todas as tasks</td></tr>
+    </tbody>
+  </table>
+  <table class="matrix">
+    <thead><tr><th>Fase</th><th>Agente</th><th>Entrada da fase seguinte</th></tr></thead>
+    <tbody>
+      <tr><td>0 · Brainstorm</td><td>Ideia + checklist; handoff fase 0</td></tr>
+      <tr><td>1 · Define</td><td>Lê <code>00-ideia.md</code> → produz grill</td></tr>
+      <tr><td>2 · Design</td><td>Lê <code>01-grill.md</code> → PRD e harness — <strong>sem tasks ainda</strong></td></tr>
+      <tr><td>3 · Build</td><td>PRD pronto → <strong><code>/to-tasks</code></strong> gera <code>tasks/{slug}/</code> → <strong><code>harness-build</code></strong> por task</td></tr>
+      <tr><td>4 · Ship</td><td>Recibos de <strong>todas</strong> as tasks do fluxo</td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Onde nascem as tasks?</b> Na <b>fase 3 (Build)</b>, mas <b>antes</b> do primeiro <code>harness-build</code>. O <b>Design (fase 2)</b> termina com o PRD e o desenho do harness do produto — não com arquivos em <code>tasks/</code>. Quem <b>quebra</b> o PRD em tickets locais é o <b><code>/to-tasks</code></b> (skill <code>to-tasks</code>): cria <code>tasks/relatorio-mensal/01-….md</code>, <code>02-….md</code>, …, com status, bloqueios e critérios de aceite. Costuma haver uma conversa curta (granularidade ok?) antes de gravar os arquivos.</p>
+    <p><b><code>harness-build</code> não dispara <code>/to-tasks</code> como subagente.</b> No agente versionado (<code>harness-build.md</code>), a delegação via <code>Task(...)</code> documentada é para papéis como <b><code>revisor-codigo</code></b> — não para <code>to-tasks</code>. O build <b>assume</b> que <code>tasks/{slug}/NN-*.md</code> <b>já existem</b>; lê uma task, implementa, <code>/validar</code>, revisor, evidence-gate, marca <b>done</b> e para (próxima task = nova invocação ou “continua a 02”).</p>
+    <p><b>Quem chama <code>/to-tasks</code>?</b> No fluxo oficial (<code>HARNESS-GUIDE</code>, <code>/novo-projeto</code>), é um <b>passo 7 explícito</b> entre design e build — você digita <b><code>/to-tasks</code></b> ou pede “quebra o PRD em tasks”. Não está embutido no enter do <code>harness-build</code>. Se o agente fizer o breakdown na mesma conversa <b>antes</b> de buildar, está seguindo a <b>skill</b> <code>to-tasks</code>, não um hook automático do build.</p>
+    <p>Resumo: <b>Design</b> = o quê e a forma · <b><code>/to-tasks</code></b> = plano fatiado em disco (passo <b>próprio</b>) · <b><code>harness-build</code></b> = executar <b>uma</b> fatia com prova.</p>
+  </div>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Entre 2 e 3</div><div class="cv">Design fechou → <strong><code>/to-tasks</code></strong> (passo separado) → <strong><code>harness-build</code></strong> na task 01. Se <code>tasks/</code> já existir, vá direto ao build.</div></div>
+  <div class="flow" style="--steps:6">
+    <div class="pass hot" style="--pc:var(--gold)"><div class="pn">0</div><div class="pt">Brainstorm</div><div class="pd"><strong>Onde:</strong> <code>.claude/projetos/relatorio-mensal/</code> · <strong>Grava:</strong> <code>00-ideia.md</code>, <code>STATUS.md</code>, começa <code>fluxo/</code> · <strong>Exit:</strong> <code>write</code> → <code>HANDOFF.md</code> (fase 0)</div></div>
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">1</div><div class="pt">Define</div><div class="pd"><strong>Enter:</strong> <code>render --phase 1</code> (lê handoff 0) · <strong>Grava:</strong> <code>01-grill.md</code> · <strong>Exit:</strong> handoff fase 1</div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">2</div><div class="pt">Design</div><div class="pd"><strong>Enter:</strong> <code>render --phase 2</code> · <strong>Grava:</strong> <code>02-prd.md</code>, <code>03-harness.md</code> · <strong>Sem</strong> <code>tasks/</code> ainda · <strong>Exit:</strong> handoff fase 2</div></div>
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">→3</div><div class="pt">/to-tasks</div><div class="pd"><strong>Lê:</strong> <code>02-prd.md</code> · <strong>Grava:</strong> <code>tasks/relatorio-mensal/01-export.md</code>, <code>02-….md</code>, … · <strong>Passo separado</strong> (<code>/to-tasks</code>) — <strong>não</strong> é subagente do harness-build</div></div>
+    <div class="pass" style="--pc:var(--green)"><div class="pn">3</div><div class="pt">harness-build</div><div class="pd"><strong>Enter:</strong> <code>render --phase 3 --task tasks/…/01-export.md</code> · <strong>Executa só a task 01</strong> (código + evidencias) · Repete para 02, 03… · <strong>Exit:</strong> handoff quando fechar lote ou task</div></div>
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">4</div><div class="pt">Ship</div><div class="pd"><strong>Enter:</strong> <code>render --phase 4</code> · <strong>Confere:</strong> evidence-gate em <strong>todas</strong> as tasks · <strong>Grava:</strong> <code>05-retro.md</code>, fecha <code>STATUS.md</code></div></div>
+  </div>
+  <div class="rail">
+    <div class="rr"><div class="rnum">A</div><div class="rname">Pasta slug (SDD)</div><div class="rdesc">Tudo que é “papel do fluxo” vive em <code>.claude/projetos/relatorio-mensal/</code> — inclusive <code>HANDOFF.md</code> e <code>context-manifest.yaml</code>.</div></div>
+    <div class="rr"><div class="rnum">B</div><div class="rname">Raiz do repo (produto)</div><div class="rdesc"><strong><code>/to-tasks</code></strong> cria <code>tasks/relatorio-mensal/*.md</code>; <strong><code>harness-build</code></strong> altera código e provas; entrega em <code>metrics/entregas.jsonl</code>.</div></div>
+    <div class="rr"><div class="rnum">C</div><div class="rname">Entre fases</div><div class="rdesc">Quem entra roda <strong><code>render</code></strong>; quem sai roda <strong><code>write</code></strong>. O próximo agente abre o handoff, não o histórico do chat.</div></div>
+  </div>
+  <div class="prose">
+    <p>Em <strong>todas</strong> as fases, no exit, o <strong><code>write</code></strong> grava quatro seções fixas no handoff. O <strong><code>render</code></strong> da fase seguinte valida que esse handoff existe e que a fase bate (ex.: saiu define → handoff deve estar em fase 1 antes do design). Na fase 3, <code>context-manifest.yaml</code> no slug lista o que cada task pode estreitar.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>SDD de ponta a ponta no chat</b> — ordem que o <code>/novo-projeto</code> documenta. Você <b>invoca agentes/comandos</b> na janela do Cursor ou Claude Code; o agente <b>grava arquivos</b> e, em muitos exits, roda <b><code>context_builder write</code></b>. Comandos <b><code>python -m config.*</code></b> abaixo são o que o <b>agente</b> executa no terminal integrado (você pode rodar à mão para debug).</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>#</th><th>Fase SDD</th><th>O que digitar no chat</th><th>Principal no disco (<code>relatorio-mensal</code>)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>0 · Brainstorm</td><td><code>harness-brainstorm</code> ou <code>/novo-projeto</code></td><td><code>.claude/projetos/relatorio-mensal/00-ideia.md</code>, <code>STATUS.md</code></td></tr>
+      <tr><td>2</td><td>1 · Define</td><td><code>/grill-me</code> → depois <code>harness-define</code></td><td><code>01-grill.md</code> + <code>HANDOFF.md</code></td></tr>
+      <tr><td>3</td><td>2 · Design</td><td><code>harness-design</code> (inside: <code>/to-prd</code>, <code>/harness-architect</code>)</td><td><code>02-prd.md</code>, <code>03-harness.md</code></td></tr>
+      <tr><td>4</td><td>3 · Build (quebra)</td><td><strong><code>/to-tasks</code></strong> — passo <strong>antes</strong> do build</td><td><code>tasks/relatorio-mensal/01-export.md</code>, …</td></tr>
+      <tr><td>5</td><td>3 · Build (exec)</td><td><code>harness-build</code> — <strong>uma task por vez</strong> (“implementa task 01”)</td><td>código + <code>evidencias/</code> + <code>metrics/entregas.jsonl</code></td></tr>
+      <tr><td>6</td><td>4 · Ship</td><td><code>harness-ship</code></td><td><code>05-retro.md</code>, STATUS fechado, evidence check</td></tr>
+    </tbody>
+  </table>
+  <div class="snip-head">Simulação · janela do chat (Cursor / Claude Code) <span class="snip-lang">transcript</span></div>
+  <pre class="snip">┌─ Você ─────────────────────────────────────────────────────────────
+│ harness-brainstorm
+│ Quero um CSV mensal por cliente. Slug: relatorio-mensal. Só leitura em dev.
+└────────────────────────────────────────────────────────────────────
+┌─ Agente · harness-brainstorm ──────────────────────────────────────
+│ Gravou .claude/projetos/relatorio-mensal/00-ideia.md e STATUS.md
+│ (exit) context_builder write --phase 0 …
+└────────────────────────────────────────────────────────────────────
+
+┌─ Você ─────────────────────────────────────────────────────────────
+│ /grill-me   … entrevista …   harness-define
+└────────────────────────────────────────────────────────────────────
+┌─ Agente · harness-define ───────────────────────────────────────────
+│ 01-grill.md · render --phase 1 no enter · write --phase 1 no exit
+└────────────────────────────────────────────────────────────────────
+
+┌─ Você ─────────────────────────────────────────────────────────────
+│ harness-design
+└────────────────────────────────────────────────────────────────────
+┌─ Agente · harness-design ───────────────────────────────────────────
+│ /to-prd → 02-prd.md · /harness-architect → 03-harness.md · write fase 2
+└────────────────────────────────────────────────────────────────────
+
+┌─ Você ─────────────────────────────────────────────────────────────
+│ /to-tasks
+│ Quebra o PRD em fatias verticais para tasks/relatorio-mensal/
+└────────────────────────────────────────────────────────────────────
+┌─ Agente · skill to-tasks ───────────────────────────────────────────
+│ Criou tasks/relatorio-mensal/01-export.md, 02-validacao.md, …
+└────────────────────────────────────────────────────────────────────
+
+┌─ Você ─────────────────────────────────────────────────────────────
+│ harness-build — implementa a task 01-export
+└────────────────────────────────────────────────────────────────────
+┌─ Agente · harness-build ────────────────────────────────────────────
+│ render --phase 3 --task tasks/…/01-export.md · código · /validar
+│ revisor-codigo · evidence_gate collect/check · task 01 = done
+└────────────────────────────────────────────────────────────────────
+
+┌─ Você ─────────────────────────────────────────────────────────────
+│ harness-ship
+└────────────────────────────────────────────────────────────────────
+┌─ Agente · harness-ship ─────────────────────────────────────────────
+│ evidence_gate check (todas) · sync-context · 05-retro.md · scorecard
+└────────────────────────────────────────────────────────────────────</pre>
+  <div class="snip-head">Simulação · terminal (trecho que o agente repete por fase) <span class="snip-lang">bash</span></div>
+  <pre class="snip"># slug fixo do exemplo
+SLUG=relatorio-mensal
+
+# --- Fase 1 enter (define) — idem padrão nas fases 2–4 no enter ---
+python -m config.context_builder render --slug &quot;$SLUG&quot; --phase 1
+
+# --- Fase 1 exit (define) ---
+python -m config.context_builder write --slug &quot;$SLUG&quot; --phase 1 \
+  --decisoes &quot;…&quot; --pendencias &quot;…&quot; --arquivos &quot;01-grill.md&quot; --proximo &quot;harness-design&quot;
+
+# --- Fase 3 enter (build task 01) ---
+python -m config.memory_gate prefetch --slug &quot;$SLUG&quot; || true
+python -m config.context_builder render --slug &quot;$SLUG&quot; --phase 3 \
+  --task tasks/relatorio-mensal/01-export.md
+
+# --- Durante build task 01 (gates) ---
+/validar
+python -m config.evidence_gate collect --root .claude/projetos/$SLUG/evidencias \
+  --task 01 --criterion ac1 --command &quot;python3 -m pytest -q tests/test_export.py&quot; \
+  --test-path tests/test_export.py
+python -m config.evidence_gate check --root .claude/projetos/$SLUG/evidencias --task 01
+
+# --- Telemetria (fail-soft, enter/exit build) ---
+python -m config.fluxo_events render --slug &quot;$SLUG&quot;
+# Abrir: .claude/projetos/$SLUG/fluxo/live.html  (ou /fluxo-live)
+
+# --- Fase 4 ship (fechamento) ---
+python -m config.evidence_gate check --root .claude/projetos/$SLUG/evidencias \
+  --task 01 --entregas metrics/entregas.jsonl --issue 01
+python -m config.eval_gate run
+python -m config.eval_gate ship-gate</pre>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">Dois lugares</div><div class="cv"><strong>Chat</strong> = você escolhe o agente/comando. <strong>Terminal</strong> = CLIs <code>config.*</code> que o agente roda (e você pode repetir para conferir).</div></div>
+  <div class="snip-head">Trecho · ideia após o brainstorm <span class="snip-lang">markdown</span></div>
+  <pre class="snip"># Relatório mensal por cliente
+## Ideia
+Export CSV por mês, somente leitura no warehouse de dev.
+## SI Assessment
+Nível: **b** — sem PII no relatório de exemplo.</pre>
+  <div class="snip-head">Trecho · handoff após o define (fictício) <span class="snip-lang">markdown</span></div>
+  <pre class="snip">## Decisões tomadas
+- Uma linha por cliente por mês; sem escrita em produção.
+## Próximo passo
+Abrir `02-prd.md` no harness-design.</pre>
+  <div class="snip-head">Trecho · manifesto de evidência (forma real, ids fictícios) <span class="snip-lang">yaml</span></div>
+  <pre class="snip"># evidencias/tasks/01.yaml (raiz do repo do produto)
+task_id: &quot;01&quot;
+criteria:
+  ac1:
+    command: &quot;python3 -m pytest -q tests/test_export.py&quot;
+    log_path: &quot;logs/01/ac1.log&quot;
+    exit_code: 0</pre>
+  <div class="snip-head">CLI · render e write (copie o padrão) <span class="snip-lang">bash</span></div>
+  <pre class="snip">python -m config.context_builder render --slug relatorio-mensal --phase 1
+python -m config.context_builder write --slug relatorio-mensal --phase 1 \
+  --decisoes &quot;…&quot; --pendencias &quot;…&quot; --arquivos &quot;01-grill.md&quot; --proximo &quot;harness-design&quot;</pre>
+  <div class="callout" style="--c:var(--accent)"><div class="ck">Regra prática</div><div class="cv">Perdido? Abra <code>.claude/projetos/relatorio-mensal/HANDOFF.md</code> e o path da trilha <strong>fluxo</strong> acima — não reabra o chat do zero.</div></div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv">A ordem vive nos arquivos do slug — o chat só ajuda a escrevê-los.</div></div>
+</div>
+</section>
+
+<section id="devloop">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Tarefa pontual</div>
+      <h2>Nem toda tarefa merece uma reforma inteira.</h2>
+      <p class="intro">Para um ajuste pequeno, cinco fases seriam cerimônia demais. O harness tem um caminho curto, o <strong>Dev Loop</strong>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Trocar a torneira da cozinha não exige arquiteto. Exige saber qual torneira, ter a ferramenta certa, fechar o registro antes e conferir que não ficou pingando. É curto, mas ainda tem ordem.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O Dev Loop é a execução ágil de uma tarefa pontual. Ele não é uma sexta fase do SDD. É outro caminho, com outro mapa. Tem um arquivo de progresso, um registro do que foi tentado e um agente executor que segue a tarefa até ela passar na validação.</p>
+    <p>Se a sessão cai no meio, o Dev Loop sabe retomar de onde parou, lendo o progresso. Isso será assunto da camada de confiabilidade. Aqui basta saber que o atalho também deixa rastro, e que o rastro dele mora num lugar diferente das tarefas do SDD.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No harness, o atalho tem sua própria pasta de progresso e de registros. As tarefas do fluxo completo ficam em outra pasta, separadas por projeto. Os dois não se misturam. O painel também sabe a diferença. Quando o nome do trabalho começa com dev-loop, ele desenha o mapa curto em vez do mapa das cinco fases.</p>
+  </div>
+  <div class="three">
+    <article class="card" style="--c:var(--cyan)"><div class="label">Tarefa</div><h3><code>.claude/dev/tasks/PROMPT_{NOME}.md</code></h3><p>O prompt-crafter gera; o dev-loop-executor segue.</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Retomada</div><h3><code>.claude/dev/progress/PROGRESS_{NOME}.md</code></h3><p>Memory bridge entre sessões (<code>--resume</code>).</p></article>
+    <article class="card" style="--c:var(--purple)"><div class="label">Painel</div><h3><code>.claude/projetos/dev-loop-{nome}/fluxo/</code></h3><p>Telemetria do mapa curto (0–6), como no SDD.</p></article>
+  </div>
+  <div class="snip-head">Trecho · cabeçalho de PROMPT (ilustrativo) <span class="snip-lang">markdown</span></div>
+  <pre class="snip"># PROMPT_EXPORT_CSV
+## Objetivo
+Corrigir export mensal já decidido — sem PRD novo.</pre>
+  <div class="callout" style="--c:var(--purple)"><div class="ck">Painel real (demo Dev Loop)</div><div class="cv">Mapa curto 0–6 com eventos fictícios: <a href="../demo-fluxo/dev-loop-export-csv/fluxo/live.html">dev-loop-export-csv</a>.</div></div>
+  <div class="prose">
+    <p>Como escolher entre os dois? Uma pergunta resolve quase sempre. <strong>Existe alguma decisão aqui que outra pessoa precisa aprovar antes de construir?</strong> Se existe, é SDD, porque as fases servem justamente para que essa decisão vire papel antes do código. Se a tarefa já está decidida e só falta executar, como corrigir um teste quebrado ou renomear uma função, é Dev Loop. Errar para o lado do SDD custa algum tempo. Errar para o lado do Dev Loop custa uma decisão que ninguém aprovou.</p>
+  </div>
+  <div class="two">
+    <article class="card" style="--c:var(--gold)"><div class="label">SDD</div><h3>Um trabalho com escopo.</h3><ul><li>Cinco fases com dono.</li><li>Tarefas por projeto.</li><li>Fecha com o ship.</li></ul></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Dev Loop</div><h3>Uma tarefa pontual.</h3><ul><li>Um executor e um progresso.</li><li>Retoma de onde parou.</li><li>Fecha quando valida.</li></ul></article>
+  </div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv">O atalho é mais curto, não é sem ordem.</div></div>
+</div>
+</section>
+
+<section id="prova">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">06</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Quem confere</div>
+      <h2>O recibo segura a entrega. O painel só mostra.</h2>
+      <p class="intro">Dois mecanismos acompanham o fluxo. Um deles pode dizer <strong>não</strong>. O outro só conta o que aconteceu.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--green)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Você comprou um móvel. No aplicativo da loja, o rastreio mostra o caminhão saindo, chegando ao bairro, parando na sua porta. Isso é útil. Mas o que vale, se houver problema, é o comprovante de entrega assinado. O rastreio pode falhar e o móvel chegar. O comprovante é que prova.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> A primeira autoridade é a <b>prova por tarefa</b>. Para dizer pronto, a tarefa precisa de um recibo no disco: o que foi rodado, o que saiu na tela e a referência na linha de entregas. Sem recibo, a tarefa não está pronta, mesmo que o agente diga que terminou.</p>
+    <p>A segunda autoridade é a <b>telemetria</b>, o painel ao vivo. Cada fase, cada tarefa e cada ajudante chamado deixa um rastro. Esse rastro ajuda a enxergar o que aconteceu. Mas a telemetria é <b>branda</b>. Se um evento deixar de ser registrado, o trabalho não para e a entrega não é reprovada. O painel é o rastreio do aplicativo. O recibo é o comprovante assinado.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No pedido de exemplo, enquanto o relatório é construído, o painel mostra duas camadas. Por baixo, esmaecido, o mapa do que estava previsto. Por cima, a trilha real: quem entrou, quais tarefas abriram e fecharam, quem foi chamado para revisar. Dá para ver que o build abriu três tarefas e que a segunda chamou um revisor.</p>
+    <p>Os recibos ficam em outro lugar, um por tarefa, na pasta de evidências do projeto. O fechamento lê esses recibos antes de carimbar o fim. Não lê o painel.</p>
+  </div>
+  <div class="prose">
+    <p>O <strong>painel ao vivo</strong> é um único arquivo HTML por slug, gerado a partir dos eventos no disco. Você abre no browser — não precisa estar na conversa para ver o fluxo. O comando <strong><code>/fluxo-live</code></strong> aponta para esse arquivo; no canônico também dá para servir a pasta com um HTTP simples na raiz do projeto.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Fluxo</th><th>Pasta no disco (Claude)</th><th>Arquivos principais</th></tr></thead>
+    <tbody>
+      <tr><td>SDD · slug <code>relatorio-mensal</code></td><td><code>.claude/projetos/relatorio-mensal/fluxo/</code></td><td><code>events.jsonl</code> (rastro) + <strong><code>live.html</code></strong> (painel)</td></tr>
+      <tr><td>SDD · espelho Cursor</td><td><code>.cursor/projetos/relatorio-mensal/fluxo/</code></td><td>Mesma cópia, se a pasta existir</td></tr>
+      <tr><td>Dev Loop</td><td><code>.claude/projetos/dev-loop-{nome}/fluxo/</code></td><td>Mesmo par; mapa <strong>0–6</strong> em vez de fases 0–4</td></tr>
+      <tr><td>Auxiliar local</td><td><code>projetos/{slug}/fluxo/stack.json</code></td><td>Pilha de delegação; gitignored, fail-soft</td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p>Layout <strong>Opção C</strong> do painel (três camadas na mesma página). <strong>Mapa previsto</strong>, esmaecido: todas as fases e agentes possíveis do SDD ou do Dev Loop. <strong>Trilha de execução</strong>: só o que de fato entrou — agentes, <code>task_enter</code> / <code>task_exit</code>, subagentes ligados por <code>parent_event_id</code>. <strong>Timeline</strong> humana, em ordem. À direita (ou abaixo no mobile), <strong>resumo</strong> com contagem de agentes e tasks.</p>
+  </div>
+  <figure class="fig fig-embed">
+    <iframe class="fig-live" title="Painel live Opção C — demo relatorio-mensal" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;/&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;/&gt;
+  &lt;title&gt;Fluxo live — relatorio-mensal&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --text: #e7ecf3;
+      --muted: #8b9bb4;
+      --accent: #3d8bfd;
+      --active: #f0a500;
+    }
+    body {
+      margin: 0; font-family: &quot;IBM Plex Sans&quot;, &quot;Segoe UI&quot;, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1e3a5f 0%, var(--bg) 55%);
+      color: var(--text); min-height: 100vh;
+    }
+    header {
+      padding: 1.5rem 2rem 0.5rem; border-bottom: 1px solid #243044;
+    }
+    header h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.02em; }
+    header .meta { color: var(--muted); margin-top: 0.35rem; font-size: 0.9rem; }
+    main.layout-c {
+      display: grid; grid-template-columns: 1fr 300px; gap: 1.25rem;
+      padding: 1.25rem 2rem 2rem;
+    }
+    @media (max-width: 960px) { main.layout-c { grid-template-columns: 1fr; } }
+    .graph, .resumo, .timeline {
+      background: color-mix(in srgb, var(--panel) 92%, black);
+      border: 1px solid #2a3a52; border-radius: 10px; padding: 0.75rem 1rem 1rem;
+    }
+    .graph-previsto { grid-column: 1 / -1; opacity: 0.92; }
+    .exec-row {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1fr 300px; gap: 1.25rem;
+    }
+    @media (max-width: 960px) { .exec-row { grid-template-columns: 1fr; } }
+    .graph h2, .resumo h2, .timeline h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+    .graph-sub { color: var(--muted); font-size: 0.82rem; margin: 0 0 0.65rem; }
+    .fluxograma { display: block; min-width: 640px; }
+    .fluxograma text {
+      fill: var(--text); font-size: 13px;
+      font-family: &quot;IBM Plex Sans&quot;, &quot;Segoe UI&quot;, sans-serif;
+    }
+    .fluxograma-previsto { opacity: 0.48; filter: saturate(0.65); }
+    .fluxograma-previsto .node rect { fill: #141c2a; stroke: #2a3548; }
+    .fluxograma-previsto .node-agent rect { fill: #161e2e; stroke: #2a3548; }
+    .fluxograma-previsto .node.done rect { stroke: #3a5080; }
+    .fluxograma-previsto .edge { stroke: #2a3548; }
+    .fluxograma .node rect { fill: #1c2942; stroke: #334860; stroke-width: 1.5; }
+    .fluxograma .node.done rect { stroke: var(--accent); }
+    .fluxograma .node.done text { fill: #cfe0ff; }
+    .fluxograma .node.active rect { fill: #2a2418; stroke: var(--active); stroke-width: 2.5; }
+    .fluxograma .node.active text { fill: var(--active); font-weight: 600; }
+    .fluxograma .node-agent rect { fill: #20293a; stroke: #334860; stroke-width: 1.2; }
+    .fluxograma .node-agent text { font-size: 12px; }
+    .fluxograma .node-agent.active rect { fill: var(--active); stroke: #ffd36a; }
+    .fluxograma .node-agent.active text { fill: #1a1200; font-weight: 600; }
+    .fluxograma .edge { stroke: #3a4a63; stroke-width: 2; }
+    .fluxograma .edge.done { stroke: var(--accent); }
+    .fluxograma .link { stroke: #2c3a52; stroke-width: 1.2; stroke-dasharray: 3 3; }
+    .fluxograma .link.done { stroke: #34558a; }
+    .fluxograma .arrow-fill { fill: #3a4a63; }
+    .fluxograma-execucao .exec-node rect {
+      fill: #1c2942; stroke: #4a6a9a; stroke-width: 2;
+    }
+    .fluxograma-execucao .exec-node.done rect { stroke: var(--accent); }
+    .fluxograma-execucao .exec-node.active rect {
+      fill: #2a2418; stroke: var(--active); stroke-width: 2.5;
+    }
+    .fluxograma-execucao .exec-node.active text { fill: var(--active); font-weight: 700; }
+    .fluxograma-execucao .exec-badge {
+      fill: var(--muted); font-size: 10px; font-weight: 600;
+    }
+    .fluxograma-execucao .exec-edge { stroke: var(--accent); stroke-width: 2.5; }
+    .fluxograma-execucao .exec-arrow-fill { fill: var(--accent); }
+    .fluxograma-execucao .exec-delegate-link {
+      stroke: #3a4a63; stroke-width: 1.2; stroke-dasharray: 3 3;
+    }
+    .fluxograma-execucao .exec-child rect {
+      fill: #182030; stroke: #44556e; stroke-width: 1.2;
+    }
+    .fluxograma-execucao .exec-child.done rect { stroke: var(--accent); }
+    .fluxograma-execucao .exec-child-label {
+      font-size: 11px; fill: #b8c8e0;
+    }
+    .resumo-sub-item.done { color: #8fa8c8; }
+    .resumo-count { margin: 0 0 0.65rem; color: var(--muted); font-size: 0.85rem; }
+    .resumo-list { list-style: none; margin: 0; padding: 0; }
+    .resumo-item {
+      display: grid; grid-template-columns: 1.2rem 1fr auto; gap: 0.35rem;
+      align-items: start; padding: 0.35rem 0; border-bottom: 1px solid #243044;
+      font-size: 0.85rem;
+    }
+    .resumo-sub {
+      list-style: none; margin: 0.35rem 0 0 1.5rem; padding: 0;
+      grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted);
+    }
+    .resumo-sub-item { margin-bottom: 0.2rem; }
+    .resumo-sub-item.done { color: #8fa8c8; }
+    .resumo-item:last-child { border-bottom: none; }
+    .resumo-item.done .resumo-mark { color: #3ecf8e; }
+    .resumo-item.active .resumo-agent { color: var(--active); font-weight: 600; }
+    .resumo-phase {
+      color: var(--muted); font-size: 0.75rem; padding: 0.1rem 0.35rem;
+      border: 1px solid #334860; border-radius: 4px;
+    }
+    .resumo-empty { color: var(--muted); font-size: 0.85rem; margin: 0; }
+    .timeline { grid-column: 1 / -1; }
+    .timeline ol { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+    .summary-event { margin-bottom: 0.45rem; font-size: 0.85rem; }
+    .summary-event.done { color: #a8b8d0; }
+    .summary-event.active { color: var(--active); }
+    .summary-event.meta { font-size: 0.8rem; opacity: 0.85; }
+    .timeline time { color: var(--accent); }
+    .muted { fill: var(--muted); }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Visão gráfica do fluxo&lt;/h1&gt;
+    &lt;p class=&quot;meta&quot;&gt;slug: &lt;strong&gt;relatorio-mensal&lt;/strong&gt; · ativo: fase 3 / harness-build&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;main class=&quot;layout-c&quot;&gt;
+    &lt;section class=&quot;graph graph-previsto&quot; data-testid=&quot;graph&quot;&gt;
+      &lt;h2&gt;Mapa previsto — Mapa SDD 0–4&lt;/h2&gt;
+      &lt;p class=&quot;graph-sub&quot;&gt;Referência canônica (todos os agentes possíveis por fase)&lt;/p&gt;
+      &lt;svg data-testid=&quot;fluxograma&quot; class=&quot;fluxograma fluxograma-previsto&quot; viewBox=&quot;0 0 1056 258&quot; width=&quot;100%&quot; preserveAspectRatio=&quot;xMinYMin meet&quot; role=&quot;img&quot; aria-label=&quot;Fluxograma do fluxo de agentes&quot;&gt;&lt;defs&gt;&lt;marker id=&quot;arrowhead&quot; markerWidth=&quot;9&quot; markerHeight=&quot;9&quot; refX=&quot;7&quot; refY=&quot;3&quot; orient=&quot;auto&quot; markerUnits=&quot;strokeWidth&quot;&gt;&lt;path d=&quot;M0,0 L7,3 L0,6 Z&quot; class=&quot;arrow-fill&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;&lt;line class=&quot;edge done&quot; x1=&quot;192&quot; y1=&quot;56&quot; x2=&quot;230&quot; y2=&quot;56&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;&lt;line class=&quot;edge done&quot; x1=&quot;402&quot; y1=&quot;56&quot; x2=&quot;440&quot; y2=&quot;56&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;&lt;line class=&quot;edge done&quot; x1=&quot;612&quot; y1=&quot;56&quot; x2=&quot;650&quot; y2=&quot;56&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;&lt;line class=&quot;edge&quot; x1=&quot;822&quot; y1=&quot;56&quot; x2=&quot;860&quot; y2=&quot;56&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;&lt;g class=&quot;node phase done&quot; data-node-phase=&quot;0&quot; data-phase=&quot;0&quot;&gt;&lt;rect x=&quot;24&quot; y=&quot;32&quot; width=&quot;168&quot; height=&quot;48&quot; rx=&quot;9&quot;/&gt;&lt;text x=&quot;108&quot; y=&quot;61&quot; text-anchor=&quot;middle&quot;&gt;Fase 0 · IDEIA&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link done&quot; x1=&quot;108&quot; y1=&quot;98&quot; x2=&quot;108&quot; y2=&quot;110&quot;/&gt;&lt;g class=&quot;node-agent&quot; data-node-agent=&quot;harness-brainstorm&quot;&gt;&lt;rect x=&quot;24&quot; y=&quot;110&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;108&quot; y=&quot;131&quot; text-anchor=&quot;middle&quot;&gt;harness-brainstorm&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;node phase done&quot; data-node-phase=&quot;1&quot; data-phase=&quot;1&quot;&gt;&lt;rect x=&quot;234&quot; y=&quot;32&quot; width=&quot;168&quot; height=&quot;48&quot; rx=&quot;9&quot;/&gt;&lt;text x=&quot;318&quot; y=&quot;61&quot; text-anchor=&quot;middle&quot;&gt;Fase 1 · REQUISITOS&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link done&quot; x1=&quot;318&quot; y1=&quot;98&quot; x2=&quot;318&quot; y2=&quot;110&quot;/&gt;&lt;g class=&quot;node-agent&quot; data-node-agent=&quot;grill-me&quot;&gt;&lt;rect x=&quot;234&quot; y=&quot;110&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;318&quot; y=&quot;131&quot; text-anchor=&quot;middle&quot;&gt;grill-me&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link done&quot; x1=&quot;318&quot; y1=&quot;142&quot; x2=&quot;318&quot; y2=&quot;154&quot;/&gt;&lt;g class=&quot;node-agent&quot; data-node-agent=&quot;harness-define&quot;&gt;&lt;rect x=&quot;234&quot; y=&quot;154&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;318&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot;&gt;harness-define&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;node phase done&quot; data-node-phase=&quot;2&quot; data-phase=&quot;2&quot;&gt;&lt;rect x=&quot;444&quot; y=&quot;32&quot; width=&quot;168&quot; height=&quot;48&quot; rx=&quot;9&quot;/&gt;&lt;text x=&quot;528&quot; y=&quot;61&quot; text-anchor=&quot;middle&quot;&gt;Fase 2 · PRD_HARNESS&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link done&quot; x1=&quot;528&quot; y1=&quot;98&quot; x2=&quot;528&quot; y2=&quot;110&quot;/&gt;&lt;g class=&quot;node-agent&quot; data-node-agent=&quot;harness-design&quot;&gt;&lt;rect x=&quot;444&quot; y=&quot;110&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;528&quot; y=&quot;131&quot; text-anchor=&quot;middle&quot;&gt;harness-design&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link done&quot; x1=&quot;528&quot; y1=&quot;142&quot; x2=&quot;528&quot; y2=&quot;154&quot;/&gt;&lt;g class=&quot;node-agent&quot; data-node-agent=&quot;to-prd&quot;&gt;&lt;rect x=&quot;444&quot; y=&quot;154&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;528&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot;&gt;to-prd&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link done&quot; x1=&quot;528&quot; y1=&quot;186&quot; x2=&quot;528&quot; y2=&quot;198&quot;/&gt;&lt;g class=&quot;node-agent&quot; data-node-agent=&quot;harness-architect&quot;&gt;&lt;rect x=&quot;444&quot; y=&quot;198&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;528&quot; y=&quot;219&quot; text-anchor=&quot;middle&quot;&gt;harness-architect&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;node phase active&quot; data-node-phase=&quot;3&quot; data-phase=&quot;3&quot;&gt;&lt;rect x=&quot;654&quot; y=&quot;32&quot; width=&quot;168&quot; height=&quot;48&quot; rx=&quot;9&quot;/&gt;&lt;text x=&quot;738&quot; y=&quot;61&quot; text-anchor=&quot;middle&quot;&gt;Fase 3 · IMPLEMENTAR&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link done&quot; x1=&quot;738&quot; y1=&quot;98&quot; x2=&quot;738&quot; y2=&quot;110&quot;/&gt;&lt;g class=&quot;node-agent&quot; data-node-agent=&quot;to-tasks&quot;&gt;&lt;rect x=&quot;654&quot; y=&quot;110&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;738&quot; y=&quot;131&quot; text-anchor=&quot;middle&quot;&gt;to-tasks&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link done&quot; x1=&quot;738&quot; y1=&quot;142&quot; x2=&quot;738&quot; y2=&quot;154&quot;/&gt;&lt;g class=&quot;node-agent active&quot; data-node-agent=&quot;harness-build&quot;&gt;&lt;rect x=&quot;654&quot; y=&quot;154&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;738&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot;&gt;harness-build&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link done&quot; x1=&quot;738&quot; y1=&quot;186&quot; x2=&quot;738&quot; y2=&quot;198&quot;/&gt;&lt;g class=&quot;node-agent&quot; data-node-agent=&quot;revisor-codigo&quot;&gt;&lt;rect x=&quot;654&quot; y=&quot;198&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;738&quot; y=&quot;219&quot; text-anchor=&quot;middle&quot;&gt;revisor-codigo&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;node phase&quot; data-node-phase=&quot;4&quot; data-phase=&quot;4&quot;&gt;&lt;rect x=&quot;864&quot; y=&quot;32&quot; width=&quot;168&quot; height=&quot;48&quot; rx=&quot;9&quot;/&gt;&lt;text x=&quot;948&quot; y=&quot;61&quot; text-anchor=&quot;middle&quot;&gt;Fase 4 · ENCERRAR&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link&quot; x1=&quot;948&quot; y1=&quot;98&quot; x2=&quot;948&quot; y2=&quot;110&quot;/&gt;&lt;g class=&quot;node-agent&quot; data-node-agent=&quot;harness-ship&quot;&gt;&lt;rect x=&quot;864&quot; y=&quot;110&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;948&quot; y=&quot;131&quot; text-anchor=&quot;middle&quot;&gt;harness-ship&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;link&quot; x1=&quot;948&quot; y1=&quot;142&quot; x2=&quot;948&quot; y2=&quot;154&quot;/&gt;&lt;g class=&quot;node-agent&quot; data-node-agent=&quot;/scorecard&quot;&gt;&lt;rect x=&quot;864&quot; y=&quot;154&quot; width=&quot;168&quot; height=&quot;32&quot; rx=&quot;7&quot;/&gt;&lt;text x=&quot;948&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot;&gt;/scorecard&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+    &lt;/section&gt;
+    &lt;div class=&quot;exec-row&quot;&gt;
+      &lt;section class=&quot;graph graph-exec&quot; data-testid=&quot;graph-execucao&quot;&gt;
+        &lt;h2&gt;Execução real&lt;/h2&gt;
+        &lt;p class=&quot;graph-sub&quot;&gt;Agentes utilizados neste fluxo, em ordem, com setas de ligação&lt;/p&gt;
+        &lt;svg data-testid=&quot;fluxograma-execucao&quot; class=&quot;fluxograma fluxograma-execucao&quot; viewBox=&quot;0 0 972 240&quot; width=&quot;100%&quot; preserveAspectRatio=&quot;xMinYMin meet&quot; role=&quot;img&quot; aria-label=&quot;Trilha de execução real dos agentes&quot;&gt;&lt;defs&gt;&lt;marker id=&quot;exec-arrow&quot; markerWidth=&quot;9&quot; markerHeight=&quot;9&quot; refX=&quot;7&quot; refY=&quot;3&quot; orient=&quot;auto&quot; markerUnits=&quot;strokeWidth&quot;&gt;&lt;path d=&quot;M0,0 L7,3 L0,6 Z&quot; class=&quot;arrow-fill exec-arrow-fill&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;&lt;g class=&quot;exec-node done&quot; data-exec-agent=&quot;harness-brainstorm&quot; data-exec-phase=&quot;0&quot;&gt;&lt;text x=&quot;102&quot; y=&quot;38&quot; text-anchor=&quot;middle&quot; class=&quot;exec-badge&quot;&gt;F0&lt;/text&gt;&lt;rect x=&quot;28&quot; y=&quot;42&quot; width=&quot;148&quot; height=&quot;44&quot; rx=&quot;10&quot;/&gt;&lt;text x=&quot;102&quot; y=&quot;69&quot; text-anchor=&quot;middle&quot;&gt;harness-brainstorm&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;edge exec-edge&quot; x1=&quot;176&quot; y1=&quot;64&quot; x2=&quot;214&quot; y2=&quot;64&quot; marker-end=&quot;url(#exec-arrow)&quot;/&gt;&lt;g class=&quot;exec-node done&quot; data-exec-agent=&quot;harness-define&quot; data-exec-phase=&quot;1&quot;&gt;&lt;text x=&quot;294&quot; y=&quot;38&quot; text-anchor=&quot;middle&quot; class=&quot;exec-badge&quot;&gt;F1&lt;/text&gt;&lt;rect x=&quot;220&quot; y=&quot;42&quot; width=&quot;148&quot; height=&quot;44&quot; rx=&quot;10&quot;/&gt;&lt;text x=&quot;294&quot; y=&quot;69&quot; text-anchor=&quot;middle&quot;&gt;harness-define&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;edge exec-edge&quot; x1=&quot;368&quot; y1=&quot;64&quot; x2=&quot;406&quot; y2=&quot;64&quot; marker-end=&quot;url(#exec-arrow)&quot;/&gt;&lt;g class=&quot;exec-node done&quot; data-exec-agent=&quot;harness-design&quot; data-exec-phase=&quot;2&quot;&gt;&lt;text x=&quot;486&quot; y=&quot;38&quot; text-anchor=&quot;middle&quot; class=&quot;exec-badge&quot;&gt;F2&lt;/text&gt;&lt;rect x=&quot;412&quot; y=&quot;42&quot; width=&quot;148&quot; height=&quot;44&quot; rx=&quot;10&quot;/&gt;&lt;text x=&quot;486&quot; y=&quot;69&quot; text-anchor=&quot;middle&quot;&gt;harness-design&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;edge exec-edge&quot; x1=&quot;560&quot; y1=&quot;64&quot; x2=&quot;598&quot; y2=&quot;64&quot; marker-end=&quot;url(#exec-arrow)&quot;/&gt;&lt;g class=&quot;exec-node active&quot; data-exec-agent=&quot;harness-build&quot; data-exec-phase=&quot;3&quot;&gt;&lt;text x=&quot;678&quot; y=&quot;38&quot; text-anchor=&quot;middle&quot; class=&quot;exec-badge&quot;&gt;F3&lt;/text&gt;&lt;rect x=&quot;604&quot; y=&quot;42&quot; width=&quot;148&quot; height=&quot;44&quot; rx=&quot;10&quot;/&gt;&lt;text x=&quot;678&quot; y=&quot;69&quot; text-anchor=&quot;middle&quot;&gt;harness-build&lt;/text&gt;&lt;/g&gt;&lt;line class=&quot;edge exec-edge&quot; x1=&quot;752&quot; y1=&quot;64&quot; x2=&quot;790&quot; y2=&quot;64&quot; marker-end=&quot;url(#exec-arrow)&quot;/&gt;&lt;line class=&quot;link exec-delegate-link&quot; x1=&quot;678&quot; y1=&quot;86&quot; x2=&quot;678&quot; y2=&quot;104&quot;/&gt;&lt;g class=&quot;exec-child done exec-task&quot; data-task-id=&quot;01-export&quot;&gt;&lt;rect x=&quot;612&quot; y=&quot;104&quot; width=&quot;132&quot; height=&quot;26&quot; rx=&quot;6&quot;/&gt;&lt;text x=&quot;678&quot; y=&quot;121&quot; text-anchor=&quot;middle&quot; class=&quot;exec-child-label&quot;&gt;task 01-export&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;exec-child done exec-delegate&quot; data-delegate-agent=&quot;revisor-codigo&quot;&gt;&lt;rect x=&quot;612&quot; y=&quot;136&quot; width=&quot;132&quot; height=&quot;26&quot; rx=&quot;6&quot;/&gt;&lt;text x=&quot;678&quot; y=&quot;153&quot; text-anchor=&quot;middle&quot; class=&quot;exec-child-label&quot;&gt;→ revisor-codigo&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;exec-child exec-task&quot; data-task-id=&quot;02-validar&quot;&gt;&lt;rect x=&quot;612&quot; y=&quot;168&quot; width=&quot;132&quot; height=&quot;26&quot; rx=&quot;6&quot;/&gt;&lt;text x=&quot;678&quot; y=&quot;185&quot; text-anchor=&quot;middle&quot; class=&quot;exec-child-label&quot;&gt;task 02-validar&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;exec-node done&quot; data-exec-agent=&quot;revisor-codigo&quot; data-exec-phase=&quot;3&quot;&gt;&lt;text x=&quot;870&quot; y=&quot;38&quot; text-anchor=&quot;middle&quot; class=&quot;exec-badge&quot;&gt;F3&lt;/text&gt;&lt;rect x=&quot;796&quot; y=&quot;42&quot; width=&quot;148&quot; height=&quot;44&quot; rx=&quot;10&quot;/&gt;&lt;text x=&quot;870&quot; y=&quot;69&quot; text-anchor=&quot;middle&quot;&gt;revisor-codigo&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+      &lt;/section&gt;
+      &lt;aside class=&quot;resumo&quot; data-testid=&quot;resumo-execucao&quot;&gt;
+        &lt;h2&gt;Resumo&lt;/h2&gt;
+        &lt;p class=&quot;resumo-count&quot;&gt;5 agentes utilizados · 2 tasks&lt;/p&gt;&lt;ul class=&quot;resumo-list&quot;&gt;&lt;li class=&quot;resumo-item done&quot; data-phase=&quot;0&quot; data-agent=&quot;harness-brainstorm&quot;&gt;&lt;span class=&quot;resumo-mark&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt;&lt;span class=&quot;resumo-agent&quot;&gt;harness-brainstorm&lt;/span&gt;&lt;span class=&quot;resumo-phase&quot;&gt;F0&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;resumo-item done&quot; data-phase=&quot;1&quot; data-agent=&quot;harness-define&quot;&gt;&lt;span class=&quot;resumo-mark&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt;&lt;span class=&quot;resumo-agent&quot;&gt;harness-define&lt;/span&gt;&lt;span class=&quot;resumo-phase&quot;&gt;F1&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;resumo-item done&quot; data-phase=&quot;2&quot; data-agent=&quot;harness-design&quot;&gt;&lt;span class=&quot;resumo-mark&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt;&lt;span class=&quot;resumo-agent&quot;&gt;harness-design&lt;/span&gt;&lt;span class=&quot;resumo-phase&quot;&gt;F2&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;resumo-item active&quot; data-phase=&quot;3&quot; data-agent=&quot;harness-build&quot;&gt;&lt;span class=&quot;resumo-mark&quot; aria-hidden=&quot;true&quot;&gt;▶&lt;/span&gt;&lt;span class=&quot;resumo-agent&quot;&gt;harness-build&lt;/span&gt;&lt;span class=&quot;resumo-phase&quot;&gt;F3&lt;/span&gt;&lt;ul class=&quot;resumo-sub&quot;&gt;&lt;li class=&quot;resumo-sub-item done&quot;&gt;✓ task 01-export&lt;/li&gt;&lt;li class=&quot;resumo-sub-item done&quot;&gt;✓ → revisor-codigo&lt;/li&gt;&lt;li class=&quot;resumo-sub-item&quot;&gt;· task 02-validar&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li class=&quot;resumo-item done&quot; data-phase=&quot;3&quot; data-agent=&quot;revisor-codigo&quot;&gt;&lt;span class=&quot;resumo-mark&quot; aria-hidden=&quot;true&quot;&gt;✓&lt;/span&gt;&lt;span class=&quot;resumo-agent&quot;&gt;revisor-codigo&lt;/span&gt;&lt;span class=&quot;resumo-phase&quot;&gt;F3&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+      &lt;/aside&gt;
+    &lt;/div&gt;
+    &lt;aside class=&quot;timeline&quot; data-testid=&quot;timeline&quot;&gt;
+      &lt;h2&gt;Atividade&lt;/h2&gt;
+      &lt;ol&gt;&lt;li class=&quot;summary-event done&quot; data-phase=&quot;0&quot;&gt;&lt;time&gt;14:10&lt;/time&gt; · F0 · &lt;strong&gt;harness-brainstorm&lt;/strong&gt; · concluído&lt;/li&gt;&lt;li class=&quot;summary-event done&quot; data-phase=&quot;1&quot;&gt;&lt;time&gt;14:11&lt;/time&gt; · F1 · &lt;strong&gt;harness-define&lt;/strong&gt; · concluído&lt;/li&gt;&lt;li class=&quot;summary-event done&quot; data-phase=&quot;2&quot;&gt;&lt;time&gt;14:12&lt;/time&gt; · F2 · &lt;strong&gt;harness-design&lt;/strong&gt; · concluído&lt;/li&gt;&lt;li class=&quot;summary-event active&quot; data-phase=&quot;3&quot;&gt;&lt;time&gt;14:20&lt;/time&gt; · F3 · &lt;strong&gt;harness-build&lt;/strong&gt; · em execução&lt;/li&gt;&lt;li class=&quot;summary-event done&quot; data-phase=&quot;3&quot;&gt;&lt;time&gt;14:21&lt;/time&gt; · F3 · ↳ &lt;strong&gt;task 01-export&lt;/strong&gt; (harness-build) · concluído · 2 min&lt;/li&gt;&lt;li class=&quot;summary-event done&quot; data-phase=&quot;3&quot;&gt;&lt;time&gt;14:22&lt;/time&gt; · F3 · &lt;strong&gt;revisor-codigo&lt;/strong&gt; · concluído&lt;/li&gt;&lt;li class=&quot;summary-event active&quot; data-phase=&quot;3&quot;&gt;&lt;time&gt;14:23&lt;/time&gt; · F3 · ↳ &lt;strong&gt;task 02-validar&lt;/strong&gt; (harness-build) · em execução&lt;/li&gt;&lt;/ol&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy" sandbox="allow-same-origin"></iframe>
+    <figcaption class="fig-cap">O <b><code>live.html</code></b> do demo vai <b>dentro deste guia</b> no build (mesmo painel que <code>/fluxo-live</code>). Regenere eventos com <code>python3 sketch/harness-master-class/scripts/seed_demo_fluxo.py</code> e rode o <code>build.py</code> de novo.</figcaption>
+  </figure>
+  <div class="flow" style="--steps:5">
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">0</div><div class="pt">Brainstorm</div><div class="pd">Previsto · ideia</div></div>
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">1</div><div class="pt">Define</div><div class="pd">Previsto · grill</div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">2</div><div class="pt">Design</div><div class="pd">Previsto · PRD</div></div>
+    <div class="pass hot" style="--pc:var(--green)"><div class="pn">3</div><div class="pt">Build</div><div class="pd"><strong>Aqui</strong> · tasks abertas</div></div>
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">4</div><div class="pt">Ship</div><div class="pd">Previsto · fecho</div></div>
+  </div>
+  <div class="timeline">
+    <div class="ti" style="--tc:var(--green)"><div class="time">Trilha real</div><div class="title">harness-build entrou</div><div class="desc">Fase 3 · build do relatório mensal</div></div>
+    <div class="ti" style="--tc:var(--cyan)"><div class="time">Trilha real</div><div class="title">task_enter · 01-export</div><div class="desc">Task de export CSV</div></div>
+    <div class="ti" style="--tc:var(--gold)"><div class="time">Trilha real</div><div class="title">revisor-codigo</div><div class="desc">Subagente · parent_event_id</div></div>
+    <div class="ti" style="--tc:var(--green)"><div class="time">Trilha real</div><div class="title">task_exit · 01-export</div><div class="desc">Task fechou · painel atualiza</div></div>
+  </div>
+  <div class="snip-head">Trecho · linha em events.jsonl (forma real, ids fictícios) <span class="snip-lang">json</span></div>
+  <pre class="snip">{&quot;event_type&quot;:&quot;task_enter&quot;,&quot;slug&quot;:&quot;relatorio-mensal&quot;,&quot;phase&quot;:3,
+ &quot;agent&quot;:&quot;harness-build&quot;,&quot;task_id&quot;:&quot;01-export&quot;,&quot;event_id&quot;:&quot;…&quot;}</pre>
+  <div class="snip-head">Abrir o painel no browser (exemplo SDD) <span class="snip-lang">bash</span></div>
+  <pre class="snip"># a partir da raiz do projeto:
+python3 -m http.server 8765 \
+  --directory .claude/projetos/relatorio-mensal/fluxo
+# abra http://localhost:8765/live.html</pre>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">O que você vê</div><div class="cv">Esmaecido = roteiro. Colorido = o que já correu. Se <code>live.html</code> estiver velho, rode <code>python -m config.fluxo_events render --slug relatorio-mensal</code>.</div></div>
+  <div class="prose">
+    <p>Por que a telemetria é branda? Porque ela é o tipo de coisa que falha por motivos bobos. Um arquivo que não abriu, uma pasta que não existia, um evento que ficou grande demais. Se cada falha dessas travasse o trabalho, a pessoa passaria a tarde consertando o painel em vez de entregar o relatório. O harness escolheu o contrário. <strong>O painel pode falhar em silêncio. O recibo não.</strong> O arquivo de eventos tem um teto de tamanho e, quando chega nele, descarta os mais antigos e avisa. No fechamento, guarda só os cem últimos e redesenha o painel.</p>
+  </div>
+  <div class="callout" style="--c:var(--green)"><div class="ck">A regra desta camada</div><div class="cv">O painel pode estar bonito e a entrega estar sem prova. O contrário também acontece. <strong>Quem fecha o fluxo é o recibo, não o desenho.</strong></div></div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv">Telemetria ajuda a enxergar. Só o recibo autoriza dizer pronto.</div></div>
+</div>
+</section>
+
+<section id="antes">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">07</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">Como era antes</div>
+      <h2>Em setembro, este já era a camada mais forte.</h2>
+      <p class="intro">A história da evolução não começa do zero. Começa de um núcleo que já funcionava e de duas faltas que ninguém escondeu.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma casa já de pé, com cozinha e sala funcionando. A família mora nela. A reforma planejada é nos outros cômodos. Mas na porta da frente há um bilhete. Ainda falta uma tranca que impeça entrar pela janela.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O deck de 17 de setembro de 2026 tratava a orquestração como o núcleo forte do harness. Já existiam as cinco fases, o Dev Loop, cerca de trinta e três agentes, o freio contra comandos perigosos, a prova por tarefa, a telemetria e a checagem de dados. O painel e o fluxo funcionavam.</p>
+    <p>As outras seis camadas daquele deck eram o salto seguinte. Contexto, memória, ferramentas, confiabilidade, avaliação e custo estavam incompletos. A orquestração não estava. Mas o deck registrava duas faltas nesta camada. Não havia um mecanismo que impedisse pular uma etapa. E não havia uma revisão em paralelo no fechamento.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> As duas peças que sustentam esta camada nasceram no mesmo dia, 13 de agosto de 2026. Uma decisão fixou a prova por tarefa. A outra fixou a telemetria do painel. Quem abrir o deck de setembro procurando uma camada fraco com este nome não encontra. Encontra um núcleo e uma lista curta do que ainda não era trava.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv">Em setembro a ordem já existia. A trava contra pular etapa, não.</div></div>
+</div>
+</section>
+
+<section id="hoje">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">08</div>
+    <div>
+      <div class="kicker" style="color:var(--red)">Quadro de 15 de outubro</div>
+      <h2>Forte, com duas portas ainda sem tranca.</h2>
+      <p class="intro">O quadro de 15 de outubro marca a camada como <strong>forte</strong>. As duas faltas de setembro continuam lá, e o texto diz isso.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--red)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Um prédio com portaria que funciona. Todo visitante é anunciado, assina o livro e recebe crachá. Mas a porta da garagem não tem tranca. Quase ninguém entra por ali. Só que, se alguém entrar, a portaria não fica sabendo.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Forte, aqui, significa que o fluxo de cinco fases, o Dev Loop e o painel funcionam de verdade. Não significa que é impossível pular uma etapa. Se a pessoa, ou o próprio agente, simplesmente não chamar a fase seguinte, nada a obriga. A ordem é sustentada por instruções escritas nos agentes, não por uma trava mecânica.</p>
+    <p>A segunda falta também continua. No fechamento, um revisor olha o trabalho, mas não há uma revisão paralela, com mais de um olhar independente ao mesmo tempo.</p>
+    <p>Existe uma ajuda que vem de outra camada. O módulo de contexto se recusa a montar o pacote de uma fase se a fase anterior não deixou seu papel de passagem. Isso ajuda a ordem, mas pertence à camada de contexto. Não é uma trava desta camada.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No nosso pedido de exemplo, nada impediria alguém de chamar o build direto, sem passar pelo define. O módulo de contexto reclamaria da passagem ausente, e o ship cobraria o recibo de cada tarefa. Mas a fase pulada não dispararia um alarme próprio.</p>
+  </div>
+  <div class="prose">
+    <p>Por que isso ainda é forte, então? Porque a classificação mede se a camada funciona no dia a dia, não se ele é à prova de sabotagem. Na prática, quem usa o harness passa pelas fases, porque cada agente pede o papel da fase anterior e o fechamento cobra recibo. A porta da garagem existe e está documentada. <strong>Esconder a porta seria pior do que deixá-la sem tranca.</strong> O texto honesto diz as duas coisas na mesma frase, e é assim que esta sessão deve ser contada.</p>
+  </div>
+  <div class="two">
+    <article class="card" style="--c:var(--green)"><div class="label">Como contar</div><h3>Forte, com ressalva.</h3><ul><li>O fluxo funciona e se mostra.</li><li>A prova por tarefa é dura.</li><li>Pular etapa ainda é possível.</li><li>Revisão paralela ainda não existe.</li></ul></article>
+    <article class="card" style="--c:var(--red)"><div class="label">Como não contar</div><h3>Forte, sem ressalva.</h3><ul><li>O harness impede pular fase.</li><li>O painel garante a entrega.</li><li>A telemetria reprova o trabalho.</li><li>A recusa do contexto é desta camada.</li></ul></article>
+  </div>
+  <div class="takeaway" style="--c:var(--red)"><div class="tl">Leve daqui</div><div class="tv">Forte é o fluxo que corre e se mostra. A tranca da garagem ainda falta.</div></div>
+</div>
+</section>
+
+<section id="construcao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">09</div>
+    <div>
+      <div class="kicker" style="color:var(--silver)">A construção</div>
+      <h2>Uma orquestra sem maestro, só com partitura.</h2>
+      <p class="intro">Os outras camadas ganharam um módulo próprio. Este foi construído <strong>espalhado</strong>, de propósito.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--silver)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma orquestra de câmara sem regente. Cada músico tem a partitura, sabe quando entra e escuta o colega do lado. Não há uma pessoa no centro dando o tempo. A ordem está escrita no papel que cada um carrega.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Não houve um ciclo de construção chamado orquestração. A ordem está escrita nas instruções de cada agente de fase. O agente de build sabe que deve emitir um evento ao começar e ao terminar cada tarefa. O agente de ship sabe que deve conferir os recibos e atualizar o contexto. Cada um carrega sua parte da partitura.</p>
+    <p>As duas peças com módulo próprio são a prova por tarefa e a telemetria. Ambas são copiadas para todo projeto que instala o harness, junto com um arquivo inicial que a reinstalação <b>não apaga</b>. Se o projeto ajustou esse arquivo, o ajuste fica.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No disco, a partitura mora nas instruções de cada agente de fase, com cópia idêntica para o outro editor. A prova e a telemetria têm contratos escritos e decisões de agosto que explicam por que uma é dura e a outra é branda. Não existe um papel de “responsável pelo fluxo”. Ninguém ocupa o centro da orquestra.</p>
+  </div>
+  <div class="panel">
+    <div class="kicker" style="color:var(--silver)">E se eu quiser abrir no disco?</div>
+  <div class="prose">
+    <p>A tabela da seção <strong>No disco</strong> é o mapa de estudo. Depois, quatro paradas no canônico: instruções do harness-build (eventos por task), contrato fluxo-events (mapa 0–4), contrato evidence-gate (recibo), ADRs 004 e 005 (dura vs branda).</p>
+    <p>Painel ao vivo: <code>.claude/projetos/{slug}/fluxo/live.html</code> — comando <code>/fluxo-live</code>. Complementa STATUS e recibos; não substitui.</p>
+  </div>
+  </div>
+  <div class="rail">
+    <div class="rr"><div class="rnum">01</div><div class="rname">Partitura</div><div class="rdesc">As instruções escritas em cada agente de fase.</div></div>
+    <div class="rr"><div class="rnum">02</div><div class="rname">Recibo</div><div class="rdesc">A prova por tarefa, que pode dizer não.</div></div>
+    <div class="rr"><div class="rnum">03</div><div class="rname">Rastreio</div><div class="rdesc">A telemetria, que só mostra.</div></div>
+    <div class="rr"><div class="rnum">04</div><div class="rname">Painel</div><div class="rdesc">O mapa previsto e a trilha real, lado a lado.</div></div>
+  </div>
+  <div class="takeaway" style="--c:var(--silver)"><div class="tl">Leve daqui</div><div class="tv">A ordem desta camada não tem dono único. Está escrita em cada agente.</div></div>
+</div>
+</section>
+
+<section id="revisao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">10</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Três frases</div>
+      <h2>Se você explica cada uma com o pedido de exemplo, a sessão valeu.</h2>
+      <p class="intro">Não decore nomes de arquivo. Guarde as três ideias e a linha do tempo.</p>
+    </div>
+  </div>
+  <div class="three">
+    <article class="card" style="--c:var(--gold)"><div class="label">Verdade 01</div><h3>A ordem tem nome.</h3><p>Brainstorm, define, design, build e ship. Cada fase lê o papel da anterior.</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Verdade 02</div><h3>O recibo fecha.</h3><p>A prova por tarefa é dura. O painel é só rastreio e nunca reprova.</p></article>
+    <article class="card" style="--c:var(--red)"><div class="label">Verdade 03</div><h3>Forte com ressalva.</h3><p>Ainda dá para pular uma etapa. Ainda não há revisão paralela.</p></article>
+  </div>
+  <div class="callout" style="--c:var(--purple)"><div class="ck">Desenhe de memória</div><div class="cv">Um pedido entra pelo brainstorm, atravessa as cinco fases e sai pelo ship. Ao lado, um atalho curto chamado Dev Loop. Por cima de tudo, o painel. Embaixo, os recibos. Se o desenho tiver uma trava entre as fases, ele está adiantado.</div></div>
+  <div class="check check-reveal">
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Dizer em uma frase <strong>o que é harness</strong> e nomear <strong>três componentes</strong> (ex.: agents, rules, gates).</span>
+      </summary>
+      <div class="chk-a"><strong>Harness</strong> é tudo ao redor do modelo (instruções, tools, provas, ordem do trabalho). Três peças: <strong>agents</strong> (papéis como <code>harness-build</code>), <strong>rules</strong> (invariantes SI/DoD) e <strong>kernels/gates</strong> (ex.: <code>evidence-gate</code>, <code>agent-policies</code>).</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Comparar <strong>harness nativo</strong> (Claude Code / Cursor) vs <strong>harness instalado</strong> — e por que são <strong>complementares</strong>.</span>
+      </summary>
+      <div class="chk-a"><strong>Nativo</strong> = motor da IDE (skills, rules, MCP, hooks). <strong>Instalado</strong> = processo do <strong>seu</strong> repo (SDD, tasks, recibos, <code>/install-harness</code>). <strong>Complementares:</strong> mesma sessão — IDE executa; harness do projeto define fases, handoff e prova.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Explicar, com a cozinha do restaurante, <strong>por que um agente rápido precisa de ordem</strong>.</span>
+      </summary>
+      <div class="chk-a">Sem ordem, o “prato” sai rápido mas <strong>ninguém sabe em qual passo falhou</strong> — pedido, prep, cozinha e passe misturados. Ordem = <strong>momento nomeado</strong> + papel escrito para o próximo turno.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Dizer o que <strong>cada uma das cinco fases</strong> deixa escrito e <strong>em qual pasta</strong> (slug SDD vs Dev Loop).</span>
+      </summary>
+      <div class="chk-a"><strong>0–4 SDD</strong> em <code>.claude/projetos/{slug}/</code> (<code>00-ideia</code>, <code>01-grill</code>, <code>02-prd</code>, <code>03-harness</code>, <code>05-retro</code>, <code>HANDOFF.md</code>); <strong>tasks</strong> em <code>tasks/{slug}/</code>; <strong>provas</strong> em <code>evidencias/</code>. <strong>Dev Loop</strong> usa <code>.claude/dev/progress/</code> e slug <code>dev-loop-*</code> — não o mesmo pacote de fases 0–4.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Separar o <strong>SDD</strong> do <strong>Dev Loop</strong> com um exemplo de cada.</span>
+      </summary>
+      <div class="chk-a"><strong>SDD:</strong> slug <code>relatorio-mensal</code> — brainstorm → … → ship, PRD + <code>/to-tasks</code> + build por task. <strong>Dev Loop:</strong> ex. <code>dev-loop-export-csv</code> — conserto pontual, progresso + ledger, mapa 0–6, sem as cinco fases completas.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Explicar por que o <strong>recibo</strong> fecha e o <strong>painel</strong> não.</span>
+      </summary>
+      <div class="chk-a"><strong>Recibo</strong> = <code>evidence-gate</code> (manifesto, logs, <code>entregas.jsonl</code>) — <strong>hard</strong>, bloqueia “done”/ship sem prova. <strong>Painel</strong> = <code>fluxo-events</code> / <code>live.html</code> — <strong>fail-soft</strong>, só orienta; falha de emit não trava build nem ship.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Dizer quais <strong>duas faltas</strong> continuam desde setembro.</span>
+      </summary>
+      <div class="chk-a">(1) <strong>Nenhum mecanismo</strong> que <strong>impeça de fato</strong> pular uma fase SDD. (2) <strong>Nenhuma revisão em paralelo</strong> no fechamento — ship segue sequencial, sem segundo trilho de review automático.</div>
+    </details>
+  </div>
+  <div class="timeline">
+    <div class="ti" style="--tc:var(--cyan)"><div class="time">13 de agosto</div><div class="title">Prova e telemetria</div><div class="desc">Nascem as decisões 004 e 005.</div></div>
+    <div class="ti" style="--tc:var(--purple)"><div class="time">17 de setembro</div><div class="title">O deck</div><div class="desc">Orquestração já é o núcleo forte.</div></div>
+    <div class="ti" style="--tc:var(--green)"><div class="time">15 de outubro</div><div class="title">O quadro</div><div class="desc">Forte, com as duas faltas registradas.</div></div>
+  </div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv">Na próxima sessão, o que cada fase recebe para trabalhar.</div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="shell">
+  <div class="big">Master class · Camada 1 · Orquestração</div>
+  <p>Ordem não é burocracia. É o que permite saber, no fim, o que foi feito e por quem.</p>
+  <div class="sources">Capítulo da master class em sketch/harness-master-class, quadro de 15 de outubro de 2026 e plano em sketch/harness-evolution, deck de 17 de setembro de 2026. As analogias e o pedido de exemplo são deste guia.</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const WORDS_PER_MINUTE = 210;
+  const bar = document.getElementById('progress');
+  const readtime = document.getElementById('readtime');
+
+  function paintProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  function estimateReadTime() {
+    const words = document.querySelector('main').innerText.trim().split(/\s+/).length;
+    readtime.textContent = '≈ ' + Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min';
+  }
+
+  function initOrbitMotion() {
+    const figure = document.querySelector('.orbit-figure--motion');
+    if (!figure) return;
+    const bodies = figure.querySelectorAll('.orbit-body');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bodies.forEach(function (g) {
+        const x = g.getAttribute('data-x');
+        const y = g.getAttribute('data-y');
+        if (x && y) g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        g.querySelectorAll('animateMotion').forEach(function (node) { node.remove(); });
+      });
+      return;
+    }
+    figure.classList.add('orbit-figure--live');
+  }
+
+  addEventListener('scroll', paintProgress, { passive: true });
+  paintProgress();
+  estimateReadTime();
+  initOrbitMotion();
+})();
+</script>
+</body>
+</html>

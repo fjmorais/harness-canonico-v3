@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "description": "Paths legados de installs antigos do harness → layout atual (canônico).",
+  "migrations": [
+    {"from": "agent-policies.yaml", "to": "config/contracts/agent-policies.yaml"},
+    {"from": "budget-gate.yaml", "to": "config/contracts/budget-gate.yaml"},
+    {"from": "context-builder.yaml", "to": "config/contracts/context-builder.yaml"},
+    {"from": "data-engineering.yaml", "to": "config/contracts/data-engineering.yaml"},
+    {"from": "eval-gate.yaml", "to": "config/contracts/eval-gate.yaml"},
+    {"from": "evidence-gate.yaml", "to": "config/contracts/evidence-gate.yaml"},
+    {"from": "fluxo-events.yaml", "to": "config/contracts/fluxo-events.yaml"},
+    {"from": "git-hygiene.yaml", "to": "config/contracts/git-hygiene.yaml"},
+    {"from": "memory-gate.yaml", "to": "config/contracts/memory-gate.yaml"},
+    {"from": "reliability-gate.yaml", "to": "config/contracts/reliability-gate.yaml"},
+    {"from": "tool-registry.yaml", "to": "config/contracts/tool-registry.yaml"},
+    {"from": "HARNESS-GUIDE.md", "to": "docs/get-started/HARNESS-GUIDE.md"},
+    {"from": "COMO-USAR.md", "to": "docs/get-started/COMO-USAR.md"},
+    {"from": "DEV-LOOP.md", "to": "docs/get-started/DEV-LOOP.md"},
+    {"from": "GUIA-PASSO-A-PASSO.md", "to": "docs/get-started/GUIA-PASSO-A-PASSO.md"},
+    {"from": "docs/HARNESS-GUIDE.md", "to": "docs/get-started/HARNESS-GUIDE.md"},
+    {"from": "docs/COMO-USAR.md", "to": "docs/get-started/COMO-USAR.md"},
+    {"from": "docs/DEV-LOOP.md", "to": "docs/get-started/DEV-LOOP.md"},
+    {"from": "docs/GUIA-PASSO-A-PASSO.md", "to": "docs/get-started/GUIA-PASSO-A-PASSO.md"}
+  ]
+}

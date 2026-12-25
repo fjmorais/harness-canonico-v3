@@ -1,0 +1,7 @@
+id: fail-seed-without-from
+rubric: infra
+expect: fail
+assertions:
+  - dual_tree_mirror
+  - stack_map_entry
+  - seed_flag_matches_template

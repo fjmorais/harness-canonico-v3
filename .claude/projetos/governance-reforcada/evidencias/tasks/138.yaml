@@ -1,0 +1,23 @@
+task_id: "138"
+criteria:
+  test_fresh_profile_has_three_keys:
+    id: test_fresh_profile_has_three_keys
+    command: "python3 -m pytest -q tests/agent_policies/test_install_governance.py::test_fresh_profile_has_three_keys"
+    test_paths:
+      - "tests/agent_policies/test_install_governance.py"
+    exit_code: 0
+    log_path: "logs/138/test_fresh_profile_has_three_keys.log"
+  test_install_copies_pii_scan_both_runtimes:
+    id: test_install_copies_pii_scan_both_runtimes
+    command: "python3 -m pytest -q tests/agent_policies/test_install_governance.py::test_install_copies_pii_scan_both_runtimes"
+    test_paths:
+      - "tests/agent_policies/test_install_governance.py"
+    exit_code: 0
+    log_path: "logs/138/test_install_copies_pii_scan_both_runtimes.log"
+  test_reinstall_keeps_profile:
+    id: test_reinstall_keeps_profile
+    command: "python3 -m pytest -q tests/agent_policies/test_install_governance.py::test_reinstall_keeps_profile"
+    test_paths:
+      - "tests/agent_policies/test_install_governance.py"
+    exit_code: 0
+    log_path: "logs/138/test_reinstall_keeps_profile.log"

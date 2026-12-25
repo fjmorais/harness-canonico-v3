@@ -1,0 +1,44 @@
+task_id: "128"
+criteria:
+  test_event_payload_has_no_prompt:
+    id: test_event_payload_has_no_prompt
+    command: "python3 -m pytest -q tests/budget_gate/test_hook_events.py::test_event_payload_has_no_prompt"
+    test_paths:
+      - "tests/budget_gate/test_hook_events.py"
+    exit_code: 0
+    log_path: "logs/128/test_event_payload_has_no_prompt.log"
+  test_exhausted_emitted_once_per_metric:
+    id: test_exhausted_emitted_once_per_metric
+    command: "python3 -m pytest -q tests/budget_gate/test_hook_events.py::test_exhausted_emitted_once_per_metric"
+    test_paths:
+      - "tests/budget_gate/test_hook_events.py"
+    exit_code: 0
+    log_path: "logs/128/test_exhausted_emitted_once_per_metric.log"
+  test_fluxo_contract_lists_budget_events:
+    id: test_fluxo_contract_lists_budget_events
+    command: "python3 -m pytest -q tests/budget_gate/test_hook_events.py::test_fluxo_contract_lists_budget_events"
+    test_paths:
+      - "tests/budget_gate/test_hook_events.py"
+    exit_code: 0
+    log_path: "logs/128/test_fluxo_contract_lists_budget_events.log"
+  test_illegible_store_fail_open:
+    id: test_illegible_store_fail_open
+    command: "python3 -m pytest -q tests/budget_gate/test_hook_events.py::test_illegible_store_fail_open"
+    test_paths:
+      - "tests/budget_gate/test_hook_events.py"
+    exit_code: 0
+    log_path: "logs/128/test_illegible_store_fail_open.log"
+  test_session_deny_without_slug_skips_emit:
+    id: test_session_deny_without_slug_skips_emit
+    command: "python3 -m pytest -q tests/budget_gate/test_hook_events.py::test_session_deny_without_slug_skips_emit"
+    test_paths:
+      - "tests/budget_gate/test_hook_events.py"
+    exit_code: 0
+    log_path: "logs/128/test_session_deny_without_slug_skips_emit.log"
+  test_soft_warning_emitted_once:
+    id: test_soft_warning_emitted_once
+    command: "python3 -m pytest -q tests/budget_gate/test_hook_events.py::test_soft_warning_emitted_once"
+    test_paths:
+      - "tests/budget_gate/test_hook_events.py"
+    exit_code: 0
+    log_path: "logs/128/test_soft_warning_emitted_once.log"

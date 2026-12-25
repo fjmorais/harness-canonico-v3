@@ -1,0 +1,2 @@
+{"event_type":"agent_exit","ts":"2026-10-16T18:57:33.993510+00:00","phase":0,"agent":"harness-brainstorm","slug":"plano-estudo-frameworks","event_id":"d9b92956-8cb2-4149-ba65-e0dfb1390fe9","run_id":"066807c6-0f9e-4553-9519-b63788d435da","parent_event_id":"1d7d9d88-8099-4592-9b15-802f0f872026"}
+{"event_type":"agent_exit","ts":"2026-10-16T19:15:44.808029+00:00","phase":1,"agent":"grill-me","slug":"plano-estudo-frameworks","event_id":"d8ebd4f7-e9fb-4f52-be34-885f48e26c1f","run_id":"3cc1c3a4-3e82-4ffc-9e8a-e60bef7e1b0f"}

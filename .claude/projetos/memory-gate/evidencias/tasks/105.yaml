@@ -1,0 +1,30 @@
+task_id: "105"
+criteria:
+  build-prefetch:
+    id: build-prefetch
+    command: "python3 -m pytest -q tests/memory_gate/test_wiring_agents.py::test_harness_build_cites_prefetch"
+    test_paths:
+      - "tests/memory_gate/test_wiring_agents.py"
+    exit_code: 0
+    log_path: "logs/105/build-prefetch.log"
+  cursor-mirror:
+    id: cursor-mirror
+    command: "python3 -m pytest -q tests/memory_gate/test_wiring_agents.py::test_cursor_agents_mirror_memory_calls"
+    test_paths:
+      - "tests/memory_gate/test_wiring_agents.py"
+    exit_code: 0
+    log_path: "logs/105/cursor-mirror.log"
+  no-ide-hook:
+    id: no-ide-hook
+    command: "python3 -m pytest -q tests/memory_gate/test_wiring_agents.py::test_no_memory_ide_hook"
+    test_paths:
+      - "tests/memory_gate/test_wiring_agents.py"
+    exit_code: 0
+    log_path: "logs/105/no-ide-hook.log"
+  ship-extract:
+    id: ship-extract
+    command: "python3 -m pytest -q tests/memory_gate/test_wiring_agents.py::test_harness_ship_cites_extract"
+    test_paths:
+      - "tests/memory_gate/test_wiring_agents.py"
+    exit_code: 0
+    log_path: "logs/105/ship-extract.log"

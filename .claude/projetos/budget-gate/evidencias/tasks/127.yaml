@@ -1,0 +1,30 @@
+task_id: "127"
+criteria:
+  test_check_exits_1_when_slug_hard:
+    id: test_check_exits_1_when_slug_hard
+    command: "python3 -m pytest -q tests/budget_gate/test_slug_ledger.py::test_check_exits_1_when_slug_hard"
+    test_paths:
+      - "tests/budget_gate/test_slug_ledger.py"
+    exit_code: 0
+    log_path: "logs/127/test_check_exits_1_when_slug_hard.log"
+  test_close_slice_freezes_minutes:
+    id: test_close_slice_freezes_minutes
+    command: "python3 -m pytest -q tests/budget_gate/test_slug_ledger.py::test_close_slice_freezes_minutes"
+    test_paths:
+      - "tests/budget_gate/test_slug_ledger.py"
+    exit_code: 0
+    log_path: "logs/127/test_close_slice_freezes_minutes.log"
+  test_slug_counts_only_when_pointer_present:
+    id: test_slug_counts_only_when_pointer_present
+    command: "python3 -m pytest -q tests/budget_gate/test_slug_ledger.py::test_slug_counts_only_when_pointer_present"
+    test_paths:
+      - "tests/budget_gate/test_slug_ledger.py"
+    exit_code: 0
+    log_path: "logs/127/test_slug_counts_only_when_pointer_present.log"
+  test_slug_flag_is_read_only:
+    id: test_slug_flag_is_read_only
+    command: "python3 -m pytest -q tests/budget_gate/test_slug_ledger.py::test_slug_flag_is_read_only"
+    test_paths:
+      - "tests/budget_gate/test_slug_ledger.py"
+    exit_code: 0
+    log_path: "logs/127/test_slug_flag_is_read_only.log"

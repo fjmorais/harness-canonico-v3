@@ -1,0 +1,44 @@
+task_id: "133"
+criteria:
+  test_bypass_does_not_unlock_pr:
+    id: test_bypass_does_not_unlock_pr
+    command: "python3 -m pytest -q tests/agent_policies/test_severity_pr.py::test_bypass_does_not_unlock_pr"
+    test_paths:
+      - "tests/agent_policies/test_severity_pr.py"
+    exit_code: 0
+    log_path: "logs/133/test_bypass_does_not_unlock_pr.log"
+  test_bypass_still_unlocks_old_deny:
+    id: test_bypass_still_unlocks_old_deny
+    command: "python3 -m pytest -q tests/agent_policies/test_severity_pr.py::test_bypass_still_unlocks_old_deny"
+    test_paths:
+      - "tests/agent_policies/test_severity_pr.py"
+    exit_code: 0
+    log_path: "logs/133/test_bypass_still_unlocks_old_deny.log"
+  test_contract_accepts_pr:
+    id: test_contract_accepts_pr
+    command: "python3 -m pytest -q tests/agent_policies/test_severity_pr.py::test_contract_accepts_pr"
+    test_paths:
+      - "tests/agent_policies/test_severity_pr.py"
+    exit_code: 0
+    log_path: "logs/133/test_contract_accepts_pr.log"
+  test_precedence_deny_pr_ask:
+    id: test_precedence_deny_pr_ask
+    command: "python3 -m pytest -q tests/agent_policies/test_severity_pr.py::test_precedence_deny_pr_ask"
+    test_paths:
+      - "tests/agent_policies/test_severity_pr.py"
+    exit_code: 0
+    log_path: "logs/133/test_precedence_deny_pr_ask.log"
+  test_push_force_stays_ask:
+    id: test_push_force_stays_ask
+    command: "python3 -m pytest -q tests/agent_policies/test_severity_pr.py::test_push_force_stays_ask"
+    test_paths:
+      - "tests/agent_policies/test_severity_pr.py"
+    exit_code: 0
+    log_path: "logs/133/test_push_force_stays_ask.log"
+  test_push_trunk_is_pr:
+    id: test_push_trunk_is_pr
+    command: "python3 -m pytest -q tests/agent_policies/test_severity_pr.py::test_push_trunk_is_pr"
+    test_paths:
+      - "tests/agent_policies/test_severity_pr.py"
+    exit_code: 0
+    log_path: "logs/133/test_push_trunk_is_pr.log"

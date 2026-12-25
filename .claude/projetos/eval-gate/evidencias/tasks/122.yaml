@@ -1,0 +1,30 @@
+task_id: "122"
+criteria:
+  build-calls-judge-fail-soft:
+    id: build-calls-judge-fail-soft
+    command: "python3 -m pytest -q tests/eval_gate/test_wiring.py::test_harness_build_calls_judge_fail_soft"
+    test_paths:
+      - "tests/eval_gate/test_wiring.py::test_harness_build_calls_judge_fail_soft"
+    exit_code: 0
+    log_path: "logs/122/build-calls-judge-fail-soft.log"
+  judge-does-not-block-ship:
+    id: judge-does-not-block-ship
+    command: "python3 -m pytest -q tests/eval_gate/test_wiring.py::test_eval_judge_does_not_block_ship"
+    test_paths:
+      - "tests/eval_gate/test_wiring.py::test_eval_judge_does_not_block_ship"
+    exit_code: 0
+    log_path: "logs/122/judge-does-not-block-ship.log"
+  judge-mirrored:
+    id: judge-mirrored
+    command: "python3 -m pytest -q tests/eval_gate/test_wiring.py::test_eval_judge_mirrored"
+    test_paths:
+      - "tests/eval_gate/test_wiring.py::test_eval_judge_mirrored"
+    exit_code: 0
+    log_path: "logs/122/judge-mirrored.log"
+  packet-and-verdict:
+    id: packet-and-verdict
+    command: "python3 -m pytest -q tests/eval_gate/test_wiring.py::test_eval_judge_packet_and_verdict"
+    test_paths:
+      - "tests/eval_gate/test_wiring.py::test_eval_judge_packet_and_verdict"
+    exit_code: 0
+    log_path: "logs/122/packet-and-verdict.log"

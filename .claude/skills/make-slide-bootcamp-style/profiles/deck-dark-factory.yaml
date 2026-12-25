@@ -1,0 +1,20 @@
+id: deck-dark-factory
+formato: deck
+atos: "3..6"
+modos:
+  - assistir
+  - executar
+  - fechar
+relogio:
+  somente_em: assistir
+  ticks: consecutivos
+executar:
+  somente_em: executar
+papeis:
+  relogio:
+    - estudo
+    - operacao
+  executar: operacao
+referencia_artistica: templates/deck.html
+# O deck original do bootcamp (d1-archaeologist.html) é referência narrativa e não é regenerado.
+# O perfil descreve a gramática, não o HTML antigo.

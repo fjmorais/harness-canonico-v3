@@ -1,0 +1,9 @@
+task_id: "175"
+criteria:
+  local:
+    id: local
+    command: "python -B -m pytest -p no:cacheprovider -q tests/factory -k 'upgrade_v2'"
+    test_paths:
+      - "tests/factory/test_factory.py"
+    exit_code: 0
+    log_path: "logs/175/local.log"

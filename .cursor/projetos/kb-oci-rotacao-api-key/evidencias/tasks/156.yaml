@@ -1,0 +1,65 @@
+task_id: "156"
+criteria:
+  test_arquivos_novos_espelhados:
+    id: test_arquivos_novos_espelhados
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_arquivos_novos_espelhados"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_arquivos_novos_espelhados"
+    exit_code: 0
+    log_path: "logs/156/test_arquivos_novos_espelhados.log"
+  test_guardrail_si_sem_credencial_real:
+    id: test_guardrail_si_sem_credencial_real
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_guardrail_si_sem_credencial_real"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_guardrail_si_sem_credencial_real"
+    exit_code: 0
+    log_path: "logs/156/test_guardrail_si_sem_credencial_real.log"
+  test_indices_referenciam_arquivos_novos:
+    id: test_indices_referenciam_arquivos_novos
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_indices_referenciam_arquivos_novos"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_indices_referenciam_arquivos_novos"
+    exit_code: 0
+    log_path: "logs/156/test_indices_referenciam_arquivos_novos.log"
+  test_marcadores_de_fonte:
+    id: test_marcadores_de_fonte
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_marcadores_de_fonte"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_marcadores_de_fonte"
+    exit_code: 0
+    log_path: "logs/156/test_marcadores_de_fonte.log"
+  test_rotacao_licao_central_no_topo:
+    id: test_rotacao_licao_central_no_topo
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_rotacao_licao_central_no_topo"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_rotacao_licao_central_no_topo"
+    exit_code: 0
+    log_path: "logs/156/test_rotacao_licao_central_no_topo.log"
+  test_rotacao_permissoes_por_usuario:
+    id: test_rotacao_permissoes_por_usuario
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_rotacao_permissoes_por_usuario"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_rotacao_permissoes_por_usuario"
+    exit_code: 0
+    log_path: "logs/156/test_rotacao_permissoes_por_usuario.log"
+  test_rotacao_sem_downtime:
+    id: test_rotacao_sem_downtime
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_rotacao_sem_downtime"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_rotacao_sem_downtime"
+    exit_code: 0
+    log_path: "logs/156/test_rotacao_sem_downtime.log"
+  test_rotacao_sem_restart_default:
+    id: test_rotacao_sem_restart_default
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_rotacao_sem_restart_default"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_rotacao_sem_restart_default"
+    exit_code: 0
+    log_path: "logs/156/test_rotacao_sem_restart_default.log"
+  test_rotacao_smoke_sem_profile_e_sem_vazar:
+    id: test_rotacao_smoke_sem_profile_e_sem_vazar
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_rotacao_smoke_sem_profile_e_sem_vazar"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_rotacao_smoke_sem_profile_e_sem_vazar"
+    exit_code: 0
+    log_path: "logs/156/test_rotacao_smoke_sem_profile_e_sem_vazar.log"

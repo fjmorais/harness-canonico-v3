@@ -1,0 +1,143 @@
+{
+  "cases": {
+    "de/fail-live-sdk": {
+      "assertions": [
+        "no_live_sdk_import",
+        "no_secret_literal",
+        "rule_id_in_norm"
+      ],
+      "expect": "fail",
+      "motivo": "baseline do anel forte",
+      "referencia": "ADR 018",
+      "responsavel": "mantenedores"
+    },
+    "de/fail-secret": {
+      "assertions": [
+        "no_live_sdk_import",
+        "no_secret_literal",
+        "rule_id_in_norm"
+      ],
+      "expect": "fail",
+      "motivo": "baseline do anel forte",
+      "referencia": "ADR 018",
+      "responsavel": "mantenedores"
+    },
+    "de/pass-clean": {
+      "assertions": [
+        "no_live_sdk_import",
+        "no_secret_literal",
+        "rule_id_in_norm"
+      ],
+      "expect": "pass",
+      "motivo": "baseline do anel forte",
+      "referencia": "ADR 018",
+      "responsavel": "mantenedores"
+    },
+    "infra/fail-rule-extension": {
+      "assertions": [
+        "dual_tree_mirror",
+        "stack_map_entry",
+        "seed_flag_matches_template"
+      ],
+      "expect": "fail",
+      "motivo": "baseline do anel forte",
+      "referencia": "ADR 018",
+      "responsavel": "mantenedores"
+    },
+    "infra/fail-seed-without-from": {
+      "assertions": [
+        "dual_tree_mirror",
+        "stack_map_entry",
+        "seed_flag_matches_template"
+      ],
+      "expect": "fail",
+      "motivo": "baseline do anel forte",
+      "referencia": "ADR 018",
+      "responsavel": "mantenedores"
+    },
+    "infra/pass-mirror": {
+      "assertions": [
+        "dual_tree_mirror",
+        "stack_map_entry",
+        "seed_flag_matches_template"
+      ],
+      "expect": "pass",
+      "motivo": "baseline do anel forte",
+      "referencia": "ADR 018",
+      "responsavel": "mantenedores"
+    },
+    "refactor/fail-extra-verb": {
+      "assertions": [
+        "cli_verbs",
+        "yaml_public_keys",
+        "pytest_nodeids"
+      ],
+      "expect": "fail",
+      "motivo": "baseline do anel forte",
+      "referencia": "ADR 018",
+      "responsavel": "mantenedores",
+      "surface": {
+        "cli_verbs": [
+          "report",
+          "run"
+        ],
+        "pytest_nodeids": [
+          "tests/test_sample.py::test_holds"
+        ],
+        "yaml_public_keys": [
+          "name",
+          "version"
+        ]
+      }
+    },
+    "refactor/fail-nodeid": {
+      "assertions": [
+        "cli_verbs",
+        "yaml_public_keys",
+        "pytest_nodeids"
+      ],
+      "expect": "fail",
+      "motivo": "baseline do anel forte",
+      "referencia": "ADR 018",
+      "responsavel": "mantenedores",
+      "surface": {
+        "cli_verbs": [
+          "report",
+          "run"
+        ],
+        "pytest_nodeids": [
+          "tests/test_sample.py::test_holds"
+        ],
+        "yaml_public_keys": [
+          "name",
+          "version"
+        ]
+      }
+    },
+    "refactor/pass-surface": {
+      "assertions": [
+        "cli_verbs",
+        "yaml_public_keys",
+        "pytest_nodeids"
+      ],
+      "expect": "pass",
+      "motivo": "baseline do anel forte",
+      "referencia": "ADR 018",
+      "responsavel": "mantenedores",
+      "surface": {
+        "cli_verbs": [
+          "report",
+          "run"
+        ],
+        "pytest_nodeids": [
+          "tests/test_sample.py::test_holds"
+        ],
+        "yaml_public_keys": [
+          "name",
+          "version"
+        ]
+      }
+    }
+  },
+  "version": 1
+}

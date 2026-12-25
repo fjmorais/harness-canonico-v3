@@ -1,0 +1,12 @@
+phase: 1
+slug: reliability-dev-session
+kb: []
+skills:
+  - .claude/skills/grill-me/SKILL.md
+tools:
+  - Read
+  - Write
+  - Edit
+  - Bash
+  - AskUserQuestion
+sources: []

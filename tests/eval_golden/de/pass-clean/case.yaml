@@ -1,0 +1,7 @@
+id: pass-clean
+rubric: de
+expect: pass
+assertions:
+  - no_live_sdk_import
+  - no_secret_literal
+  - rule_id_in_norm

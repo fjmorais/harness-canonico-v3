@@ -1,0 +1,23 @@
+task_id: "144"
+criteria:
+  size-at-cap:
+    id: size-at-cap
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_size.py::test_size_at_cap_is_not_a_size_refusal"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_size.py"
+    exit_code: 0
+    log_path: "logs/144/size-at-cap.log"
+  size-omits-body:
+    id: size-omits-body
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_size.py::test_over_cap_omits_body"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_size.py"
+    exit_code: 0
+    log_path: "logs/144/size-omits-body.log"
+  size-over-cap:
+    id: size-over-cap
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_size.py::test_size_over_cap_is_schema_violation"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_size.py"
+    exit_code: 0
+    log_path: "logs/144/size-over-cap.log"

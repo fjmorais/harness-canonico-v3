@@ -1,0 +1,44 @@
+task_id: "136"
+criteria:
+  test_allowlist_glob_and_empty_default:
+    id: test_allowlist_glob_and_empty_default
+    command: "python3 -m pytest -q tests/agent_policies/test_pii_scan.py::test_allowlist_glob_and_empty_default"
+    test_paths:
+      - "tests/agent_policies/test_pii_scan.py"
+    exit_code: 0
+    log_path: "logs/136/test_allowlist_glob_and_empty_default.log"
+  test_cpf_fails_masked:
+    id: test_cpf_fails_masked
+    command: "python3 -m pytest -q tests/agent_policies/test_pii_scan.py::test_cpf_fails_masked"
+    test_paths:
+      - "tests/agent_policies/test_pii_scan.py"
+    exit_code: 0
+    log_path: "logs/136/test_cpf_fails_masked.log"
+  test_email_fails_masked:
+    id: test_email_fails_masked
+    command: "python3 -m pytest -q tests/agent_policies/test_pii_scan.py::test_email_fails_masked"
+    test_paths:
+      - "tests/agent_policies/test_pii_scan.py"
+    exit_code: 0
+    log_path: "logs/136/test_email_fails_masked.log"
+  test_empty_diff_passes:
+    id: test_empty_diff_passes
+    command: "python3 -m pytest -q tests/agent_policies/test_pii_scan.py::test_empty_diff_passes"
+    test_paths:
+      - "tests/agent_policies/test_pii_scan.py"
+    exit_code: 0
+    log_path: "logs/136/test_empty_diff_passes.log"
+  test_git_failure_exits_1_without_content:
+    id: test_git_failure_exits_1_without_content
+    command: "python3 -m pytest -q tests/agent_policies/test_pii_scan.py::test_git_failure_exits_1_without_content"
+    test_paths:
+      - "tests/agent_policies/test_pii_scan.py"
+    exit_code: 0
+    log_path: "logs/136/test_git_failure_exits_1_without_content.log"
+  test_skill_dual_runtime_not_a_hook:
+    id: test_skill_dual_runtime_not_a_hook
+    command: "python3 -m pytest -q tests/agent_policies/test_pii_scan.py::test_skill_dual_runtime_not_a_hook"
+    test_paths:
+      - "tests/agent_policies/test_pii_scan.py"
+    exit_code: 0
+    log_path: "logs/136/test_skill_dual_runtime_not_a_hook.log"

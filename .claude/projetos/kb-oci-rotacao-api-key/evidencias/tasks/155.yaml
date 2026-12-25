@@ -1,0 +1,44 @@
+task_id: "155"
+criteria:
+  test_arquivos_novos_espelhados:
+    id: test_arquivos_novos_espelhados
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_arquivos_novos_espelhados"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_arquivos_novos_espelhados"
+    exit_code: 0
+    log_path: "logs/155/test_arquivos_novos_espelhados.log"
+  test_cloud_secrets_catalog:
+    id: test_cloud_secrets_catalog
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_cloud_secrets_catalog.py"
+    test_paths:
+      - "tests/data_engineering/test_cloud_secrets_catalog.py"
+    exit_code: 0
+    log_path: "logs/155/test_cloud_secrets_catalog.log"
+  test_concept_distingue_auth_de_conteudo:
+    id: test_concept_distingue_auth_de_conteudo
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_concept_distingue_auth_de_conteudo"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_concept_distingue_auth_de_conteudo"
+    exit_code: 0
+    log_path: "logs/155/test_concept_distingue_auth_de_conteudo.log"
+  test_guardrail_si_sem_credencial_real:
+    id: test_guardrail_si_sem_credencial_real
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_guardrail_si_sem_credencial_real"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_guardrail_si_sem_credencial_real"
+    exit_code: 0
+    log_path: "logs/155/test_guardrail_si_sem_credencial_real.log"
+  test_indices_referenciam_arquivos_novos:
+    id: test_indices_referenciam_arquivos_novos
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_indices_referenciam_arquivos_novos"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_indices_referenciam_arquivos_novos"
+    exit_code: 0
+    log_path: "logs/155/test_indices_referenciam_arquivos_novos.log"
+  test_marcadores_de_fonte:
+    id: test_marcadores_de_fonte
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_marcadores_de_fonte"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_marcadores_de_fonte"
+    exit_code: 0
+    log_path: "logs/155/test_marcadores_de_fonte.log"

@@ -1,0 +1,44 @@
+task_id: "134"
+criteria:
+  test_airflow_prod_marker_is_pr:
+    id: test_airflow_prod_marker_is_pr
+    command: "python3 -m pytest -q tests/agent_policies/test_prod_families.py::test_airflow_prod_marker_is_pr"
+    test_paths:
+      - "tests/agent_policies/test_prod_families.py"
+    exit_code: 0
+    log_path: "logs/134/test_airflow_prod_marker_is_pr.log"
+  test_airflow_without_marker_allows:
+    id: test_airflow_without_marker_allows
+    command: "python3 -m pytest -q tests/agent_policies/test_prod_families.py::test_airflow_without_marker_allows"
+    test_paths:
+      - "tests/agent_policies/test_prod_families.py"
+    exit_code: 0
+    log_path: "logs/134/test_airflow_without_marker_allows.log"
+  test_destructive_prod_stays_deny:
+    id: test_destructive_prod_stays_deny
+    command: "python3 -m pytest -q tests/agent_policies/test_prod_families.py::test_destructive_prod_stays_deny"
+    test_paths:
+      - "tests/agent_policies/test_prod_families.py"
+    exit_code: 0
+    log_path: "logs/134/test_destructive_prod_stays_deny.log"
+  test_profile_markers_override_defaults:
+    id: test_profile_markers_override_defaults
+    command: "python3 -m pytest -q tests/agent_policies/test_prod_families.py::test_profile_markers_override_defaults"
+    test_paths:
+      - "tests/agent_policies/test_prod_families.py"
+    exit_code: 0
+    log_path: "logs/134/test_profile_markers_override_defaults.log"
+  test_uc_non_prod_allows:
+    id: test_uc_non_prod_allows
+    command: "python3 -m pytest -q tests/agent_policies/test_prod_families.py::test_uc_non_prod_allows"
+    test_paths:
+      - "tests/agent_policies/test_prod_families.py"
+    exit_code: 0
+    log_path: "logs/134/test_uc_non_prod_allows.log"
+  test_uc_prod_suffix_is_pr:
+    id: test_uc_prod_suffix_is_pr
+    command: "python3 -m pytest -q tests/agent_policies/test_prod_families.py::test_uc_prod_suffix_is_pr"
+    test_paths:
+      - "tests/agent_policies/test_prod_families.py"
+    exit_code: 0
+    log_path: "logs/134/test_uc_prod_suffix_is_pr.log"

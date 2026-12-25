@@ -1,0 +1,9 @@
+task_id: "171"
+criteria:
+  local:
+    id: local
+    command: "python -B -m pytest -p no:cacheprovider -q tests/factory -k 'full_round'"
+    test_paths:
+      - "tests/factory/test_factory.py"
+    exit_code: 0
+    log_path: "logs/171/local.log"

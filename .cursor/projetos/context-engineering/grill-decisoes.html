@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Context Engineering — decisões do grill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-body: "Source Serif 4", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --bg: #faf7f5;
+    --surface: #fffdfb;
+    --surface2: #f3ece6;
+    --border: rgba(62, 39, 35, 0.1);
+    --border-bright: rgba(62, 39, 35, 0.18);
+    --text: #2a2118;
+    --text-dim: #6b5e53;
+    --accent: #c2410c;
+    --accent-dim: rgba(194, 65, 12, 0.08);
+    --green: #3f6212;
+    --green-dim: rgba(101, 163, 13, 0.14);
+    --sage: #65a30d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1612;
+      --surface: #261e18;
+      --surface2: #32281f;
+      --border: rgba(255, 244, 230, 0.08);
+      --border-bright: rgba(255, 244, 230, 0.16);
+      --text: #f6efe6;
+      --text-dim: #c4b5a5;
+      --accent: #fb923c;
+      --accent-dim: rgba(251, 146, 60, 0.12);
+      --green: #a3e635;
+      --green-dim: rgba(163, 230, 53, 0.12);
+      --sage: #bef264;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    padding: 40px 24px 64px;
+    line-height: 1.45;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 36px; font-weight: 400; letter-spacing: -0.4px; }
+  .subtitle {
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    margin: 8px 0 28px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .kpi-card__value {
+    font-size: 28px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-card__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  thead { position: sticky; top: 0; }
+  th {
+    background: var(--surface2);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--text-dim);
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--border-bright);
+  }
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: var(--accent-dim); }
+  tbody tr:hover { background: var(--surface2); }
+  .num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .aside {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-left: 3px solid var(--sage);
+    background: var(--green-dim);
+    border-radius: 0 10px 10px 0;
+  }
+  .aside h2 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .aside li { margin-left: 18px; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Grill da Context Engineering</h1>
+    <p class="subtitle">slug context-engineering · branch feat/context-engineering · 19 decisões · ainda sem 01-grill.md</p>
+    <div class="kpi-row">
+      <article class="kpi-card">
+        <div class="kpi-card__value">19</div>
+        <div class="kpi-card__label">decisões fechadas</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-card__value">4</div>
+        <div class="kpi-card__label">estratégias na spec</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-card__value">0</div>
+        <div class="kpi-card__label">LLM no kernel</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-card__value">SI a</div>
+        <div class="kpi-card__label">sem cofre cloud</div>
+      </article>
+    </div>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tema</th>
+              <th>Escolha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td>Forma</td><td>Kernel determinístico. Contrato YAML, CLI sem LLM, chamada por instrução nos agents.</td></tr>
+            <tr><td class="num">2</td><td>Path do handoff</td><td><code>.claude/projetos/{slug}/HANDOFF.md</code> com espelho <code>.cursor/</code>. A raiz continua no <code>/sync-context</code>. A skill <code>handoff</code> permanece.</td></tr>
+            <tr><td class="num">3</td><td>Select</td><td>Manifesto de paths. O CLI não cola o texto dos KBs.</td></tr>
+            <tr><td class="num">4</td><td>Autoria</td><td>O agent redige as quatro seções. A CLI persiste. Seção vazia sai 1. Fora do <code>/validar</code> e do evidence-gate.</td></tr>
+            <tr><td class="num">5</td><td>Arquivo do select</td><td><code>context-manifest.yaml</code> irmão do HANDOFF. O HANDOFF fica só com as quatro seções.</td></tr>
+            <tr><td class="num">6</td><td>Memory-gate</td><td>Ortogonal. O manifesto do build cita o comando de prefetch. O pacote não importa <code>memory_gate</code>. O define não ganha prefetch.</td></tr>
+            <tr><td class="num">7</td><td>Tools</td><td>Lista de nomes por fase. Sem registry e sem desligar MCP. A lista orienta e não bloqueia tool no IDE.</td></tr>
+            <tr><td class="num">8</td><td>Call sites</td><td><code>render</code> no enter de define e build. <code>write</code> no exit de brainstorm, define, design, build e ship.</td></tr>
+            <tr><td class="num">9</td><td>Dev Loop</td><td>Fora. Continua em <code>.claude/dev/progress/</code>.</td></tr>
+            <tr><td class="num">10</td><td>Rules always-on</td><td>Segurança, git hygiene e definição de pronto continuam always-on e fora do manifesto.</td></tr>
+            <tr><td class="num">11</td><td>Fase + task</td><td>Default por fase no contrato. Seção opcional <code>## Context</code> na task substitui kb, skills e tools.</td></tr>
+            <tr><td class="num">12</td><td>Superfície</td><td><code>context-builder.yaml</code>, <code>config/context_builder/</code>, CLI <code>render</code> e <code>write</code>. Fase desconhecida sai 1. <code>--task</code> é opcional.</td></tr>
+            <tr><td class="num">13</td><td>Install</td><td>Foundation copia contrato, pacote e skill. Sem seed em <code>.harness/</code>.</td></tr>
+            <tr><td class="num">14</td><td>Skill</td><td><code>context-handoff</code> só roteia o write. O render fica na instrução de define e build.</td></tr>
+            <tr><td class="num">15</td><td>Compress</td><td>É o HANDOFF. A sessão nova lê esse arquivo. Define e build geram o manifesto de novo. Sem comando <code>compact</code>.</td></tr>
+            <tr><td class="num">16</td><td>Isolate</td><td>O manifesto não lista CLAUDE.md, AGENTS.md, CONTEXT.md, HANDOFF da raiz nem Dev Loop.</td></tr>
+            <tr><td class="num">17</td><td>Escrita</td><td>Um HANDOFF por slug, substituído a cada write. O manifesto também é substituído. Sem append.</td></tr>
+            <tr><td class="num">18</td><td>Documento</td><td>Spec em <code>docs/context-builder.md</code>. ADR 007 curto. Cheatsheet na fase 4.</td></tr>
+            <tr><td class="num">19</td><td>Espelho</td><td>A CLI grava <code>.claude/</code> e, se existir, <code>.cursor/</code>. Sem a pasta <code>.cursor/projetos/</code>, sai 0 só com o lado Claude.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <aside class="aside">
+      <h2>Fora deste loop</h2>
+      <ul>
+        <li>Compaction automática via LLM e subcomando de resumo de chat.</li>
+        <li>Tool registry, dispatcher e MCP on-demand (Loop 6).</li>
+        <li>Dev Loop, hooks de IDE e seed de store global.</li>
+        <li>Import do memory-gate e alteração de alwaysApply nas rules transversais.</li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

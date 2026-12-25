@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/agent_policies_before_shell.sh",
+        "description": "agent-policies guard (deny/ask/allow)"
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/budget_gate_session_start.sh",
+        "failClosed": false
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": ".cursor/hooks/budget_gate_session_end.sh",
+        "failClosed": false
+      },
+      {
+        "command": "python .cursor/hooks/memory_gate_session_end.py",
+        "failClosed": false
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": ".cursor/hooks/budget_gate_before_submit.sh",
+        "failClosed": false
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "python .cursor/hooks/context_tools_pretooluse.py",
+        "failClosed": true
+      }
+    ],
+    "stop": [
+      {
+        "command": "python .cursor/hooks/memory_gate_stop.py",
+        "loop_limit": 1,
+        "failClosed": false
+      }
+    ]
+  },
+  "active_families": [
+    "shell",
+    "docker",
+    "git",
+    "sql-cli",
+    "databricks-cli",
+    "terraform",
+    "k8s"
+  ],
+  "policy_source": "agent-policies.yaml"
+}

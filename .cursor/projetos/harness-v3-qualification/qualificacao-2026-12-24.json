@@ -1,0 +1,56 @@
+{
+  "nota": "Cópia versionada do relatório da rodada de 2026-12-24. O original fica em .harness/factory/qualification/report.json, que o Git ignora. Esta cópia não autoriza nada; serve para comparar com a próxima rodada.",
+  "report": "e3a0d8e71de6d6f1f3d1de9deedda9ee61e82e06feac01e171a979d9ad43cdbe",
+  "gerado_em": "2026-12-24T20:37:26+00:00",
+  "schema": "HarnessQualification/v1",
+  "revision": "484573b56b790771c53b1ef70419eb07259ed46a1a9595fb61d4b4a973b22d82",
+  "status": "BLOCKED",
+  "production_authorized": false,
+  "checks": {
+    "configuration": "BLOCKED",
+    "external_audit": "BLOCKED",
+    "git": "PASS",
+    "install": "PASS",
+    "linux_bwrap": "BLOCKED",
+    "linux_container": "PASS",
+    "multi_agent": "BLOCKED",
+    "native": "PASS",
+    "production_controls": "BLOCKED"
+  },
+  "clients": {
+    "claude": {
+      "status": "BLOCKED",
+      "calls": 2
+    },
+    "codex": {
+      "status": "BLOCKED",
+      "calls": 0
+    },
+    "copilot": {
+      "status": "BLOCKED",
+      "calls": 0
+    },
+    "cursor": {
+      "status": "BLOCKED",
+      "calls": 0
+    },
+    "hermes": {
+      "status": "BLOCKED",
+      "calls": 0
+    }
+  },
+  "independent": "BLOCKED",
+  "pendencias": {
+    "configuration": "P1",
+    "claude": "P5",
+    "codex": "P1",
+    "copilot": "P1",
+    "cursor": "P1",
+    "hermes": "P1",
+    "linux_bwrap": "P2",
+    "multi_agent": "P3",
+    "production_controls": "P4",
+    "external_audit": "P4",
+    "independent": "P4"
+  }
+}

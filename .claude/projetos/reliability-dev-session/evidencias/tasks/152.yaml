@@ -1,0 +1,16 @@
+task_id: "152"
+criteria:
+  test_race_omits_raw_command:
+    id: test_race_omits_raw_command
+    command: "python3 -m pytest -q tests/reliability_gate/test_lock.py::test_race_omits_raw_command"
+    test_paths:
+      - "tests/reliability_gate/test_lock.py::test_race_omits_raw_command"
+    exit_code: 0
+    log_path: "logs/152/test_race_omits_raw_command.log"
+  test_second_session_sees_pending:
+    id: test_second_session_sees_pending
+    command: "python3 -m pytest -q tests/reliability_gate/test_lock.py::test_second_session_sees_pending"
+    test_paths:
+      - "tests/reliability_gate/test_lock.py::test_second_session_sees_pending"
+    exit_code: 0
+    log_path: "logs/152/test_second_session_sees_pending.log"

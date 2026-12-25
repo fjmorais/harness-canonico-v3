@@ -1,0 +1,23 @@
+task_id: "143"
+criteria:
+  read-ignores-flag:
+    id: read-ignores-flag
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_write.py::test_read_ignores_escalated_flag"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_write.py"
+    exit_code: 0
+    log_path: "logs/143/read-ignores-flag.log"
+  write-with-flag:
+    id: write-with-flag
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_write.py::test_write_with_flag_exits_0"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_write.py"
+    exit_code: 0
+    log_path: "logs/143/write-with-flag.log"
+  write-without-flag:
+    id: write-without-flag
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_write.py::test_write_without_flag_is_permission"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_write.py"
+    exit_code: 0
+    log_path: "logs/143/write-without-flag.log"

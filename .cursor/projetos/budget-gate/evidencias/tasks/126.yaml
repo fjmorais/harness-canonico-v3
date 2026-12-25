@@ -1,0 +1,51 @@
+task_id: "126"
+criteria:
+  test_check_exits_1_when_session_hard:
+    id: test_check_exits_1_when_session_hard
+    command: "python3 -m pytest -q tests/budget_gate/test_cli_session.py::test_check_exits_1_when_session_hard"
+    test_paths:
+      - "tests/budget_gate/test_cli_session.py"
+    exit_code: 0
+    log_path: "logs/126/test_check_exits_1_when_session_hard.log"
+  test_check_missing_session_exits_0:
+    id: test_check_missing_session_exits_0
+    command: "python3 -m pytest -q tests/budget_gate/test_cli_session.py::test_check_missing_session_exits_0"
+    test_paths:
+      - "tests/budget_gate/test_cli_session.py"
+    exit_code: 0
+    log_path: "logs/126/test_check_missing_session_exits_0.log"
+  test_fifteenth_turn_allowed_sixteenth_denied:
+    id: test_fifteenth_turn_allowed_sixteenth_denied
+    command: "python3 -m pytest -q tests/budget_gate/test_cli_session.py::test_fifteenth_turn_allowed_sixteenth_denied"
+    test_paths:
+      - "tests/budget_gate/test_cli_session.py"
+    exit_code: 0
+    log_path: "logs/126/test_fifteenth_turn_allowed_sixteenth_denied.log"
+  test_minutes_at_cap_deny_before_increment:
+    id: test_minutes_at_cap_deny_before_increment
+    command: "python3 -m pytest -q tests/budget_gate/test_cli_session.py::test_minutes_at_cap_deny_before_increment"
+    test_paths:
+      - "tests/budget_gate/test_cli_session.py"
+    exit_code: 0
+    log_path: "logs/126/test_minutes_at_cap_deny_before_increment.log"
+  test_session_defaults:
+    id: test_session_defaults
+    command: "python3 -m pytest -q tests/budget_gate/test_contract.py::test_session_defaults"
+    test_paths:
+      - "tests/budget_gate/test_contract.py"
+    exit_code: 0
+    log_path: "logs/126/test_session_defaults.log"
+  test_slug_defaults_present:
+    id: test_slug_defaults_present
+    command: "python3 -m pytest -q tests/budget_gate/test_contract.py::test_slug_defaults_present"
+    test_paths:
+      - "tests/budget_gate/test_contract.py"
+    exit_code: 0
+    log_path: "logs/126/test_slug_defaults_present.log"
+  test_status_exits_0_and_does_not_write:
+    id: test_status_exits_0_and_does_not_write
+    command: "python3 -m pytest -q tests/budget_gate/test_cli_session.py::test_status_exits_0_and_does_not_write"
+    test_paths:
+      - "tests/budget_gate/test_cli_session.py"
+    exit_code: 0
+    log_path: "logs/126/test_status_exits_0_and_does_not_write.log"

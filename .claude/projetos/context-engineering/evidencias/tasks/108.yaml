@@ -1,0 +1,30 @@
+task_id: "108"
+criteria:
+  no-kb-body:
+    id: no-kb-body
+    command: "python3 -m pytest -q tests/context_builder/test_render.py::test_render_does_not_inline_kb_body"
+    test_paths:
+      - "tests/context_builder/test_render.py"
+    exit_code: 0
+    log_path: "logs/108/no-kb-body.log"
+  phase-1-default:
+    id: phase-1-default
+    command: "python3 -m pytest -q tests/context_builder/test_render.py::test_render_phase_1_default"
+    test_paths:
+      - "tests/context_builder/test_render.py"
+    exit_code: 0
+    log_path: "logs/108/phase-1-default.log"
+  phase-3-default:
+    id: phase-3-default
+    command: "python3 -m pytest -q tests/context_builder/test_render.py::test_render_phase_3_default"
+    test_paths:
+      - "tests/context_builder/test_render.py"
+    exit_code: 0
+    log_path: "logs/108/phase-3-default.log"
+  phases-0-2-default:
+    id: phases-0-2-default
+    command: "python3 -m pytest -q tests/context_builder/test_render.py::test_render_phases_0_and_2_default"
+    test_paths:
+      - "tests/context_builder/test_render.py"
+    exit_code: 0
+    log_path: "logs/108/phases-0-2-default.log"

@@ -1,0 +1,23 @@
+task_id: "153"
+criteria:
+  test_dev_loop_doc_resume_and_breaker:
+    id: test_dev_loop_doc_resume_and_breaker
+    command: "python3 -m pytest -q tests/reliability_gate/test_wiring.py::test_dev_loop_doc_resume_and_breaker"
+    test_paths:
+      - "tests/reliability_gate/test_wiring.py::test_dev_loop_doc_resume_and_breaker"
+    exit_code: 0
+    log_path: "logs/153/test_dev_loop_doc_resume_and_breaker.log"
+  test_executor_calls_cli_and_stops_on_ask:
+    id: test_executor_calls_cli_and_stops_on_ask
+    command: "python3 -m pytest -q tests/reliability_gate/test_wiring.py::test_executor_calls_cli_and_stops_on_ask"
+    test_paths:
+      - "tests/reliability_gate/test_wiring.py::test_executor_calls_cli_and_stops_on_ask"
+    exit_code: 0
+    log_path: "logs/153/test_executor_calls_cli_and_stops_on_ask.log"
+  test_progress_breaker_stays_distinct:
+    id: test_progress_breaker_stays_distinct
+    command: "python3 -m pytest -q tests/reliability_gate/test_wiring.py::test_progress_breaker_stays_distinct"
+    test_paths:
+      - "tests/reliability_gate/test_wiring.py::test_progress_breaker_stays_distinct"
+    exit_code: 0
+    log_path: "logs/153/test_progress_breaker_stays_distinct.log"

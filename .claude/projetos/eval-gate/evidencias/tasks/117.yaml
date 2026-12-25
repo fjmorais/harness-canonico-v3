@@ -1,0 +1,37 @@
+task_id: "117"
+criteria:
+  de-assertion-ids:
+    id: de-assertion-ids
+    command: "python3 -m pytest -q tests/eval_gate/test_contract.py::test_de_assertion_ids"
+    test_paths:
+      - "tests/eval_gate/test_contract.py::test_de_assertion_ids"
+    exit_code: 0
+    log_path: "logs/117/de-assertion-ids.log"
+  infra-assertion-ids:
+    id: infra-assertion-ids
+    command: "python3 -m pytest -q tests/eval_gate/test_contract.py::test_infra_assertion_ids"
+    test_paths:
+      - "tests/eval_gate/test_contract.py::test_infra_assertion_ids"
+    exit_code: 0
+    log_path: "logs/117/infra-assertion-ids.log"
+  loads-three-rubrics:
+    id: loads-three-rubrics
+    command: "python3 -m pytest -q tests/eval_gate/test_contract.py::test_contract_loads_three_rubrics"
+    test_paths:
+      - "tests/eval_gate/test_contract.py::test_contract_loads_three_rubrics"
+    exit_code: 0
+    log_path: "logs/117/loads-three-rubrics.log"
+  refactor-assertion-ids:
+    id: refactor-assertion-ids
+    command: "python3 -m pytest -q tests/eval_gate/test_contract.py::test_refactor_assertion_ids_and_surface"
+    test_paths:
+      - "tests/eval_gate/test_contract.py::test_refactor_assertion_ids_and_surface"
+    exit_code: 0
+    log_path: "logs/117/refactor-assertion-ids.log"
+  unknown-assertion-rejected:
+    id: unknown-assertion-rejected
+    command: "python3 -m pytest -q tests/eval_gate/test_contract.py::test_unknown_assertion_rejected"
+    test_paths:
+      - "tests/eval_gate/test_contract.py::test_unknown_assertion_rejected"
+    exit_code: 0
+    log_path: "logs/117/unknown-assertion-rejected.log"

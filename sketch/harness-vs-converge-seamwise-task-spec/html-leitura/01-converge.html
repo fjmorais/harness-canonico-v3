@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Guia de leitura conceitual sobre o papel do Converge e sua relação com Seamwise e Task-Spec.">
+<title>Guia de Leitura · Sessão 1 de 6 · Coordenador</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* shared.css */
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* guia.css */
+/* Tokens, film-grain e reduced-motion base: styles/shared.css (inlined antes). Não redeclare cores aqui. */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTCAMP DARK FACTORY — READING GUIDE DESIGN SYSTEM
+   tokens → atmosphere → hero → toc → sections → components → responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+::selection{background:var(--purple);color:var(--code-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* ── atmosphere ── */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));z-index:1000;box-shadow:0 0 14px rgba(74,158,255,.55)}
+.atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.18}
+.o1{width:48vw;height:48vw;background:var(--purple);left:-18vw;top:-15vw}
+.o2{width:42vw;height:42vw;background:var(--accent);right:-18vw;top:20vh;opacity:.12}
+.o3{width:36vw;height:36vw;background:var(--gold);left:35vw;bottom:-26vw;opacity:.07}
+.grid{
+ position:absolute;left:50%;bottom:-18%;width:150%;height:55%;
+ transform:translateX(-50%) perspective(1100px) rotateX(65deg);transform-origin:50% 0%;
+ background-image:linear-gradient(rgba(120,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.06) 1px,transparent 1px);
+ background-size:58px 58px;
+ -webkit-mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+ mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+}
+
+/* ── hero ── */
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hero{padding:90px 0 52px;min-height:78vh;display:flex;align-items:center}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+ font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+ background:var(--purple);padding:6px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(167,139,250,.25)
+}
+.tag::before{content:"◆";opacity:.7}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--purple);margin:24px 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(44px,5.8vw,78px);line-height:.94;letter-spacing:-1.5px}
+h1 span{color:var(--purple)}
+.lede{font-family:var(--editorial);font-size:clamp(20px,2.1vw,27px);line-height:1.45;color:var(--dim);max-width:56ch;margin-top:26px}
+.lede strong{color:var(--text);font-weight:600}
+.quote{margin-top:34px;padding-left:24px;border-left:2px solid var(--purple)}
+.quote b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,48px);font-weight:400;line-height:1.06}
+.quote span{font-family:var(--editorial);font-style:italic;color:var(--dim)}
+.hero-card,.card,.panel{
+ border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%),var(--surface);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 28px 70px -42px #000;
+}
+.hero-card{padding:28px}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.hero-card .n{font-family:var(--numeric);font-size:38px;font-weight:700;color:var(--cyan);margin-top:4px}
+.hero-card p{font-family:var(--editorial);color:var(--dim);margin:4px 0 0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.meta .m{border-left:1px solid var(--rule);padding-left:12px}
+.meta .m:first-child{border-left:0;padding-left:0}
+.meta .mk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute)}
+.meta .mv{font-family:var(--editorial);font-size:14px;color:var(--text);margin-top:4px}
+
+/* ── camadas map (master class — após hero, antes do sumário) ── */
+.camadas-map{
+ padding:8px 0 44px;margin-bottom:4px;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(180deg,rgba(167,139,250,.04),transparent 42%);
+}
+.camadas-map-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.camadas-map-kicker{
+ font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:0 0 8px
+}
+.camadas-map h2{font-size:clamp(28px,3.2vw,42px);line-height:1.05;margin:0 0 10px}
+.camadas-map-tagline{
+ font-family:var(--editorial);font-size:17px;line-height:1.5;color:var(--dim);margin:0 0 18px;max-width:48ch
+}
+.camadas-map-tagline strong{color:var(--text);font-weight:600}
+.orbit-figure{margin:0}
+.orbit-figure svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.orbit-figure--motion.orbit-figure--live .orbit-sun{
+ animation:orbit-sun-pulse 4.2s ease-in-out infinite
+}
+.orbit-figure--motion.orbit-figure--live .orbit-ring--active{
+ animation:orbit-ring-glow 3.6s ease-in-out infinite
+}
+@keyframes orbit-sun-pulse{
+ 0%,100%{filter:drop-shadow(0 0 16px rgba(251,191,36,.45))}
+ 50%{filter:drop-shadow(0 0 22px rgba(251,191,36,.72))}
+}
+@keyframes orbit-ring-glow{
+ 0%,100%{opacity:.88}
+ 50%{opacity:1}
+}
+.orbit-sun{fill:var(--gold);filter:drop-shadow(0 0 16px rgba(251,191,36,.5))}
+.orbit-sun-label{font-family:var(--mono);font-size:10px;fill:var(--text);font-weight:700}
+.orbit-ring{fill:none}
+.orbit-ring--active{filter:drop-shadow(0 0 6px rgba(167,139,250,.35))}
+.orbit-node{opacity:.7}
+.orbit-node--active{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.orbit-node-label{font-family:var(--mono);font-size:10px;font-weight:700;opacity:.85}
+.orbit-active-label{font-family:var(--mono);font-size:12px;font-weight:800;fill:var(--text)}
+.orbit-figure figcaption{
+ font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:12px;line-height:1.45
+}
+.orbit-figure figcaption strong{color:var(--purple)}
+.camadas-legend{
+ list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px
+}
+.camada-leg a{
+ display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+ padding:10px 12px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:inherit;
+ transition:border-color .15s,background .15s
+}
+.camada-leg a:hover{border-color:var(--border);background:var(--surface2)}
+.camada-leg .cl-n{
+ grid-row:1/span 2;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--lc);align-self:center
+}
+.camada-leg .cl-t{font-family:var(--display);font-size:17px;line-height:1.1;color:var(--text)}
+.camada-leg .cl-d{
+ grid-column:2;font-family:var(--editorial);font-size:13px;line-height:1.35;color:var(--mute)
+}
+.camada-leg--active a{
+ border-color:color-mix(in srgb,var(--lc) 55%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,transparent),transparent 70%);
+ box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 40%,transparent)
+}
+.camada-leg--active .cl-t{color:var(--text)}
+
+/* ── toc ── */
+nav.toc{
+ position:sticky;top:14px;z-index:20;margin:0 auto 44px;width:min(1180px,calc(100% - 40px));
+ background:rgba(17,17,20,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;
+ padding:10px;display:flex;gap:7px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)
+}
+nav.toc a{white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--surface3);color:var(--text)}
+
+/* ── sections ── */
+section{scroll-margin-top:80px;padding:54px 0}
+.section-head{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.num{font-family:var(--display);font-size:112px;line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.38)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.8px;margin-top:6px}
+.intro{font-family:var(--editorial);font-size:19px;line-height:1.55;color:var(--dim);max-width:72ch;margin-top:12px}
+.intro strong{color:var(--text);font-weight:600}
+.prose{font-family:var(--editorial);font-size:18px;color:var(--prose);line-height:1.72;max-width:78ch}
+.prose p{margin:0 0 18px}
+.prose strong{color:var(--text);font-weight:600}
+.prose code,.code{
+ font-family:var(--mono);font-size:.84em;color:var(--code-text);background:var(--code);border:1px solid var(--border);padding:2px 6px;border-radius:5px
+}
+
+/* ── components ── */
+.callout{
+ margin:26px 0;border:1px solid color-mix(in srgb,var(--c,var(--purple)) 58%,transparent);border-radius:14px;
+ padding:19px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--purple)) 12%,transparent),rgba(255,255,255,.015))
+}
+.callout .ck{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));margin-bottom:6px}
+.callout .cv{font-family:var(--editorial);font-size:18px;line-height:1.5;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;padding:22px;overflow:hidden}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:var(--c,var(--purple));box-shadow:0 0 18px var(--c,var(--purple))}
+.card .label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));font-weight:800}
+.card h3{font-size:28px;line-height:1.04;margin-top:10px}
+.card p,.card li{font-family:var(--editorial);font-size:15.5px;line-height:1.48;color:var(--dim)}
+.card strong{color:var(--text);font-weight:600}
+.card ul{padding-left:18px;margin:12px 0 0}
+.flow{display:grid;grid-template-columns:repeat(var(--steps,5),1fr);gap:7px;margin:24px 0}
+.pass{padding:14px 10px;border:1px solid var(--border);border-top:2px solid var(--pc,var(--gold));border-radius:10px;background:var(--surface);min-height:125px}
+.pass .pn{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--pc,var(--gold))}
+.pass .pt{font-family:var(--display);font-size:18px;line-height:1;margin-top:8px}
+.pass .pd{font-family:var(--editorial);font-size:11.5px;line-height:1.35;color:var(--dim);margin-top:7px}
+.pass.hot{box-shadow:0 0 28px -16px var(--pc,var(--gold));border-color:color-mix(in srgb,var(--pc,var(--gold)) 55%,transparent)}
+.timeline{border-left:2px solid rgba(167,139,250,.35);padding-left:20px;margin:24px 0}
+.ti{position:relative;padding:0 0 21px 4px}
+.ti::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--purple));box-shadow:0 0 14px var(--tc,var(--purple))}
+.ti .time{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--tc,var(--purple));font-weight:800}
+.ti .title{font-family:var(--display);font-size:24px;line-height:1.1;margin-top:4px}
+.ti .desc{font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:4px}
+.matrix{width:100%;border-collapse:collapse;margin:22px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:13px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute);background:rgba(255,255,255,.025)}
+.matrix td{font-family:var(--editorial);font-size:14.5px;color:var(--dim)}
+.matrix td:first-child{color:var(--text);font-weight:600}
+.rail{display:grid;gap:9px;margin:20px 0}
+.rr{display:grid;grid-template-columns:70px 160px 1fr;gap:15px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rr .rnum{font-family:var(--display);font-size:28px;color:var(--gold)}
+.rr .rname{font-family:var(--display);font-size:22px}
+.rr .rdesc{font-family:var(--editorial);color:var(--dim)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.check-reveal{grid-template-columns:1fr;gap:12px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface)}
+.box{width:24px;height:24px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-family:var(--mono);font-size:12px}
+.chk div:last-child{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.4}
+.chk strong{color:var(--text);font-weight:600}
+details.chk-reveal{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+details.chk-reveal summary{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px 16px;cursor:pointer;list-style:none}
+details.chk-reveal summary::-webkit-details-marker{display:none}
+.chk-toggle{width:28px;height:28px;border:1px solid var(--purple);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:18px;font-weight:700;line-height:1;color:var(--purple);transition:transform .2s ease,background .2s ease}
+details.chk-reveal[open] .chk-toggle{transform:rotate(45deg);background:rgba(167,139,250,.12)}
+.chk-q{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.45}
+.chk-q strong{color:var(--text);font-weight:600}
+.chk-a{padding:0 16px 16px 60px;font-family:var(--editorial);font-size:15px;line-height:1.5;color:var(--dim);border-top:1px solid var(--rule)}
+.chk-a strong{color:var(--text)}
+
+/* ── footer ── */
+.footer{padding:52px 0 80px;border-top:1px solid var(--rule);margin-top:40px}
+.footer .big{font-family:var(--display);font-size:52px;line-height:1;color:var(--text)}
+.footer p{font-family:var(--editorial);color:var(--dim);max-width:70ch}
+.sources{font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--mute);margin-top:24px}
+.sources a,.prose a,.matrix a,.card a{color:var(--cyan)}
+.panel{padding:24px;margin-top:24px}
+.imagine{margin:0 0 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+ border:1px dashed color-mix(in srgb,var(--c,var(--gold)) 50%,transparent);border-radius:16px;padding:18px 20px;
+ background:color-mix(in srgb,var(--c,var(--gold)) 6%,transparent)}
+.imagine .ic{font-family:var(--display);font-size:40px;line-height:.8;color:var(--c,var(--gold))}
+.imagine .il{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:6px}
+.imagine p{margin:0;font-family:var(--editorial);font-size:18.5px;line-height:1.55;color:var(--text);font-style:italic}
+.takeaway{margin-top:28px;padding:16px 20px;border-left:3px solid var(--c,var(--green));background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.takeaway .tl{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--green))}
+.takeaway .tv{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.how div{border-top:2px solid var(--hc,var(--gold));padding-top:8px;font-family:var(--editorial);font-size:14px;color:var(--dim)}
+.how b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--hc,var(--gold))}
+.snip-head{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:22px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.snip-head .snip-lang{font-weight:600;color:var(--cyan);text-transform:none;letter-spacing:.5px}
+pre.snip{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto;margin:0 0 20px;white-space:pre}
+.snip-head+pre.snip{border-top-left-radius:0;border-top-right-radius:0;margin-top:0;border-top-color:transparent}
+figure.fig{margin:28px 0 24px}
+figure.fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:14px;background:var(--code);box-shadow:0 24px 60px -40px #000}
+figure.fig .fig-cap{margin-top:10px;font-family:var(--editorial);font-size:14px;line-height:1.45;color:var(--dim)}
+figure.fig .fig-cap a{color:var(--cyan)}
+figure.fig-embed{margin:28px 0 24px}
+iframe.fig-live{display:block;width:100%;min-height:min(720px,85vh);border:0;border-radius:14px;background:#0f1419;box-shadow:0 24px 60px -40px #000}
+details.beat{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+details.beat summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.beat summary::-webkit-details-marker{display:none}
+details.beat .bn{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold)}
+details.beat .bt{font-family:var(--display);font-size:22px}
+details.beat .why,details.beat .proof,details.beat .fail{margin:0;padding:0 16px 12px;font-family:var(--editorial);color:var(--dim)}
+details.beat pre.cmd{margin:0 16px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre-wrap}
+
+/* ── responsive / print / motion ── */
+@media(max-width:920px){
+ .camadas-map-grid{grid-template-columns:1fr}
+ .hero-grid,.two,.three,.four,.how,.section-head,.check,.imagine{grid-template-columns:1fr}
+ .num{font-size:70px}.flow{grid-template-columns:repeat(3,1fr)}
+ .rr{grid-template-columns:50px 1fr}.rr .rdesc{grid-column:2}
+ .meta{grid-template-columns:1fr}.meta .m{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(max-width:600px){
+ .shell,nav.toc{width:min(100% - 24px,1180px)}
+ .hero{padding-top:60px}.hero-grid{gap:30px}h1{font-size:42px;line-height:1}
+ .flow{grid-template-columns:1fr 1fr}.prose{font-size:17px}
+}
+@media print{
+ .atmo,.progress,nav.toc{display:none!important}
+ body{background:#fff;color:#111}.hero,.card,.panel,.chk,.pass{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .orbit-figure--motion.orbit-figure--live .orbit-sun,
+ .orbit-figure--motion.orbit-figure--live .orbit-ring--active{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="atmo" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="tag">Guia de leitura · Sessão 1</span>
+      <div class="eyebrow">Conceito e relações</div>
+      <h1>Converge não faz tudo.<br><span>Ele faz tudo chegar na ordem.</span></h1>
+      <p class="lede">Pense num regente que não toca cada instrumento. Seu trabalho é indicar <strong>quem entra, quando entra e qual sinal permite continuar</strong>.</p>
+      <div class="quote">
+        <b>“Capacidade repetida pode existir. Autoridade repetida cria conflito.”</b>
+        <span>Coordenar sem roubar papéis — fio <b>iniciativa-antifraude-tempo-real</b> nas sessões 1–3.</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="k">tempo de leitura estimado</div>
+      <div class="n" id="readtime">≈ 10 min</div>
+      <p>Leitura contínua, pensada para revisão depois da aula.</p>
+      <div class="meta">
+        <div class="m"><div class="mk">Papel</div><div class="mv">Coordenador</div></div>
+        <div class="m"><div class="mk">Lentes</div><div class="mv">sequência, fronteiras e evidência</div></div>
+        <div class="m"><div class="mk">Limite</div><div class="mv">Leitura conceitual. Sem tutorial e sem implementação.</div></div>
+      </div>
+      <div class="how">
+        <div style="--hc:var(--purple)"><b>Imagine</b>Veja o coordenador antes dos comandos.</div>
+        <div style="--hc:var(--cyan)"><b>Por dentro</b>Entenda sequência, gates e barreira.</div>
+        <div style="--hc:var(--gold)"><b>Na planta</b>Relacione Converge, Seamwise e Task-Spec.</div>
+        <div style="--hc:var(--green)"><b>Leve daqui</b>Guarde uma frase por seção.</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sumário">
+  <a href="#regente">01 · O papel</a>
+  <a href="#descida">02 · A descida</a>
+  <a href="#ordem">03 · Como a ordem aparece</a>
+  <a href="#fronteiras">04 · Autoridade</a>
+  <a href="#aprofundamento">05 · Aprofundamento</a>
+  <a href="#estudo-caso">06 · Estudo de caso · Converge</a>
+  <a href="#disco">07 · Na planta (repo Converge)</a>
+  <a href="#revisao">08 · Revisão</a>
+</nav>
+
+<main>
+
+<section id="regente">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">O modelo mental</div>
+      <h2>Um regente não toca todos os instrumentos.</h2>
+      <p class="intro">A melhor forma de entender o Converge é separar coordenação de execução.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma orquestra tem cordas, sopros e percussão. Cada grupo domina seu instrumento. Se o regente largasse a batuta para tocar todos eles, a música perderia direção. Se dois regentes dessem ordens diferentes, ninguém saberia qual seguir.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O Converge é um <b>coordenador fino</b>. Ele organiza uma jornada que começa com uma intenção, passa pelo desenho do trabalho e termina em execução e aceite. “Fino” significa que ele não tenta absorver as especialidades dos outros motores.</p>
+    <p>O Seamwise continua sendo a autoridade para decompor uma iniciativa nas costuras reais do sistema. O Task-Spec continua sendo a autoridade para transformar uma unidade de trabalho em contrato, autorizar sua execução e registrar o aceite. O Converge liga essas etapas e verifica se cada fronteira foi respeitada.</p>
+    <p>Essa separação resolve um problema comum em conversas com agentes: o mesmo texto parece planejar, autorizar, executar e declarar sucesso. No Converge, esses verbos pertencem a papéis diferentes. A fala do modelo pode explicar, mas não substitui a evidência deixada no disco.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta</strong> Na versão estudada, o Converge chama os binários públicos do Seamwise e do Task-Spec. Ele não importa nem copia a implementação desses produtos. Variáveis como <code>CVG_SEAMWISE_BIN</code> e <code>CVG_TASKSPEC_BIN</code> apontam para ferramentas instaladas à parte.</p>
+    <p>O recibo de composição registra <code>dispatch_authorized: false</code>. Em linguagem simples: “o plano foi composto, mas ainda não está autorizado a sair executando”. Só o gate do Task-Spec pode mudar essa condição. O coordenador prepara a passagem; a autoridade correta abre a porta.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv"><strong>Converge coordena; não substitui quem decompõe, autoriza, executa ou aceita.</strong></div></div>
+</div>
+</section>
+
+<section id="descida">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Da intenção ao trabalho</div>
+      <h2>O caminho tem etapas porque cada pergunta muda.</h2>
+      <p class="intro">Antes de construir, o sistema precisa saber o que deseja, o que é verdade e como o trabalho será dividido.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Imagine uma viagem por uma serra com postos de controle. No primeiro, você confirma o destino. No seguinte, confere o mapa. Depois, verifica o veículo. Nenhum posto substitui o outro, e um atalho não elimina a necessidade de estar seguro para o trecho seguinte.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Quem classifica a lane?</b> Não é o modelo de chat “decidindo sozinho”. O comando <b><code>cvg lane "&lt;intenção&gt;"</code></b> chama o script <b><code>cvg-classify-lane.py</code></b>: heurísticas <b>determinísticas e offline</b> (palavras-chave + forma do pedido + opcionalmente <code>--files</code> / <code>--paths</code>). Mesma entrada → mesma lane; <b>sem chamada de LLM</b>. O texto do próprio script diz: *advisory to a human, hard-floored against a machine* — a sugestão orienta; pisos duros (auth, migração, costura nova…) <b>não</b> são negociáveis por argumento.</p>
+    <p>O agente <b>pode e deve</b> rodar <code>cvg lane</code> quando o humano descreve o trabalho, e repassar o resultado para <code>cvg next --lane FAST|NORMAL|FULL</code>. A skill <code>evidence-to-next-pass</code> proíbe <b>inventar</b> lane no lugar do comando: *<code>cvg lane</code> owns that*.</p>
+    <p>O Converge descreve uma “descida”: a ideia ampla vai ficando cada vez mais concreta. Nos primeiros passes, um humano conduz o desenho. A intenção vira requisitos verificáveis, decisões arquiteturais e planos pelas costuras do sistema.</p>
+    <p>O pass 4 é uma barreira humana. Nele, objeções são examinadas e o dono decide. Se uma objeção continua aberta e sem decisão, o trabalho depois da barreira não pode ser despachado. Isso evita que velocidade seja confundida com acordo.</p>
+    <p>Depois da barreira começa a construção conduzida pela máquina: surgem tasks atômicas, contratos de runtime e loops limitados por avaliação. “Atômica” quer dizer pequena o bastante para ter um resultado, um limite e uma prova claros.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> O comando <code>cvg lane</code> <b>classifica</b> o trabalho numa rota FAST, NORMAL ou FULL. Não é um pass da descida — é um <b>roteador</b> que o condutor <code>cvg next</code> usa junto com a evidência no disco.</p>
+    <p><b>FAST</b> — passes <b>5 → 7 → 8</b> (tasking, contrato de runtime, loop até eval verde). Pensado para mudança <b>pequena e reversível</b>, quando o classificador permite pular o desenho longo.</p>
+    <p><b>NORMAL</b> — passes <b>1 → 2 → 5 → 7 → 8</b> (tech-spec, ADRs, depois a mesma construção). Meio-termo: parte do desenho, sem descida completa 0–4.</p>
+    <p><b>FULL</b> — passes <b>0 → 8</b> (capture opcional incluído na ordem). Costura nova, blast radius alto ou sinais de risco (auth, dinheiro, migração, segredos, API pública, irreversível) <b>empurram para FULL</b>; esses contextos <b>nunca</b> entram em FAST.</p>
+    <p>A regra de ouro na referência de CLI: <b>ROUTES but never WAIVES</b> — roteia, mas <b>nenhuma lane dispensa gate</b>, despacha spec não selada ou ignora o path guard. Todo percurso ainda termina em eval verde na fronteira que couber.</p>
+    <p>Assim, “rápido” não significa “sem prova”. O percurso pode ser menor, mas cada pass que <b>permanece</b> na lane continua exigindo artefato e token (<code>CHECK_*</code>, selo, eval).</p>
+  </div>
+  <div class="panel">
+    <div class="kicker" style="color:var(--cyan)">Para aprofundar · lanes</div>
+  <div class="prose">
+    <p><strong>Guia da descida (Converge):</strong> seção *Lane routing* em <a href="https://github.com/luanmorenommaciel/converge/blob/main/docs/guides/descent.md">docs/guides/descent.md</a> — diagrama da descida e papel do roteador ao lado do pass 5.</p>
+    <p><strong>Referência de CLI:</strong> comando <code>cvg lane</code> em <a href="https://github.com/luanmorenommaciel/converge/blob/main/docs/reference/cli.md">docs/reference/cli.md</a> — tabela FAST/NORMAL/FULL por número de pass e regras de classificação determinística.</p>
+    <p><strong>Ordem por lane no condutor:</strong> <a href="https://github.com/luanmorenommaciel/converge/blob/main/skills/evidence-to-next-pass/references/folder-map.md">skills/evidence-to-next-pass/references/folder-map.md</a> — sequências FAST (5→7→8), NORMAL e FULL (0→8).</p>
+    <p><strong>Nota técnica deste sketch (mesma sessão 1):</strong> <a href="../01-converge.md">../01-converge.md</a> — seção *Lane routing* com passes e links locais se você tiver o clone do bootcamp em disco.</p>
+    <p><strong>Implementação do classificador (clone local):</strong> <code>bin/cvg-classify-lane.py</code> no repositório Converge — comentário de cabeçalho e função <code>classify()</code> listam listas de termos (sensitive, irreversible, greenfield, trivial, feature).</p>
+  </div>
+  </div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv"><strong>A descida reduz a ambiguidade; a barreira impede que ambiguidade restante vire execução.</strong></div></div>
+</div>
+</section>
+
+<section id="ordem">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Evidência antes do próximo passo</div>
+      <h2>O próximo passo nasce do que existe no disco.</h2>
+      <p class="intro">O Converge não depende apenas de alguém lembrar a sequência correta.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Num aeroporto, o painel não libera o embarque porque alguém disse “acho que está tudo pronto”. Ele consulta portão, aeronave, equipe e autorização. Se uma condição falta, o estado visível continua sendo “aguarde”.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O comando conceitualmente mais importante é <code>cvg next</code>. Ele observa as evidências já produzidas no workspace e informa o próximo pass. Antes de começar um alvo, <code>cvg next pre N</code> responde <code>PASS_PRE=OK</code> ou <code>PASS_PRE=MISSING</code>.</p>
+    <p><code>MISSING</code> não é opinião: é a indicação de que uma evidência anterior não está presente. O comando sai com erro e o alvo não deveria começar. Essa porta simples transforma uma sequência escrita em documentação numa sequência conferida por máquina.</p>
+    <p>Ainda assim, presença não é qualidade. O <code>next</code> responde “há evidência suficiente para perguntar pelo próximo passo?”. O gate de cada pass responde “a evidência passou no critério?”. Sequenciar e julgar são responsabilidades diferentes.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Os passes fecham com sinais estáveis, como <code>CHECK_BRD</code>, <code>CHECK_ADR</code> e <code>CHECK_CONSENSUS</code>. Conversar longamente com o agente não produz esses sinais por si só. Um artefato precisa existir e o gate apropriado precisa avaliá-lo.</p>
+    <p>O modo guiado oferece escolhas como continuar, explicar, inspecionar ou pausar. Ele ajuda a pessoa a navegar, mas não inventa outro fluxo nem usa o estado da conversa como autorização.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv"><strong>O disco mostra onde você está; o gate decide se você pode seguir.</strong></div></div>
+</div>
+</section>
+
+<section id="fronteiras">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">Uma dona por decisão</div>
+      <h2>Colaborar não é compartilhar a mesma caneta.</h2>
+      <p class="intro">As ferramentas podem conhecer conceitos parecidos sem possuir a mesma autoridade.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Numa obra, arquiteto, engenheiro, fiscal e cliente observam a mesma construção. Todos podem perceber um problema. Mas desenhar, liberar execução e aceitar a entrega continuam sendo decisões formalmente separadas.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O Converge tolera capacidade sobreposta, mas recusa autoridade sobreposta. Dois componentes podem entender tasks; isso não significa que ambos possam selá-las. Dois componentes podem mostrar o plano; isso não significa que ambos possam aprová-lo.</p>
+    <p>A tabela de autoridade coloca o Seamwise como dono das costuras, swimlanes, pernas e do <code>TaskPlan</code>. O Task-Spec é dono da validação, materialização, selo, avaliação e aceite. O Converge é dono da sequência entre motores, do contrato de runtime e do recibo.</p>
+    <p>O humano permanece responsável por aceitar a topologia. O Cockpit observa o estado, mas não autoriza. O executor altera o produto dentro do contrato, mas não aceita o próprio trabalho.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Durante a composição, o Converge consulta as capacidades do Seamwise e recusa um motor que diga possuir <code>materializes_tasks</code> ou <code>dispatch_authority</code>. Essa recusa protege a fronteira: decompor não pode virar autorização por acidente.</p>
+    <p>O pacote do Converge também evita embarcar uma implementação local do Seamwise ou a skill do Task-Spec. A separação existe no desenho e na distribuição.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv"><strong>Uma relação saudável permite cooperação sem duplicar a autoridade.</strong></div></div>
+</div>
+</section>
+
+<section id="aprofundamento">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <div class="kicker" style="color:var(--silver)">Leitura lenta</div>
+      <h2>Três confusões que o Converge existe para evitar.</h2>
+      <p class="intro">Vale pausar aqui. Estas confusões aparecem em qualquer time que usa agente sem fronteiras.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--silver)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Três pessoas olham a mesma conversa. Uma acha que o plano já foi aprovado porque “ficou bonito”. Outra acha que pode codar porque “o agente disse que entendeu”. A terceira acha que está tudo fechado porque “passou num teste”. Nenhuma das três conferiu o recibo certo.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Confusão 1 — conversa vira contrato.</b> O Converge parte do princípio de que texto persuasivo não substitui artefato. Por isso existem gates com nomes estáveis e recibos no workspace. Quando você lê sobre <code>CHECK_CONSENSUS</code> ou <code>PASS_PRE=MISSING</code>, pense: “isso é um estado que outra pessoa ou outro comando pode verificar sem reler o chat”.</p>
+    <p><b>Confusão 2 — planejar vira autorizar.</b> O Seamwise pode entregar um plano revisado. Isso não significa que cada folha de trabalho já pode ser executada. O Converge registra explicitamente que a composição não autorizou despacho. A passagem seguinte pertence ao Task-Spec e ao selo humano.</p>
+    <p><b>Confusão 3 — executar vira aceitar.</b> Um loop de issue pode terminar com eval verde e pull request. Settlement e aceite formal continuam sendo categorias diferentes. O coordenador organiza a jornada; não declara sucesso de negócio sozinho.</p>
+    <p>Por isso o Cockpit é só leitura: observar ajuda, mas observação não deve ser confundida com permissão. O humano continua dono de aceitar a topologia antes de a máquina descer demais.</p>
+    <p>Quando você comparar o Converge com o harness canônico, lembre: o Converge nasceu para <b>orquestrar motores que já existem</b>. O harness nasceu para <b>propagar um método de trabalho</b>. Os dois podem inspirar um ao outro sem ocupar o mesmo lugar.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Na jornada composta, materializar tasks deixa folhas ainda sem <code>signed_off</code>. Só o carimbo do Task-Spec muda isso. Se você esquecer essa ordem, vai achar que “já existem tasks” quando na verdade ainda faltam autorizações.</p>
+    <p>A barreira do pass 4 existe porque depois dela a máquina ganha ritmo. Objeção sem dono é um estado válido: significa “ainda não fechamos o desenho”. Pular essa conversa transforma velocidade em risco.</p>
+    <p>O modo guiado (<code>CONTINUE</code>, <code>EXPLAIN</code>, <code>INSPECT</code>, <code>PAUSE</code>) existe para humanos que aprendem enquanto descem. Ele não cria um atalho que dispense gate. Ensinar e sequenciar andam juntos.</p>
+    <p>Instalar Converge, Seamwise e Task-Spec em portas separadas reforça a lição: você monta a linha de produção peça a peça, com versões pinadas, em vez de baixar um pacote opaco que mistura papéis.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--silver)"><div class="tl">Leve daqui</div><div class="tv"><strong>Coordenar bem é tornar visível qual decisão ainda falta — antes de alguém chamar isso de “pronto”.</strong></div></div>
+</div>
+</section>
+
+<section id="estudo-caso">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">06</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">Antifraude · fábrica</div>
+      <h2>Do pedido no chat à fábrica — passo a passo explicado.</h2>
+      <p class="intro">Exemplo <strong>antifraude em tempo real</strong> (projeto complexo). Objetivo desta seção: qualquer pessoa entender <strong>o gatilho</strong>, <strong>quem faz o quê</strong>, e a diferença entre <strong>janela de chat</strong> e <strong>terminal</strong> — sem decorar CLI.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Você abre o <strong>Grok Build</strong> (app de código) com a pasta <strong><code>repo-antifraude-tempo-real/</code></strong> como workspace — a mesma raiz onde rodou <code>install.sh</code> e <code>cvg init</code>. Não é um “time de Groks” na web: é <strong>uma sessão de chat</strong> ligada ao <strong>git no disco</strong>, com <strong>onze skills</strong> em <code>.grok/skills/</code> e um <strong>terminal</strong> onde <code>cvg</code>, <code>seamwise</code> e <code>taskspec</code> respondem. A fábrica liga quando chat + terminal + <code>cvg/</code> passam a trabalhar no <strong>mesmo repositório</strong>.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Leia nesta ordem: <b>fluxo</b> (visão) → <b>trilho</b> (passos) → <b>tabela</b> (detalhe por fase). O exemplo é <b>antifraude tempo real</b> no repo <code>repo-antifraude-tempo-real/</code>.</p>
+    <p><b>Gatilho:</b> repo com Converge + <b>sua mensagem</b> no chat com a ideia. <b>Um</b> assistente, <b>onze skills</b> — não vários bots. <b><code>cvg init</code></b> monta a fábrica; <b>pass 0</b> só se faltar BRD.</p>
+  </div>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">Três atores</div><div class="cv"><strong>Chat</strong> redige · <strong>Terminal</strong> (<code>cvg</code>) julga · <strong>Você</strong> assina barreira 4 e carimba folha.</div></div>
+  <div class="flow" style="--steps:6">
+    <div class="pass hot" style="--pc:var(--accent)"><div class="pn">A</div><div class="pt">Montar cerca</div><div class="pd"><strong>Terminal:</strong> <code>cvg init</code> · setup · signing — uma vez por repo</div></div>
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">B</div><div class="pt">Gatilho</div><div class="pd"><strong>Chat:</strong> ideia antifraude · <strong>Terminal:</strong> <code>cvg lane</code> → FULL</div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">C</div><div class="pt">Desenho</div><div class="pd"><strong>Passes 0–4:</strong> chat + skills · gates <code>capture</code> … <code>review --check</code></div></div>
+    <div class="pass" style="--pc:var(--red)"><div class="pn">D</div><div class="pt">Barreira</div><div class="pd"><strong>Pass 4</strong> CHECK_CONSENSUS — último ok humano antes da máquina</div></div>
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">E</div><div class="pt">Compose</div><div class="pd"><strong>Terminal:</strong> prepare → review → materialize (Seamwise + Task-Spec)</div></div>
+    <div class="pass" style="--pc:var(--green)"><div class="pn">F</div><div class="pt">Autonomia</div><div class="pd"><strong>Uma folha:</strong> stamp → bind → <code>cvg loop --agent codex</code></div></div>
+  </div>
+  <div class="rail">
+    <div class="rr"><div class="rnum">💬</div><div class="rname">Chat</div><div class="rdesc">Entrevista e markdown em <code>cvg/docs/</code> — <strong>não</strong> fecha pass sozinho</div></div>
+    <div class="rr"><div class="rnum">⌘</div><div class="rname">Terminal</div><div class="rdesc"><code>cvg next</code>, gates, compose, stamp, loop — tokens verdes ou pare</div></div>
+    <div class="rr"><div class="rnum">💾</div><div class="rname">Disco</div><div class="rdesc">Git + <code>cvg/</code> = memória; chat pode ser apagado</div></div>
+    <div class="rr"><div class="rnum">👤</div><div class="rname">Você</div><div class="rdesc">Assina topologia (pass 4) · carimba folha · aceite supervisor</div></div>
+  </div>
+  <div class="rail">
+    <div class="rr"><div class="rnum">1</div><div class="rname">Cerca</div><div class="rdesc">Terminal: init, setup, signing</div></div>
+    <div class="rr"><div class="rnum">2</div><div class="rname">Ideia</div><div class="rdesc">Chat: “antifraude p95 200 ms LGPD”</div></div>
+    <div class="rr"><div class="rnum">3</div><div class="rname">Rota</div><div class="rdesc">Terminal: <code>cvg lane</code> → FULL</div></div>
+    <div class="rr"><div class="rnum">4</div><div class="rname">Condutor</div><div class="rdesc">Terminal: <code>cvg next --guided</code> · skill maestro no chat</div></div>
+    <div class="rr"><div class="rnum">5</div><div class="rname">Passes 0–4</div><div class="rdesc">Chat redige · terminal valida cada gate</div></div>
+    <div class="rr"><div class="rnum">6</div><div class="rname">Barreira</div><div class="rdesc">Adversário no terminal · você assina consenso</div></div>
+    <div class="rr"><div class="rnum">7</div><div class="rname">Folhas</div><div class="rdesc">Terminal: compose materialize (muitas T-*, sem selo)</div></div>
+    <div class="rr"><div class="rnum">8</div><div class="rname">Selo</div><div class="rdesc">Terminal: <code>tasks gate --stamp</code> na folha escolhida</div></div>
+    <div class="rr"><div class="rnum">9</div><div class="rname">Loop</div><div class="rdesc">Terminal: <code>cvg loop</code> — executor Codex/Claude/Kimi</div></div>
+    <div class="rr"><div class="rnum">10</div><div class="rname">Aceite</div><div class="rdesc">Terminal: <code>tasks accept</code> — supervisor, não o chat</div></div>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Fase</th><th>💬 Chat (exemplo)</th><th>⌘ Terminal (comando-chave)</th></tr></thead>
+    <tbody>
+      <tr><td>Preparar</td><td>“Prepare Converge neste repo.”</td><td><code>cvg init</code> · <code>cvg setup</code></td></tr>
+      <tr><td>Abrir</td><td>“Guie descida FULL antifraude.”</td><td><code>cvg lane "…"</code> · <code>cvg next --guided</code></td></tr>
+      <tr><td>Pass 1</td><td>“Tech-spec com SLO p95.”</td><td><code>cvg intent</code></td></tr>
+      <tr><td>Pass 4</td><td>“Registre minha assinatura.”</td><td><code>cvg review --check</code></td></tr>
+      <tr><td>Compose</td><td>“Pare em NEEDS_REVIEW.”</td><td><code>cvg compose prepare</code> → <code>review</code></td></tr>
+      <tr><td>Build</td><td>“Só T-DAPI-003 após meu ok.”</td><td><code>gate --stamp</code> · <code>loop</code></td></tr>
+    </tbody>
+  </table>
+  <div class="snip-head">Amostra · mesma hora no chat e no terminal <span class="snip-lang">transcript</span></div>
+  <pre class="snip">💬 Você:     “Antifraude tempo real, p95 200 ms, LGPD.”
+💬 Agente:   “Classifico a rota e vejo o pass atual.”
+⌘ Terminal:  cvg lane &quot;…&quot;  →  LANE=FULL
+⌘ Terminal:  cvg next pre 1 --lane FULL &amp;&amp; cvg intent  →  CHECK_TECH_SPEC=PASS
+💬 Agente:   “Spec gravada — pass 4 precisa da sua assinatura.”
+⌘ Terminal:  cvg review --check  →  CHECK_CONSENSUS=OK</pre>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">Grok Bot (web) vs Grok Build (repo)</div><div class="cv">O trio Converge documenta <strong>Grok Build</strong> abrindo a <strong>pasta do produto</strong>. O “time de agentes” no <strong>Grok Bot</strong> (web, botdirector.ai) é <strong>estudo do bootcamp</strong> — não substitui <code>install.sh</code>, <code>.grok/skills/</code> nem <code>cvg</code> no seu git. Este guia é <strong>configuração local</strong>: motores no host + projeto + workspace no Grok Build.</div></div>
+  <div class="flow" style="--steps:5">
+    <div class="pass hot" style="--pc:var(--accent)"><div class="pn">1</div><div class="pt">Host</div><div class="pd">Task-Spec 3.8 + Seamwise 0.2 + CLI <code>cvg</code> no PATH</div></div>
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">2</div><div class="pt">Projeto</div><div class="pd"><code>install.sh --target repo-antifraude-tempo-real</code> → <code>.grok/skills/</code> (11 skills)</div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">3</div><div class="pt">Cerca</div><div class="pd"><code>cvg init</code> · setup · <code>export CVG_*_BIN</code> absolutos</div></div>
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">4</div><div class="pt">Grok Build</div><div class="pd">Abrir <strong>raiz do repo</strong> · terminal com mesmo PATH/env</div></div>
+    <div class="pass" style="--pc:var(--green)"><div class="pn">5</div><div class="pt">Chat</div><div class="pd">Nova sessão · primeiro prompt Converge · trilho A–F acima</div></div>
+  </div>
+  <div class="rail">
+    <div class="rr"><div class="rnum">H1</div><div class="rname">Task-Spec</div><div class="rdesc"><code>bash task-spec/install.sh --global --copy</code> → <code>taskspec</code> 3.8.x no PATH</div></div>
+    <div class="rr"><div class="rnum">H2</div><div class="rname">Seamwise</div><div class="rdesc"><code>pip install</code> ou <code>uv tool install</code> Seamwise <strong>0.2.0</strong> → <code>seamwise</code> no PATH</div></div>
+    <div class="rr"><div class="rnum">H3</div><div class="rname">Pins</div><div class="rdesc"><code>export CVG_TASKSPEC_BIN=/abs/.../taskspec</code> e <code>CVG_SEAMWISE_BIN=/abs/.../seamwise</code></div></div>
+    <div class="rr"><div class="rnum">P1</div><div class="rname">Converge no repo</div><div class="rdesc"><code>bash converge/install.sh --target /abs/repo-antifraude-tempo-real --copy</code></div></div>
+    <div class="rr"><div class="rnum">P2</div><div class="rname">O que aparece</div><div class="rdesc"><code>.grok/skills/*</code> (Converge) · <code>.cvg/</code> após init · <code>cvg/</code> workspace</div></div>
+    <div class="rr"><div class="rnum">P3</div><div class="rname">Opcional Task-Spec chat</div><div class="rdesc"><code>task-spec/install.sh --target repo</code> → <code>.grok/skills/task-spec/</code> (folhas/loop)</div></div>
+    <div class="rr"><div class="rnum">P4</div><div class="rname">Prontidão</div><div class="rdesc"><code>cd repo &amp;&amp; cvg init &amp;&amp; cvg setup &amp;&amp; cvg doctor host</code> → verde</div></div>
+    <div class="rr"><div class="rnum">G1</div><div class="rname">Abrir workspace</div><div class="rdesc">Grok Build → <strong>Open Folder</strong> = raiz do repo (onde está <code>.grok/</code>)</div></div>
+    <div class="rr"><div class="rnum">G2</div><div class="rname">Terminal integrado</div><div class="rdesc">Mesmo shell: <code>which cvg taskspec seamwise</code> · vars <code>CVG_*</code> visíveis</div></div>
+    <div class="rr"><div class="rnum">G3</div><div class="rname">Nova sessão</div><div class="rdesc">Feche chat antigo se mudou skills; Grok carrega <code>.grok/skills/</code> do projeto</div></div>
+    <div class="rr"><div class="rnum">G4</div><div class="rname">Primeira mensagem</div><div class="rdesc">“Guie Converge FULL antifraude: rode <code>cvg lane</code> e <code>cvg next --guided</code>; só avance com token verde.”</div></div>
+  </div>
+  <div class="snip-head">Ordem de install (máquina + repo produto) <span class="snip-lang">bash</span></div>
+  <pre class="snip"># 1 — Host (uma vez)
+bash task-spec/install.sh --global --copy
+uv tool install &quot;git+https://github.com/luanmorenommaciel/seamwise.git@v0.2.0&quot;
+export CVG_TASKSPEC_BIN=&quot;$(command -v taskspec)&quot;
+export CVG_SEAMWISE_BIN=&quot;$(command -v seamwise)&quot;
+
+# 2 — Projeto antifraude (skills + cvg pinados no consumer)
+bash /path/to/converge/install.sh --target /abs/repo-antifraude-tempo-real --copy
+
+# 3 — Cerca Converge dentro do produto
+cd /abs/repo-antifraude-tempo-real
+cvg init &amp;&amp; cvg setup &amp;&amp; cvg doctor host</pre>
+  <div class="snip-head">Depois de abrir o repo no Grok Build (sanidade) <span class="snip-lang">bash</span></div>
+  <pre class="snip">pwd                    # deve ser a raiz do repo-antifraude-tempo-real
+ls .grok/skills        # onze pastas Converge (evidence-to-next-pass, …)
+cvg version &amp;&amp; cvg doctor host
+cvg lane &quot;antifraude tempo real p95 LGPD&quot; --files 12</pre>
+  <table class="matrix">
+    <thead><tr><th>Peça</th><th>Onde mora</th><th>Quem usa no Grok Build</th></tr></thead>
+    <tbody>
+      <tr><td>Converge (11 skills)</td><td><code>repo/.grok/skills/</code></td><td>Chat Grok — condutor, passes 0–4</td></tr>
+      <tr><td>CLI <code>cvg</code></td><td>PATH (<code>~/.local/bin</code> ou install)</td><td>Terminal integrado — gates, compose, loop</td></tr>
+      <tr><td>Seamwise</td><td>bin <code>seamwise</code> via <code>CVG_SEAMWISE_BIN</code></td><td>Terminal — <code>cvg compose *</code> delega</td></tr>
+      <tr><td>Task-Spec</td><td>bin <code>taskspec</code> via <code>CVG_TASKSPEC_BIN</code></td><td>Terminal — validate, stamp, accept</td></tr>
+      <tr><td>Loop de código</td><td><code>cvg loop --agent codex</code> etc.</td><td>Terminal — executor <strong>≠</strong> Grok por padrão</td></tr>
+    </tbody>
+  </table>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Terminal completo</div><div class="cv">Auditors: <code>bootcamp-dark-factory/app/converge/converge/docs/getting-started/installation.md</code>, <code>docs/guides/chat.md</code>, <code>docs/reference/cli.md</code> e seção <strong>Na planta</strong> abaixo neste HTML.</div></div>
+  <div class="callout" style="--c:var(--silver)"><div class="ck">O que não é “configurar Grok”</div><div class="cv">Não existe painel mágico que “aponta” o trio sem git local. Seamwise <strong>0.2</strong> instala skills Codex/Claude no repo (<code>seamwise install</code>); <strong>compose</strong> no antifraude passa pelo <strong><code>cvg</code></strong>, não por um segundo Grok. Cursor: use <code>.claude/</code> / <code>.agents/</code> do mesmo <code>install.sh</code> — Grok Build usa <strong>só</strong> <code>.grok/</code>.</div></div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Bootcamp <b>dia4</b>: eval é comando; packet prova tentativa; <b>uma</b> leaf assinada gira por vez — a narrativa acima é a mesma regra com vocabulário antifraude. <b>dia5</b>: <code>cvg lane</code> e consenso adversarial antes de confiar na máquina.</p>
+    <p>Guia oficial chat: <code>bootcamp-dark-factory/app/converge/converge/docs/guides/chat.md</code> — regra de ouro: <b>presença de arquivo não é veredito</b>; o chat sequencia redação, o terminal julga.</p>
+    <p><b>Cursor</b> não recebe skills pelo <code>install.sh</code> do Converge (só <code>.agents/</code>, <code>.claude/</code>, <code>.grok/</code>). Caminho paralelo: abrir o <b>mesmo repo</b> no Cursor e usar <code>.cursor/</code> do <b>harness canônico</b> (sessão 4) — outro condutor, <b>mesmo git</b> só se você escolher <b>um</b> por vez.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv"><strong>Grok Build = pasta do produto aberta + <code>.grok/skills/</code> + terminal com <code>cvg</code> e <code>CVG_*_BIN</code>; fábrica = repo, não fila de bots na web.</strong></div></div>
+</div>
+</section>
+
+<section id="disco">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">07</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Onde mora cada peça</div>
+      <h2>Mapa no repositório Converge 0.2.0.</h2>
+      <p class="intro">Paths relativos à <strong>raiz do clone Converge</strong> (ex.: <code>bootcamp-dark-factory/app/converge/converge</code>). Mesma abordagem da master class: conceito primeiro, pasta depois.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Você entra na cabine de controle e vê etiquetas nas portas: condutor, skills, guias — não precisa adivinhar qual arquivo abrir primeiro.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Na planta</b> ancora o que você já leu: <code>bin/</code> sequencia, <code>skills/</code> orienta o chat, <code>docs/guides/descent.md</code> explica a barreira. Tabela e comando abaixo são atalhos de navegação no clone.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Papel</th><th>Path típico</th><th>Nota</th></tr></thead>
+    <tbody>
+      <tr><td>CLI condutor</td><td><code>bin/cvg</code>, <code>bin/cvg-classify-lane.py</code></td><td>Lane <strong>determinística</strong> — não substituir por opinião do chat</td></tr>
+      <tr><td>Onze skills instaladas</td><td><code>skills/</code></td><td>Projeta para <code>.agents/</code>, <code>.claude/</code>, <code>.grok/</code></td></tr>
+      <tr><td>Próximo pass</td><td><code>skills/evidence-to-next-pass/</code></td><td><code>next-pass.sh</code> + <code>references/folder-map.md</code></td></tr>
+      <tr><td>Descida em duas fases</td><td><code>docs/guides/descent.md</code></td><td>Barreira pass 4 · ordem FAST/NORMAL/FULL</td></tr>
+      <tr><td>Autoridade entre motores</td><td><code>docs/concepts/authority.md</code></td><td>Compose recusa motor com dispatch próprio</td></tr>
+      <tr><td>Compose / settlement</td><td><code>docs/concepts/compose-and-settlement.md</code></td><td>FULL liga tier-2</td></tr>
+    </tbody>
+  </table>
+  <div class="snip-head">Exemplo · classificar lane (terminal) <span class="snip-lang">bash</span></div>
+  <pre class="snip"># Na raiz do repo Converge:
+./bin/cvg lane &quot;corrigir bug no export CSV&quot; --files 2
+# Saída esperada: token LANE=… + passes + reasons (script, não LLM)</pre>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Se você procurar “lane” só no chat, vai reinventar FAST/NORMAL/FULL. O path útil é <code>bin/cvg-classify-lane.py</code> + <code>docs/guides/descent.md</code> — o agente <b>executa</b> o binário e lê o token.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv"><strong>Converge coordena; Seamwise e Task-Spec moram em outros repos — o Converge só os chama.</strong></div></div>
+</div>
+</section>
+
+<section id="revisao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">08</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">O mapa mental</div>
+      <h2>Explique o Converge sem falar de comandos.</h2>
+      <p class="intro">Se as relações abaixo estiverem claras, o conceito principal ficou.</p>
+    </div>
+  </div>
+  <div class="four">
+    <article class="card" style="--c:var(--purple)"><div class="label">Papel</div><h3>Coordenar</h3><p>Faz a intenção atravessar etapas e motores sem assumir o trabalho especializado deles.</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Ordem</div><h3>Evidência</h3><p>O próximo passo é derivado do que existe no disco, não da memória da conversa.</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">Limite</div><h3>Gate</h3><p>Estar na etapa certa não prova qualidade; o gate ainda precisa julgar o artefato.</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Relação</div><h3>Autoridade</h3><p>Seamwise decompõe, Task-Spec contrata e Converge coordena.</p></article>
+  </div>
+  <div class="check check-reveal">
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Como configuro o Grok para acessar Converge + Seamwise + Task-Spec?</span>
+      </summary>
+      <div class="chk-a"><strong>No host:</strong> instale Task-Spec 3.8, Seamwise 0.2, <code>cvg</code>; exporte <strong><code>CVG_TASKSPEC_BIN</code></strong> e <strong><code>CVG_SEAMWISE_BIN</code></strong>. <strong>No repo produto:</strong> <code>converge/install.sh --target …</code> (cria <code>.grok/skills/</code>), depois <strong><code>cvg init</code></strong>. <strong>No Grok Build:</strong> abra a <strong>raiz desse repo</strong>, terminal com os bins no PATH, <strong>nova sessão</strong> de chat. Compose/stamp/loop são <strong>terminal</strong>, não outro bot.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Grok Bot web com “time de agentes” substitui isso?</span>
+      </summary>
+      <div class="chk-a"><strong>Não</strong> para o trio documentado. O install Converge projeta skills para <strong>Grok Build</strong> no disco. Time no Grok Bot (bootcamp) é <strong>orquestração de estudo</strong> — sem <code>.grok/skills/</code> do seu git nem gates <code>cvg</code> automáticos.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Qual o gatilho da “fábrica” — um bot por fase?</span>
+      </summary>
+      <div class="chk-a"><strong>Uma conversa</strong> na IDE + skills Converge; <strong><code>cvg next</code></strong> diz a fase. <strong>Não</strong> são vários bots independentes — são <strong>skills diferentes</strong> na mesma sessão, com <strong>terminal</strong> fechando cada pass.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">O que fica no chat e o que fica no terminal?</span>
+      </summary>
+      <div class="chk-a"><strong>Chat:</strong> entrevista, redação, explicação. <strong>Terminal:</strong> <code>cvg lane/next/pre</code>, gates (<code>capture</code>, <code>intent</code>, <code>review --check</code>), compose, stamp, <strong>loop</strong> — o agente roda, você pode repetir.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Qual comando “liga” o Converge no repo — pass 0?</span>
+      </summary>
+      <div class="chk-a"><strong><code>cvg init</code></strong> (+ <code>cvg setup</code>). Pass 0 é <strong><code>cvg capture</code></strong> só se <strong>não</strong> existir BRD — Capture opcional, não o bootstrap.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">No antifraude, por que a lane foi FULL e não FAST?</span>
+      </summary>
+      <div class="chk-a"><strong>Auth + dinheiro/fraude + PII + costuras novas</strong> (stream, API, audit) — regras da CLI: irreversível/sensível <strong>nunca</strong> FAST; costura nova <strong>força</strong> FULL.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">O que <code>dispatch_authorized: false</code> significa no compose do antifraude?</span>
+      </summary>
+      <div class="chk-a">Folhas <code>T-ING-001</code>…<code>T-AUD-004</code> <strong>existem</strong>, mas <strong>nenhuma</strong> pode executar em loop até <strong><code>taskspec gate --stamp</code></strong> na folha certa.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo explicar por que coordenar não é executar?</span>
+      </summary>
+      <div class="chk-a"><strong>Sim</strong> se você separar verbos: Converge <strong>sequencia</strong> e emite recibos; Seamwise <strong>decompõe</strong>; Task-Spec <strong>autoriza e aceita</strong>; o executor <strong>muda código</strong> dentro do contrato — o regente não toca todos os instrumentos.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo distinguir evidência presente de evidência aprovada?</span>
+      </summary>
+      <div class="chk-a"><strong><code>cvg next</code> / <code>pre</code></strong> só confirma que o artefato <strong>existe</strong> (<code>PASS_PRE=OK</code>). O <strong>gate</strong> do pass (<code>CHECK_*</code>, selo, eval) decide se <strong>passa</strong>. O README repete: presença não é veredito.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo explicar por que a barreira humana vem antes da construção?</span>
+      </summary>
+      <div class="chk-a"><strong>Pass 4</strong> (<code>CHECK_CONSENSUS</code>) é o <strong>último sign-off humano</strong> antes da máquina assumir passes 5–8. Objeção aberta sem dono mantém a barreira fechada — nada despachável depois.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo dizer por que o Converge não instala os outros motores dentro de si?</span>
+      </summary>
+      <div class="chk-a">O <code>install.sh</code> projeta <strong>onze skills</strong>, não o código Seamwise/Task-Spec. Bins vêm de <strong>fora</strong> (<code>CVG_*_BIN</code>). Embutir motor = <strong>autoridade dupla</strong>, o que o Converge recusa de propósito.</div>
+    </details>
+  </div>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Em uma frase</div><div class="cv">Converge é a camada que mantém <strong>sequência, fronteiras e recibos</strong> coerentes entre autoridades diferentes.</div></div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv"><strong>O valor do Converge está menos no que ele faz sozinho e mais no que impede os outros de confundirem.</strong></div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="shell">
+  <div class="big">Sessão 1 · Converge</div>
+  <p>Coordenar bem é fazer cada autoridade agir na hora certa, sem tomar o lugar dela.</p>
+  <div class="sources">Sketch comparativo do harness canônico v2, leitura de 16 de outubro de 2026.</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const WORDS_PER_MINUTE = 210;
+  const bar = document.getElementById('progress');
+  const readtime = document.getElementById('readtime');
+
+  function paintProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  function estimateReadTime() {
+    const words = document.querySelector('main').innerText.trim().split(/\s+/).length;
+    readtime.textContent = '≈ ' + Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min';
+  }
+
+  function initOrbitMotion() {
+    const figure = document.querySelector('.orbit-figure--motion');
+    if (!figure) return;
+    const bodies = figure.querySelectorAll('.orbit-body');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bodies.forEach(function (g) {
+        const x = g.getAttribute('data-x');
+        const y = g.getAttribute('data-y');
+        if (x && y) g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        g.querySelectorAll('animateMotion').forEach(function (node) { node.remove(); });
+      });
+      return;
+    }
+    figure.classList.add('orbit-figure--live');
+  }
+
+  addEventListener('scroll', paintProgress, { passive: true });
+  paintProgress();
+  estimateReadTime();
+  initOrbitMotion();
+})();
+</script>
+</body>
+</html>

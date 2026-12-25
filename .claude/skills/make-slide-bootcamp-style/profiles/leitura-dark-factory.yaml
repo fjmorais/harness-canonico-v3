@@ -1,0 +1,17 @@
+id: leitura-dark-factory
+formato: guia
+voz: ludico-tecnico
+ritmo_estrito:
+  - imagine
+  - conceito
+  - caso
+  - leve
+fecho:
+  ritmo: fecho
+  exige: checagem
+papeis:
+  conceito: estudo
+  caso: estudo
+analogia: numero-ancorado
+# Um número na cena só se justifica quando o caso da mesma seção cita a fonte.
+# O build não julga se a analogia ensina. Isso fica na rubrica.

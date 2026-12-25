@@ -1,0 +1,23 @@
+task_id: "115"
+criteria:
+  foundation-includes:
+    id: foundation-includes
+    command: "python3 -m pytest -q tests/context_builder/test_install.py::test_foundation_includes_contract_package_and_skill"
+    test_paths:
+      - "tests/context_builder/test_install.py"
+    exit_code: 0
+    log_path: "logs/115/foundation-includes.log"
+  install-copies:
+    id: install-copies
+    command: "python3 -m pytest -q tests/context_builder/test_install.py::test_install_copies_context_builder"
+    test_paths:
+      - "tests/context_builder/test_install.py"
+    exit_code: 0
+    log_path: "logs/115/install-copies.log"
+  no-context-seed:
+    id: no-context-seed
+    command: "python3 -m pytest -q tests/context_builder/test_install.py::test_foundation_has_no_context_seed"
+    test_paths:
+      - "tests/context_builder/test_install.py"
+    exit_code: 0
+    log_path: "logs/115/no-context-seed.log"

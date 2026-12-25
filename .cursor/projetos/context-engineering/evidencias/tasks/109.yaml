@@ -1,0 +1,16 @@
+task_id: "109"
+criteria:
+  missing-section-default:
+    id: missing-section-default
+    command: "python3 -m pytest -q tests/context_builder/test_render.py::test_missing_context_section_keeps_phase_default"
+    test_paths:
+      - "tests/context_builder/test_render.py"
+    exit_code: 0
+    log_path: "logs/109/missing-section-default.log"
+  replace-present-keys:
+    id: replace-present-keys
+    command: "python3 -m pytest -q tests/context_builder/test_render.py::test_context_section_replaces_only_present_keys"
+    test_paths:
+      - "tests/context_builder/test_render.py"
+    exit_code: 0
+    log_path: "logs/109/replace-present-keys.log"

@@ -1,0 +1,23 @@
+task_id: "99"
+criteria:
+  importable:
+    id: importable
+    command: "python3 -m pytest -q tests/memory_gate/test_contract.py::test_package_importable"
+    test_paths:
+      - "tests/memory_gate/test_contract.py"
+    exit_code: 0
+    log_path: "logs/99/importable.log"
+  invalid-fails:
+    id: invalid-fails
+    command: "python3 -m pytest -q tests/memory_gate/test_contract.py::test_invalid_contract_fails"
+    test_paths:
+      - "tests/memory_gate/test_contract.py"
+    exit_code: 0
+    log_path: "logs/99/invalid-fails.log"
+  load-limits:
+    id: load-limits
+    command: "python3 -m pytest -q tests/memory_gate/test_contract.py::test_load_contract_limits"
+    test_paths:
+      - "tests/memory_gate/test_contract.py"
+    exit_code: 0
+    log_path: "logs/99/load-limits.log"

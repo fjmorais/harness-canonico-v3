@@ -1,0 +1,23 @@
+task_id: "130"
+criteria:
+  test_dev_loop_does_not_write_active_slug:
+    id: test_dev_loop_does_not_write_active_slug
+    command: "python3 -m pytest -q tests/budget_gate/test_wiring.py::test_dev_loop_does_not_write_active_slug"
+    test_paths:
+      - "tests/budget_gate/test_wiring.py"
+    exit_code: 0
+    log_path: "logs/130/test_dev_loop_does_not_write_active_slug.log"
+  test_sdd_agents_write_active_slug:
+    id: test_sdd_agents_write_active_slug
+    command: "python3 -m pytest -q tests/budget_gate/test_wiring.py::test_sdd_agents_write_active_slug"
+    test_paths:
+      - "tests/budget_gate/test_wiring.py"
+    exit_code: 0
+    log_path: "logs/130/test_sdd_agents_write_active_slug.log"
+  test_ship_clears_pointer_and_closes_slice:
+    id: test_ship_clears_pointer_and_closes_slice
+    command: "python3 -m pytest -q tests/budget_gate/test_wiring.py::test_ship_clears_pointer_and_closes_slice"
+    test_paths:
+      - "tests/budget_gate/test_wiring.py"
+    exit_code: 0
+    log_path: "logs/130/test_ship_clears_pointer_and_closes_slice.log"

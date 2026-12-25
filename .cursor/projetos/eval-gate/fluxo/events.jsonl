@@ -1,0 +1,2 @@
+{"event_type":"agent_enter","ts":"2026-10-11T18:13:39.583053+00:00","phase":0,"agent":"harness-brainstorm","slug":"eval-gate","event_id":"acb4dc07-7565-438b-82d5-36c9bf9bf513","run_id":"9832a278-d23d-4376-89bf-56e7f864aa93"}
+{"event_type":"agent_exit","ts":"2026-10-11T18:13:39.823094+00:00","phase":0,"agent":"harness-brainstorm","slug":"eval-gate","event_id":"932f4f98-4664-4f07-8aec-cc68036237f7","run_id":"b643ed38-7dcc-4adb-99b0-65085177d894","parent_event_id":"acb4dc07-7565-438b-82d5-36c9bf9bf513"}

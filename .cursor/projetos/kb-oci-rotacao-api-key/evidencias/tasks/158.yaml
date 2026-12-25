@@ -1,0 +1,44 @@
+task_id: "158"
+criteria:
+  test_airflow_cross_link:
+    id: test_airflow_cross_link
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_airflow_cross_link"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_airflow_cross_link"
+    exit_code: 0
+    log_path: "logs/158/test_airflow_cross_link.log"
+  test_arquivos_editados_espelhados:
+    id: test_arquivos_editados_espelhados
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_arquivos_editados_espelhados"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_arquivos_editados_espelhados"
+    exit_code: 0
+    log_path: "logs/158/test_arquivos_editados_espelhados.log"
+  test_auth_dual_ponteiro:
+    id: test_auth_dual_ponteiro
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_auth_dual_ponteiro"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_auth_dual_ponteiro"
+    exit_code: 0
+    log_path: "logs/158/test_auth_dual_ponteiro.log"
+  test_cloud_secrets_catalog:
+    id: test_cloud_secrets_catalog
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_cloud_secrets_catalog.py"
+    test_paths:
+      - "tests/data_engineering/test_cloud_secrets_catalog.py"
+    exit_code: 0
+    log_path: "logs/158/test_cloud_secrets_catalog.log"
+  test_install_cloud_secrets:
+    id: test_install_cloud_secrets
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_install_cloud_secrets.py"
+    test_paths:
+      - "tests/data_engineering/test_install_cloud_secrets.py"
+    exit_code: 0
+    log_path: "logs/158/test_install_cloud_secrets.log"
+  test_skill_cloud_secrets_gatilhos:
+    id: test_skill_cloud_secrets_gatilhos
+    command: "python -m pytest -q -p no:cacheprovider tests/data_engineering/test_kb_oci_api_key_rotation.py::test_skill_cloud_secrets_gatilhos"
+    test_paths:
+      - "tests/data_engineering/test_kb_oci_api_key_rotation.py::test_skill_cloud_secrets_gatilhos"
+    exit_code: 0
+    log_path: "logs/158/test_skill_cloud_secrets_gatilhos.log"

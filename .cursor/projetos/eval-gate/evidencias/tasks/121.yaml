@@ -1,0 +1,30 @@
+task_id: "121"
+criteria:
+  fail-matching-surface-divergence:
+    id: fail-matching-surface-divergence
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_refactor.py::test_refactor_expected_fail_matching_surface_is_divergence"
+    test_paths:
+      - "tests/eval_gate/test_golden_refactor.py::test_refactor_expected_fail_matching_surface_is_divergence"
+    exit_code: 0
+    log_path: "logs/121/fail-matching-surface-divergence.log"
+  pass-matches-surface:
+    id: pass-matches-surface
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_refactor.py::test_refactor_pass_matches_declared_surface"
+    test_paths:
+      - "tests/eval_gate/test_golden_refactor.py::test_refactor_pass_matches_declared_surface"
+    exit_code: 0
+    log_path: "logs/121/pass-matches-surface.log"
+  single-tree:
+    id: single-tree
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_refactor.py::test_refactor_case_is_single_tree"
+    test_paths:
+      - "tests/eval_gate/test_golden_refactor.py::test_refactor_case_is_single_tree"
+    exit_code: 0
+    log_path: "logs/121/single-tree.log"
+  three-cases-polarities:
+    id: three-cases-polarities
+    command: "python3 -m pytest -q tests/eval_gate/test_golden_refactor.py::test_refactor_has_three_cases_and_both_polarities"
+    test_paths:
+      - "tests/eval_gate/test_golden_refactor.py::test_refactor_has_three_cases_and_both_polarities"
+    exit_code: 0
+    log_path: "logs/121/three-cases-polarities.log"

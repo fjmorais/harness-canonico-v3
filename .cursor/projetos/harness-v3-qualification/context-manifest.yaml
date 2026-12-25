@@ -1,0 +1,23 @@
+phase: 3
+slug: harness-v3-qualification
+kb:
+  - .claude/kb/testing/index.md
+skills:
+  - .claude/skills/gen-tests/SKILL.md
+tools:
+  - Read
+  - Write
+  - Edit
+  - Bash
+  - TodoWrite
+  - Task
+  - read_file
+  - list_dir
+  - grep
+  - write
+  - search_replace
+  - run_terminal_command
+  - ask_user_question
+  - todo_write
+sources:
+  - python -m config.memory_gate prefetch --slug {slug}

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Como comparar o que cada lado instala no disco e como usar no dia a dia; trio com instaladores separados e força conjunta.">
+<title>Guia de Leitura · Sessão 5 de 6 · Comparador</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* shared.css */
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* guia.css */
+/* Tokens, film-grain e reduced-motion base: styles/shared.css (inlined antes). Não redeclare cores aqui. */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTCAMP DARK FACTORY — READING GUIDE DESIGN SYSTEM
+   tokens → atmosphere → hero → toc → sections → components → responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+::selection{background:var(--purple);color:var(--code-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* ── atmosphere ── */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));z-index:1000;box-shadow:0 0 14px rgba(74,158,255,.55)}
+.atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.18}
+.o1{width:48vw;height:48vw;background:var(--purple);left:-18vw;top:-15vw}
+.o2{width:42vw;height:42vw;background:var(--accent);right:-18vw;top:20vh;opacity:.12}
+.o3{width:36vw;height:36vw;background:var(--gold);left:35vw;bottom:-26vw;opacity:.07}
+.grid{
+ position:absolute;left:50%;bottom:-18%;width:150%;height:55%;
+ transform:translateX(-50%) perspective(1100px) rotateX(65deg);transform-origin:50% 0%;
+ background-image:linear-gradient(rgba(120,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.06) 1px,transparent 1px);
+ background-size:58px 58px;
+ -webkit-mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+ mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+}
+
+/* ── hero ── */
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hero{padding:90px 0 52px;min-height:78vh;display:flex;align-items:center}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+ font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+ background:var(--purple);padding:6px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(167,139,250,.25)
+}
+.tag::before{content:"◆";opacity:.7}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--purple);margin:24px 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(44px,5.8vw,78px);line-height:.94;letter-spacing:-1.5px}
+h1 span{color:var(--purple)}
+.lede{font-family:var(--editorial);font-size:clamp(20px,2.1vw,27px);line-height:1.45;color:var(--dim);max-width:56ch;margin-top:26px}
+.lede strong{color:var(--text);font-weight:600}
+.quote{margin-top:34px;padding-left:24px;border-left:2px solid var(--purple)}
+.quote > b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,48px);font-weight:400;line-height:1.06}
+.quote span{font-family:var(--editorial);font-style:italic;color:var(--dim);font-size:clamp(16px,1.5vw,19px);line-height:1.5;display:block;margin-top:12px}
+.quote span b{font-family:inherit;font-size:inherit;font-style:inherit;font-weight:600;color:var(--prose)}
+.hero-card,.card,.panel{
+ border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%),var(--surface);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 28px 70px -42px #000;
+}
+.hero-card{padding:28px}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.hero-card .n{font-family:var(--numeric);font-size:38px;font-weight:700;color:var(--cyan);margin-top:4px}
+.hero-card p{font-family:var(--editorial);color:var(--dim);margin:4px 0 0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.meta .m{border-left:1px solid var(--rule);padding-left:12px}
+.meta .m:first-child{border-left:0;padding-left:0}
+.meta .mk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute)}
+.meta .mv{font-family:var(--editorial);font-size:14px;color:var(--text);margin-top:4px}
+
+/* ── camadas map (master class — após hero, antes do sumário) ── */
+.camadas-map{
+ padding:8px 0 44px;margin-bottom:4px;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(180deg,rgba(167,139,250,.04),transparent 42%);
+}
+.camadas-map-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.camadas-map-kicker{
+ font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:0 0 8px
+}
+.camadas-map h2{font-size:clamp(28px,3.2vw,42px);line-height:1.05;margin:0 0 10px}
+.camadas-map-tagline{
+ font-family:var(--editorial);font-size:17px;line-height:1.5;color:var(--dim);margin:0 0 18px;max-width:48ch
+}
+.camadas-map-tagline strong{color:var(--text);font-weight:600}
+.orbit-figure{margin:0}
+.orbit-figure svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.orbit-figure--motion.orbit-figure--live .orbit-sun{
+ animation:orbit-sun-pulse 4.2s ease-in-out infinite
+}
+.orbit-figure--motion.orbit-figure--live .orbit-ring--active{
+ animation:orbit-ring-glow 3.6s ease-in-out infinite
+}
+@keyframes orbit-sun-pulse{
+ 0%,100%{filter:drop-shadow(0 0 16px rgba(251,191,36,.45))}
+ 50%{filter:drop-shadow(0 0 22px rgba(251,191,36,.72))}
+}
+@keyframes orbit-ring-glow{
+ 0%,100%{opacity:.88}
+ 50%{opacity:1}
+}
+.orbit-sun{fill:var(--gold);filter:drop-shadow(0 0 16px rgba(251,191,36,.5))}
+.orbit-sun-label{font-family:var(--mono);font-size:10px;fill:var(--text);font-weight:700}
+.orbit-ring{fill:none}
+.orbit-ring--active{filter:drop-shadow(0 0 6px rgba(167,139,250,.35))}
+.orbit-node{opacity:.7}
+.orbit-node--active{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.orbit-node-label{font-family:var(--mono);font-size:10px;font-weight:700;opacity:.85}
+.orbit-active-label{font-family:var(--mono);font-size:12px;font-weight:800;fill:var(--text)}
+.orbit-figure figcaption{
+ font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:12px;line-height:1.45
+}
+.orbit-figure figcaption strong{color:var(--purple)}
+.camadas-legend{
+ list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px
+}
+.camada-leg a{
+ display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+ padding:10px 12px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:inherit;
+ transition:border-color .15s,background .15s
+}
+.camada-leg a:hover{border-color:var(--border);background:var(--surface2)}
+.camada-leg .cl-n{
+ grid-row:1/span 2;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--lc);align-self:center
+}
+.camada-leg .cl-t{font-family:var(--display);font-size:17px;line-height:1.1;color:var(--text)}
+.camada-leg .cl-d{
+ grid-column:2;font-family:var(--editorial);font-size:13px;line-height:1.35;color:var(--mute)
+}
+.camada-leg--active a{
+ border-color:color-mix(in srgb,var(--lc) 55%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,transparent),transparent 70%);
+ box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 40%,transparent)
+}
+.camada-leg--active .cl-t{color:var(--text)}
+
+/* ── toc ── */
+nav.toc{
+ position:sticky;top:14px;z-index:20;margin:0 auto 44px;width:min(1180px,calc(100% - 40px));
+ background:rgba(17,17,20,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;
+ padding:10px;display:flex;gap:7px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)
+}
+nav.toc a{white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--surface3);color:var(--text)}
+
+/* ── sections ── */
+section{scroll-margin-top:80px;padding:54px 0}
+.section-head{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.num{font-family:var(--display);font-size:112px;line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.38)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.8px;margin-top:6px}
+.intro{font-family:var(--editorial);font-size:19px;line-height:1.55;color:var(--dim);max-width:72ch;margin-top:12px}
+.intro strong{color:var(--text);font-weight:600}
+.prose{font-family:var(--editorial);font-size:18px;color:var(--prose);line-height:1.72;max-width:78ch}
+.prose p{margin:0 0 18px}
+.prose strong{color:var(--text);font-weight:600}
+.prose code,.code{
+ font-family:var(--mono);font-size:.84em;color:var(--code-text);background:var(--code);border:1px solid var(--border);padding:2px 6px;border-radius:5px
+}
+
+/* ── components ── */
+.callout{
+ margin:26px 0;border:1px solid color-mix(in srgb,var(--c,var(--purple)) 58%,transparent);border-radius:14px;
+ padding:19px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--purple)) 12%,transparent),rgba(255,255,255,.015))
+}
+.callout .ck{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));margin-bottom:6px}
+.callout .cv{font-family:var(--editorial);font-size:18px;line-height:1.5;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;padding:22px;overflow:hidden}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:var(--c,var(--purple));box-shadow:0 0 18px var(--c,var(--purple))}
+.card .label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));font-weight:800}
+.card h3{font-size:28px;line-height:1.04;margin-top:10px}
+.card p,.card li{font-family:var(--editorial);font-size:15.5px;line-height:1.48;color:var(--dim)}
+.card strong{color:var(--text);font-weight:600}
+.card ul{padding-left:18px;margin:12px 0 0}
+.flow{display:grid;grid-template-columns:repeat(var(--steps,5),1fr);gap:7px;margin:24px 0}
+.pass{padding:14px 10px;border:1px solid var(--border);border-top:2px solid var(--pc,var(--gold));border-radius:10px;background:var(--surface);min-height:125px}
+.pass .pn{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--pc,var(--gold))}
+.pass .pt{font-family:var(--display);font-size:18px;line-height:1;margin-top:8px}
+.pass .pd{font-family:var(--editorial);font-size:11.5px;line-height:1.35;color:var(--dim);margin-top:7px}
+.pass.hot{box-shadow:0 0 28px -16px var(--pc,var(--gold));border-color:color-mix(in srgb,var(--pc,var(--gold)) 55%,transparent)}
+.timeline{border-left:2px solid rgba(167,139,250,.35);padding-left:20px;margin:24px 0}
+.ti{position:relative;padding:0 0 21px 4px}
+.ti::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--purple));box-shadow:0 0 14px var(--tc,var(--purple))}
+.ti .time{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--tc,var(--purple));font-weight:800}
+.ti .title{font-family:var(--display);font-size:24px;line-height:1.1;margin-top:4px}
+.ti .desc{font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:4px}
+.matrix{width:100%;border-collapse:collapse;margin:22px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:13px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute);background:rgba(255,255,255,.025)}
+.matrix td{font-family:var(--editorial);font-size:14.5px;color:var(--dim)}
+.matrix td:first-child{color:var(--text);font-weight:600}
+.rail{display:grid;gap:9px;margin:20px 0}
+.rr{display:grid;grid-template-columns:70px 160px 1fr;gap:15px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rr .rnum{font-family:var(--display);font-size:28px;color:var(--gold)}
+.rr .rname{font-family:var(--display);font-size:22px}
+.rr .rdesc{font-family:var(--editorial);color:var(--dim)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.check-reveal{grid-template-columns:1fr;gap:12px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface)}
+.box{width:24px;height:24px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-family:var(--mono);font-size:12px}
+.chk div:last-child{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.4}
+.chk strong{color:var(--text);font-weight:600}
+details.chk-reveal{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+details.chk-reveal summary{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px 16px;cursor:pointer;list-style:none}
+details.chk-reveal summary::-webkit-details-marker{display:none}
+.chk-toggle{width:28px;height:28px;border:1px solid var(--purple);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:18px;font-weight:700;line-height:1;color:var(--purple);transition:transform .2s ease,background .2s ease}
+details.chk-reveal[open] .chk-toggle{transform:rotate(45deg);background:rgba(167,139,250,.12)}
+.chk-q{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.45}
+.chk-q strong{color:var(--text);font-weight:600}
+.chk-a{padding:0 16px 16px 60px;font-family:var(--editorial);font-size:15px;line-height:1.5;color:var(--dim);border-top:1px solid var(--rule)}
+.chk-a strong{color:var(--text)}
+
+/* ── footer ── */
+.footer{padding:52px 0 80px;border-top:1px solid var(--rule);margin-top:40px}
+.footer .big{font-family:var(--display);font-size:52px;line-height:1;color:var(--text)}
+.footer p{font-family:var(--editorial);color:var(--dim);max-width:70ch}
+.sources{font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--mute);margin-top:24px}
+.sources a,.prose a,.matrix a,.card a{color:var(--cyan)}
+.panel{padding:24px;margin-top:24px}
+.imagine{margin:0 0 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+ border:1px dashed color-mix(in srgb,var(--c,var(--gold)) 50%,transparent);border-radius:16px;padding:18px 20px;
+ background:color-mix(in srgb,var(--c,var(--gold)) 6%,transparent)}
+.imagine .ic{font-family:var(--display);font-size:40px;line-height:.8;color:var(--c,var(--gold))}
+.imagine .il{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:6px}
+.imagine p{margin:0;font-family:var(--editorial);font-size:18.5px;line-height:1.55;color:var(--text);font-style:italic}
+.takeaway{margin-top:28px;padding:16px 20px;border-left:3px solid var(--c,var(--green));background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.takeaway .tl{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--green))}
+.takeaway .tv{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.how div{border-top:2px solid var(--hc,var(--gold));padding-top:8px;font-family:var(--editorial);font-size:14px;color:var(--dim)}
+.how b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--hc,var(--gold))}
+.snip-head{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:22px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.snip-head .snip-lang{font-weight:600;color:var(--cyan);text-transform:none;letter-spacing:.5px}
+pre.snip{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto;margin:0 0 20px;white-space:pre}
+.snip-head+pre.snip{border-top-left-radius:0;border-top-right-radius:0;margin-top:0;border-top-color:transparent}
+figure.fig{margin:28px 0 24px}
+figure.fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:14px;background:var(--code);box-shadow:0 24px 60px -40px #000}
+figure.fig .fig-cap{margin-top:10px;font-family:var(--editorial);font-size:14px;line-height:1.45;color:var(--dim)}
+figure.fig .fig-cap a{color:var(--cyan)}
+figure.fig-embed{margin:28px 0 24px}
+iframe.fig-live{display:block;width:100%;min-height:min(720px,85vh);border:0;border-radius:14px;background:#0f1419;box-shadow:0 24px 60px -40px #000}
+details.beat{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+details.beat summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.beat summary::-webkit-details-marker{display:none}
+details.beat .bn{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold)}
+details.beat .bt{font-family:var(--display);font-size:22px}
+details.beat .why,details.beat .proof,details.beat .fail{margin:0;padding:0 16px 12px;font-family:var(--editorial);color:var(--dim)}
+details.beat pre.cmd{margin:0 16px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre-wrap}
+
+/* ── responsive / print / motion ── */
+@media(max-width:920px){
+ .camadas-map-grid{grid-template-columns:1fr}
+ .hero-grid,.two,.three,.four,.how,.section-head,.check,.imagine{grid-template-columns:1fr}
+ .num{font-size:70px}.flow{grid-template-columns:repeat(3,1fr)}
+ .rr{grid-template-columns:50px 1fr}.rr .rdesc{grid-column:2}
+ .meta{grid-template-columns:1fr}.meta .m{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(max-width:600px){
+ .shell,nav.toc{width:min(100% - 24px,1180px)}
+ .hero{padding-top:60px}.hero-grid{gap:30px}h1{font-size:42px;line-height:1}
+ .flow{grid-template-columns:1fr 1fr}.prose{font-size:17px}
+}
+@media print{
+ .atmo,.progress,nav.toc{display:none!important}
+ body{background:#fff;color:#111}.hero,.card,.panel,.chk,.pass{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .orbit-figure--motion.orbit-figure--live .orbit-sun,
+ .orbit-figure--motion.orbit-figure--live .orbit-ring--active{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="atmo" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="tag">Guia de leitura · Sessão 5</span>
+      <div class="eyebrow">Instala · usa · compara</div>
+      <h1>Dois kits, uma pergunta por linha.<br><span>O que vai para o repo e quem manda no terminal.</span></h1>
+      <p class="lede"><strong>Harness v2</strong> = um <code>/install-harness</code> no <strong>app filho</strong> (método SDD + gates). <strong>Converge + Seamwise + Task-Spec</strong> = <strong>três instaladores</strong> no <strong>repo produto</strong>, força <strong>só juntos</strong> — Converge coordena bins que não embute. Compare coluna a coluna: <strong>o que copia</strong> · <strong>como usa</strong>.</p>
+      <div class="quote">
+        <b>“Instalador separado não é fraqueza; autoridade duplicada seria.”</b>
+        <span>Comece pela sessão 02 (instala e usa); use 01 e 03–04 para papéis; 07 para paths no disco.</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="k">tempo de leitura estimado</div>
+      <div class="n" id="readtime">≈ 10 min</div>
+      <p>Leitura contínua, pensada para revisão depois da aula.</p>
+      <div class="meta">
+        <div class="m"><div class="mk">Papel</div><div class="mv">Comparador</div></div>
+        <div class="m"><div class="mk">Lentes</div><div class="mv">instaladores, uso conjunto, fronteiras</div></div>
+        <div class="m"><div class="mk">Limite</div><div class="mv">Leitura conceitual. Versões pinadas (Task-Spec 3.8 vs candidato 3.10) na sessão 05.</div></div>
+      </div>
+      <div class="how">
+        <div style="--hc:var(--accent)"><b>Instala e usa</b>Sessão 02 — tabela harness vs trio.</div>
+        <div style="--hc:var(--purple)"><b>Papéis</b>Sessões 01 e 03–04 — verbos e autoridade.</div>
+        <div style="--hc:var(--gold)"><b>Paths</b>Sessão 07 — quatro árvores no disco.</div>
+        <div style="--hc:var(--green)"><b>Fecho</b>Sessão 08 — checagem.</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sumário">
+  <a href="#fabrica">01 · A fábrica</a>
+  <a href="#install-uso">02 · Instala e usa</a>
+  <a href="#ordem">03 · Como cada um ordena</a>
+  <a href="#autoridade">04 · Autoridade</a>
+  <a href="#versoes">05 · Versões pinadas</a>
+  <a href="#aprofundamento">06 · Aprofundamento</a>
+  <a href="#disco">07 · No disco · quatro árvores</a>
+  <a href="#revisao">08 · Revisão</a>
+</nav>
+
+<main>
+
+<section id="fabrica">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">O mapa geral</div>
+      <h2>Quatro peças ocupam andares diferentes.</h2>
+      <p class="intro">A comparação começa perguntando “qual problema esta peça resolve?”.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma fábrica tem escola de treinamento, escritório de planejamento, setor de ordens de serviço e sala de controle. Todos trabalham para a mesma entrega, mas trocar as placas das portas não torna as funções iguais.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O harness canônico é a escola e o kit do método. Ele propaga agents, skills, regras, conhecimento e gates para projetos filhos.</p>
+    <p>Seamwise é o escritório de decomposição. Ele encontra costuras, responsáveis e dependências, produzindo um plano revisado.</p>
+    <p>Task-Spec é a ordem de serviço: define escopo, prova, orçamento, autorização e aceite. Converge é a sala de controle que faz as etapas e os motores entrarem na sequência correta.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> As quatro peças usam contratos versionados, intervenção humana e alguma forma de falha fechada. Também usam skills para orientar o chat.</p>
+    <p>Mas a semelhança não apaga o papel. O canônico não emite TaskPlan; Seamwise não sela; Task-Spec não coordena Seamwise; Converge não propaga todo o método do canônico.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv"><strong>Compare pelo verbo principal: propagar, decompor, contratar e coordenar.</strong></div></div>
+</div>
+</section>
+
+<section id="install-uso">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">Como comparar de verdade</div>
+      <h2>Três portas no trio · uma porta no harness.</h2>
+      <p class="intro">Mesma pergunta nas <strong>duas colunas</strong>: o que <strong>grava no disco</strong> e o que <strong>roda no terminal</strong> no dia a dia. O trio só brilha <strong>em conjunto</strong> — o <code>install.sh</code> do Converge <strong>não</strong> vende Seamwise nem Task-Spec.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Três fornecedores deixam peças na doca; a montadora liga esteira, revisão e expedição. A <strong>escola</strong> (harness canônico) fica em outro endereço: ela equipa <strong>obras diferentes</strong>, não substitui a linha Converge.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Comparar</b> não é escolher “o melhor instalador”. É alinhar <b>destino do repo</b> (produto vs filho), <b>artefatos no disco</b> e <b>comandos no terminal</b>. O trio exige <b>três installs + pins</b>; o harness exige <b>um Install Plan</b> — papéis de Converge/Seamwise/Task-Spec <b>não</b> são substituídos por copiar só o canônico.</p>
+  </div>
+  <div class="callout" style="--c:var(--accent)"><div class="ck">Força conjunta (trio)</div><div class="cv">Ordem típica no README: <strong>Task-Spec 3.8</strong> → <strong>Seamwise 0.2</strong> → <strong>Converge 0.2</strong> no repo <strong>produto</strong>. Runtime: <code>export CVG_TASKSPEC_BIN</code> · <code>CVG_SEAMWISE_BIN</code> · <code>cvg compose</code> / <code>cvg tasks</code> — <strong>coordenação</strong>, não monólito.</div></div>
+  <div class="flow" style="--steps:4">
+    <div class="pass hot" style="--pc:var(--gold)"><div class="pn">1</div><div class="pt">Task-Spec</div><div class="pd">Install <code>task-spec/install.sh</code> · uso: validate, stamp, loop, accept</div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">2</div><div class="pt">Seamwise</div><div class="pd">Install uv tool v0.2 · uso: map, review, compile (também via <code>cvg compose</code>)</div></div>
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">3</div><div class="pt">Converge</div><div class="pd">Install <code>converge/install.sh --target repo</code> · uso: <code>cvg init</code>, descida, compose</div></div>
+    <div class="pass" style="--pc:var(--green)"><div class="pn">4</div><div class="pt">Juntos</div><div class="pd">Mesmo repo produto + <code>CVG_*_BIN</code> — chat redige, <code>cvg</code> sequencia</div></div>
+  </div>
+  <div class="flow" style="--steps:3">
+    <div class="pass hot" style="--pc:var(--purple)"><div class="pn">H1</div><div class="pt">Canônico</div><div class="pd">Repo framework (não é o app) — agents e kernels Python</div></div>
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">H2</div><div class="pt">Install filho</div><div class="pd"><code>./install-harness meu-app</code> → <code>.claude/</code> + <code>.cursor/</code> + <code>.harness/*</code></div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">H3</div><div class="pt">Uso filho</div><div class="pd"><code>harness-*</code>, <code>/to-tasks</code> · terminal <code>context_builder</code>, evidence, <code>/validar</code></div></div>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Pergunta</th><th>Trio (repo produto)</th><th>Harness v2 (repo filho)</th></tr></thead>
+    <tbody>
+      <tr><td>Quantos instaladores</td><td>3 motores + Converge (skills/CLI)</td><td>1 <code>/install-harness</code> (foundation + stack)</td></tr>
+      <tr><td>O que grava no repo</td><td><code>.grok/.claude/.agents/skills</code> · <code>.cvg/</code> · <code>cvg/</code> workspace</td><td><code>.cursor/agents</code> · <code>tasks/{slug}/</code> · seeds <code>.harness/</code></td></tr>
+      <tr><td>Quem conduz</td><td><code>cvg next</code> · <code>cvg lane</code> · gates <code>CHECK_*</code></td><td>SDD por fase · <code>context_builder render/write</code></td></tr>
+      <tr><td>Decomposição</td><td>Seamwise (CLI ou <code>cvg compose</code>)</td><td><code>/to-tasks</code> · skill to-tasks (sem TaskPlan nativo hoje)</td></tr>
+      <tr><td>Autoriza build</td><td><code>taskspec gate --stamp</code></td><td>evidence-gate + revisor + critérios na task</td></tr>
+      <tr><td>Quando escolher</td><td>Bootcamp · antifraude com <code>cvg</code> (guias 01–03)</td><td>Método harness em qualquer app (guia 04)</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <article class="card" style="--c:var(--accent)"><div class="label">Trio · regra de ouro</div><h3>Pins</h3><ul><li>Bins absolutos no shell</li><li>Converge <strong>não</strong> copia motores</li><li><code>dispatch_authorized: false</code> até stamp</li></ul></article>
+    <article class="card" style="--c:var(--purple)"><div class="label">Harness · regra de ouro</div><h3>Destino</h3><ul><li>Sempre <strong>app/pipeline</strong>, nunca repos trio</li><li>Um Install Plan</li><li>Guia 07 evolui descida <strong>nativa</strong> (conceito, não merge de código)</li></ul></article>
+  </div>
+  <div class="snip-head">Resumo · install trio no repo produto <span class="snip-lang">bash</span></div>
+  <pre class="snip">bash task-spec/install.sh --global --copy
+uv tool install &quot;git+https://github.com/luanmorenommaciel/seamwise.git@v0.2.0&quot;
+export CVG_TASKSPEC_BIN=&quot;$(command -v taskspec)&quot;
+export CVG_SEAMWISE_BIN=&quot;$(command -v seamwise)&quot;
+bash converge/install.sh --target /abs/meu-produto --copy
+cd /abs/meu-produto &amp;&amp; cvg init &amp;&amp; cvg setup</pre>
+  <div class="snip-head">Resumo · install harness no filho <span class="snip-lang">bash</span></div>
+  <pre class="snip">/path/to/agent-harness-canonico-v2/install-harness /path/to/meu-app</pre>
+  <div class="callout" style="--c:var(--gold)"><div class="ck">Pergunta certa</div><div class="cv">Não “qual instalador único?” — sim: “preciso da <strong>linha Converge</strong> no produto ou do <strong>kit harness</strong> no meu app?” (ou roadmap 07 para aproximar conceitos).</div></div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> <b>Antifraude:</b> trio nos HTML <b>01–03</b> (<code>cvg</code> · compose · stamp). <b>Harness</b> no <b>04</b> sessão 07 (<code>/to-tasks</code> · evidence). Mesma narrativa, <b>kits diferentes</b> — não misture condutores no mesmo sprint sem regra.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv"><strong>Três installs pinados = linha; um install-harness = método no filho.</strong></div></div>
+</div>
+</section>
+
+<section id="ordem">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Próximo passo</div>
+      <h2>Todos falam de ordem, mas com forças diferentes.</h2>
+      <p class="intro">A diferença aparece quando alguém tenta pular.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma escola entrega um cronograma; uma linha industrial usa sensores que travam a esteira. Ambos indicam sequência, mas apenas um impede fisicamente a próxima estação.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Converge deriva o próximo pass das evidências e oferece uma porta <code>PRE=OK</code> ou <code>MISSING</code>. Seamwise deriva o próximo estágio de um snapshot e impede compile sem revisão válida.</p>
+    <p>Task-Spec separa revisão, materialização, selo e execução. O mesh só entra depois do selo. O harness canônico exige handoff anterior quando o context-builder renderiza a fase.</p>
+    <p>O limite do canônico é importante: se ninguém chama o render, o hook de tools não fica armado. Boa parte da ordem também vive nas instruções dos agents.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Fluxo-events mostra o que aconteceu, mas não bloqueia. Evidence-gate prova critérios de uma task, mas não conduz brainstorm, define e design.</p>
+    <p>No trio, “qual é o próximo comando?” aparece mais diretamente como saída de máquina. No canônico, “qual é a próxima fase?” combina instrução, handoff e uso correto do render.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv"><strong>Documentar a sequência orienta; derivar a sequência de evidência também bloqueia atalhos.</strong></div></div>
+</div>
+</section>
+
+<section id="autoridade">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Quem pode dizer sim?</div>
+      <h2>A fronteira decisiva não é capacidade; é autoridade.</h2>
+      <p class="intro">Ferramentas podem compreender o mesmo objeto sem possuir a mesma decisão.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Médico, laboratório e plano de saúde leem o mesmo exame. Um produz o resultado, outro interpreta e outro autoriza cobertura. Conhecer o documento não transfere automaticamente a decisão.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Seamwise reivindica autoridade sobre costuras, swimlanes, pernas, revisão e linhagem. Task-Spec reivindica validação, materialização, selo, eval e aceite.</p>
+    <p>Converge reivindica sequência, bind e settlement. O harness reivindica instalação do método, fases SDD, prova por task e freios de shell.</p>
+    <p>Essa tabela evita um erro sedutor: usar um recibo de planejamento como autorização de execução, ou uma telemetria como prova de aceite.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> O Converge grava <code>dispatch_authorized: false</code> após compor. O Seamwise anuncia <code>materializes_tasks: false</code>. O Task-Spec mantém a folha sem selo até um gate explícito.</p>
+    <p>As negativas são parte do desenho. Elas dizem com clareza o que cada peça não pode decidir.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv"><strong>Uma arquitetura confiável publica tanto seus poderes quanto suas recusas.</strong></div></div>
+</div>
+</section>
+
+<section id="versoes">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">Não misture fotografias</div>
+      <h2>Task-Spec 3.8 (Converge) ≠ candidato 3.10 (clone local).</h2>
+      <p class="intro">Install/uso do trio está na <strong>sessão 02</strong>. Aqui só o alerta de <strong>versão</strong> — pins diferentes = contratos diferentes.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Duas plantas do mesmo prédio, anos diferentes. Sobrepor corredores inventa rotas que nunca existiram juntas.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Converge <b>0.2.0</b> exige Task-Spec <b>3.8.x</b> no install. Clone estudado <b>3.10.0</b> traz decomposição nativa — <b>não</b> substitua 3.8 na comparação com Converge sem ADR.</p>
+    <p>Seamwise <b>0.2.0</b> permanece motor de compose/decompose na linha pinada. Converge continua recusando <b>autoridade dupla</b> (motores embutidos).</p>
+  </div>
+  <div class="callout" style="--c:var(--accent)"><div class="ck">Voltar ao install</div><div class="cv">Tabela <strong>Instala e usa</strong> · sessão <strong>02</strong> · ordem Task-Spec → Seamwise → Converge.</div></div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Comparar “instalador único” só faz sentido <b>dentro</b> de cada kit: harness = um Install Plan; trio = três portas + coordenador.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv"><strong>Versão pinada faz parte da comparação — não troque 3.8 por 3.10 por conveniência.</strong></div></div>
+</div>
+</section>
+
+<section id="aprofundamento">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">06</div>
+    <div>
+      <div class="kicker" style="color:var(--silver)">Leitura lenta</div>
+      <h2>Tabela mental para conversas difíceis.</h2>
+      <p class="intro">Use estas linhas quando alguém pedir “só unificar tudo num pacote”.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--silver)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Quatro especialistas entram numa reunião. Cada um traz um tipo de evidência: currículo, planta, ordem de serviço, cronograma integrado. Unificar os papéis numa pessoa só parece mais rápido — até o primeiro erro caro.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Na reunião difícil, <b>uma pergunta por linha</b> — <b>um dono</b> por resposta. A tabela abaixo substitui o parágrafo corrido; os cards <b>Na planta</b> fecham com flags reais do sketch.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Pergunta</th><th>Dono</th><th>Resposta curta</th></tr></thead>
+    <tbody>
+      <tr><td>Quem decompõe?</td><td>Seamwise (opt-in 3.10*)</td><td>map · plan · review · compile — *versão sessão 05</td></tr>
+      <tr><td>Quem autoriza execução?</td><td>Task-Spec</td><td>stamp · selo HMAC na folha</td></tr>
+      <tr><td>Quem sequencia motores?</td><td>Converge</td><td><code>cvg next</code> · passes · compose</td></tr>
+      <tr><td>Quem propaga método?</td><td>Harness canônico</td><td><code>/install-harness</code> no filho</td></tr>
+      <tr><td>Prova task no filho harness?</td><td>evidence-gate + <code>/validar</code></td><td>manifesto + testes por critério</td></tr>
+      <tr><td>Aceite no Task-Spec?</td><td>AcceptanceRecord</td><td>supervisor — <strong>objeto ≠</strong> evidence-gate</td></tr>
+      <tr><td>O que mostra fluxo?</td><td>fluxo-events · Cockpit</td><td>telemetria — <strong>não</strong> aceite</td></tr>
+      <tr><td>O que bloqueia shell?</td><td>agent-policies</td><td>deny/ask — <strong>não</strong> fase SDD</td></tr>
+    </tbody>
+  </table>
+  <div class="callout" style="--c:var(--silver)"><div class="ck">Observar · bloquear · aceitar</div><div class="cv">Três verbos, três kernels no harness; no trio, <strong>prova</strong> e <strong>selo</strong> também não se misturam. Mesma palavra “prova” no café ≠ mesmo recibo no disco.</div></div>
+  <div class="two">
+    <article class="card" style="--c:var(--purple)"><div class="label">Pergunta A</div><h3>Instalador harness</h3><ul><li>Distribuir método no filho</li><li>Install Plan · stack_map · seeds KEEP</li></ul></article>
+    <article class="card" style="--c:var(--accent)"><div class="label">Pergunta B</div><h3>Instaladores trio</h3><ul><li>Pin de motor no produto</li><li>Task-Spec · Seamwise · Converge — <strong>perguntas diferentes</strong></li></ul></article>
+  </div>
+  <div class="callout" style="--c:var(--accent)"><div class="ck">Versões</div><div class="cv"><strong>3.8.0</strong> (Converge pinado) vs candidato <strong>3.10</strong> — duas fotografias. Detalhe na sessão <strong>05</strong>; não planeje como se 3.10 já fosse a linha Converge.</div></div>
+  <div class="four">
+    <article class="card" style="--c:var(--gold)"><div class="label">Na planta</div><h3><code>dispatch_authorized: false</code></h3><p>Compose admite: folhas existem, despacho ainda não</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Na planta</div><h3><code>materializes_tasks: false</code></h3><p>Seamwise recusa compile disfarçado de dispatch</p></article>
+    <article class="card" style="--c:var(--purple)"><div class="label">Na planta</div><h3>Canônico sem TaskPlan/HMAC</h3><p>Outro produto e objetivo — não “falta feature”</p></article>
+    <article class="card" style="--c:var(--silver)"><div class="label">Escopo</div><h3>Só estudo</h3><p>Entender relações — não mandar implementar kernel amanhã</p></article>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Pediu “unificar tudo num pacote”? Volte à sessão <b>02</b> (install/uso) + tabela acima. Unificar <b>autoridade</b> no código (guia 07 roadmap) ≠ colar os três repos num <code>install.sh</code> único.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--silver)"><div class="tl">Leve daqui</div><div class="tv"><strong>Comparação boa alinha pergunta, autoridade e evidência — na mesma linha.</strong></div></div>
+</div>
+</section>
+
+<section id="disco">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">07</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Pergunta → path</div>
+      <h2>Onde cada resposta mora no repositório certo.</h2>
+      <p class="intro">Use esta tabela quando a conversa misturar <strong>motores</strong> (trio) com <strong>método</strong> (canônico + filho). Paths relativos à raiz de <strong>cada</strong> clone.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Quatro pastas de arquivo, cada uma com etiqueta de cor. A pergunta certa abre a gaveta certa — não misture selo Task-Spec com evidence-gate do filho.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Uma linha, um dono de path.</b> “Próximo passo” no Converge ≠ <code>context_builder render</code> no filho — objetivos parecidos, árvores diferentes. “Prova” no Task-Spec (accept) ≠ evidence-gate (critério de task SDD).</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Pergunta</th><th>Converge</th><th>Seamwise</th><th>Task-Spec</th><th>Canônico / filho</th></tr></thead>
+    <tbody>
+      <tr><td>Quem sequencia motores?</td><td><code>bin/cvg</code>, <code>skills/evidence-to-next-pass/</code></td><td>—</td><td>—</td><td><code>fluxo-events</code> + agents (observação); roadmap <code>descent_gate</code></td></tr>
+      <tr><td>Quem decompõe?</td><td>compose chama motor</td><td><code>skills/</code>, CLI compile</td><td><code>docs/guides/toolkit/decomposition.md</code> (3.10)</td><td><code>/to-tasks</code>, skill <code>to-tasks</code> no filho</td></tr>
+      <tr><td>Quem autoriza execução?</td><td>barreira pass 4 · compose</td><td>— (sem dispatch)</td><td><code>taskspec gate --stamp</code></td><td>roadmap <code>authorization_gate</code>; hoje critérios na task</td></tr>
+      <tr><td>Quem prova entrega?</td><td>settlement tier-2 (FULL)</td><td>digest / status</td><td>accept + supervisor</td><td><code>evidence_gate</code>, <code>/validar</code>, revisor</td></tr>
+      <tr><td>Quem propaga método?</td><td>—</td><td>—</td><td>—</td><td><code>install-harness</code>, <code>stack_map.json</code> → <code>.claude/</code> no filho</td></tr>
+      <tr><td>Quem freia shell?</td><td>—</td><td>—</td><td>—</td><td><code>config/agent_policies/</code> + hooks</td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p><strong>Na planta.</strong> <b>Fio único:</b> <code>iniciativa-antifraude-tempo-real</code> — sessão <b>1</b> (passes Converge + compose), <b>2</b> (TaskPlan SL-ING…SL-AUD), <b>3</b> (folha <code>T-DAPI-003</code>). Compare a mesma pergunta “quem autoriza API?”: Converge só materializa; Task-Spec carimba; harness filho (sessão 4) usaria evidence + roadmap authorization_gate.</p>
+    <p>Detalhe por peça: guias <b>01–03</b> (estudo de caso + Na planta) e <b>04</b> (kernels + SDD sim). Master class <a href="../../harness-master-class/html/01-orquestracao.html">01-orquestracao</a> para fase a fase só no harness.</p>
+  </div>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">Grok na matriz</div><div class="cv"><strong>Grok Build</strong> = host chat do <strong>trio</strong> (<code>.grok/skills/</code>). <strong>Cursor + install-harness</strong> = coluna <strong>harness</strong> — sem <code>.grok/</code> automático. Detalhe: guia <strong>04</strong> sessão 07.</div></div>
+  <div class="two">
+    <article class="card" style="--c:var(--accent)"><div class="label">Coluna trio</div><h3>Grok Build + repo produto</h3><ul><li>Chat + <code>.grok/skills/</code></li><li>Terminal <code>cvg</code> · compose · stamp · loop</li></ul></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Coluna harness</div><h3>Cursor + filho</h3><ul><li><code>@harness-*</code> · <code>/to-tasks</code></li><li><code>context_builder</code> · evidence · <code>/validar</code></li></ul></article>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv"><strong>Compare autoridades — não copie paths de um repo para outro.</strong></div></div>
+</div>
+</section>
+
+<section id="revisao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">08</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">O mapa completo</div>
+      <h2>Quatro frases bastam para reconstruir a relação.</h2>
+      <p class="intro">Use este quadro como teste de compreensão.</p>
+    </div>
+  </div>
+  <div class="four">
+    <article class="card" style="--c:var(--purple)"><div class="label">Harness v2</div><h3>Propaga o método</h3><p>Equipa projetos filhos com catálogo e gates.</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Seamwise</div><h3>Decompõe</h3><p>Encontra costuras e entrega um TaskPlan revisado.</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">Task-Spec</div><h3>Contrata</h3><p>Sela uma unidade, controla execução e registra aceite.</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Converge</div><h3>Coordena</h3><p>Sequencia motores e preserva as fronteiras.</p></article>
+  </div>
+  <div class="check check-reveal">
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo comparar o que cada lado instala e como usa?</span>
+      </summary>
+      <div class="chk-a"><strong>Trio:</strong> 3 bins + <code>install.sh</code> Converge no <strong>produto</strong> · terminal <strong><code>cvg</code></strong>. <strong>Harness:</strong> 1 <strong><code>/install-harness</code></strong> no <strong>filho</strong> · agents + <strong><code>python -m config.*</code></strong> + <strong><code>/validar</code></strong>. Tabela sessão <strong>02</strong>.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Por que o trio tem três instaladores e ainda assim “funciona junto”?</span>
+      </summary>
+      <div class="chk-a">Converge <strong>só coordena</strong> — <code>CVG_*_BIN</code> apontam motores <strong>já</strong> instalados · compose/stamp/loop <strong>encadeiam</strong> papéis sem embutir código alheio.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo dizer o verbo principal de cada peça?</span>
+      </summary>
+      <div class="chk-a"><strong>Converge</strong> sequencia · <strong>Seamwise</strong> decompõe/revisa plano · <strong>Task-Spec</strong> contrata/sela/aceita · <strong>Harness v2</strong> <strong>instala</strong> método e gates no filho.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo diferenciar um handoff, um TaskPlan e uma task selada?</span>
+      </summary>
+      <div class="chk-a"><strong>Handoff</strong> = contexto de fase SDD (<code>HANDOFF.md</code>). <strong>TaskPlan</strong> = topologia reviewada (Seamwise). <strong>Task selada</strong> = revisão autorizada (<code>signed_off</code> / stamp) pronta para execução.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo explicar por que telemetria não é aceite?</span>
+      </summary>
+      <div class="chk-a"><strong><code>agent_enter</code></strong> ou timeline não prova critério de aceite nem autorização. Aceite exige <strong>recibo</strong> (evidence-gate, AcceptanceRecord, revisor) — não narrativa nem painel.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Consigo explicar por que 3.8.0 e 3.10.0 não podem ser tratados como a mesma release?</span>
+      </summary>
+      <div class="chk-a">Converge <strong>pina 3.8.x</strong>; clone 3.10 é <strong>candidato</strong> com decomposição nativa diferente. Mesmo nome “Task-Spec” com <strong>pins distintos</strong> = contratos e comportamentos <strong>não intercambiáveis</strong>.</div>
+    </details>
+  </div>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Em uma frase</div><div class="cv">O trio é uma linha de produção com autoridades executáveis; o canônico é <strong>o método que equipa projetos</strong>.</div></div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv"><strong>Relações ficam simples quando cada “sim” tem um único dono.</strong></div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="shell">
+  <div class="big">Sessão 5 · Comparação</div>
+  <p>Entender as relações evita procurar uma ferramenta única para perguntas diferentes.</p>
+  <div class="sources">Sketch comparativo do harness canônico v2, leitura de 16 de outubro de 2026.</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const WORDS_PER_MINUTE = 210;
+  const bar = document.getElementById('progress');
+  const readtime = document.getElementById('readtime');
+
+  function paintProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  function estimateReadTime() {
+    const words = document.querySelector('main').innerText.trim().split(/\s+/).length;
+    readtime.textContent = '≈ ' + Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min';
+  }
+
+  function initOrbitMotion() {
+    const figure = document.querySelector('.orbit-figure--motion');
+    if (!figure) return;
+    const bodies = figure.querySelectorAll('.orbit-body');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bodies.forEach(function (g) {
+        const x = g.getAttribute('data-x');
+        const y = g.getAttribute('data-y');
+        if (x && y) g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        g.querySelectorAll('animateMotion').forEach(function (node) { node.remove(); });
+      });
+      return;
+    }
+    figure.classList.add('orbit-figure--live');
+  }
+
+  addEventListener('scroll', paintProgress, { passive: true });
+  paintProgress();
+  estimateReadTime();
+  initOrbitMotion();
+})();
+</script>
+</body>
+</html>

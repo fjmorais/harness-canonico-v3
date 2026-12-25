@@ -1,0 +1,23 @@
+task_id: "101"
+criteria:
+  appends-line:
+    id: appends-line
+    command: "python3 -m pytest -q tests/memory_gate/test_extract.py::test_extract_appends_lesson_line"
+    test_paths:
+      - "tests/memory_gate/test_extract.py"
+    exit_code: 0
+    log_path: "logs/101/appends-line.log"
+  not-idempotent:
+    id: not-idempotent
+    command: "python3 -m pytest -q tests/memory_gate/test_extract.py::test_extract_is_not_idempotent"
+    test_paths:
+      - "tests/memory_gate/test_extract.py"
+    exit_code: 0
+    log_path: "logs/101/not-idempotent.log"
+  semantic-block:
+    id: semantic-block
+    command: "python3 -m pytest -q tests/memory_gate/test_extract.py::test_extract_appends_semantic_block"
+    test_paths:
+      - "tests/memory_gate/test_extract.py"
+    exit_code: 0
+    log_path: "logs/101/semantic-block.log"

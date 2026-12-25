@@ -1,0 +1,16 @@
+task_id: "103"
+criteria:
+  keeps-tail:
+    id: keeps-tail
+    command: "python3 -m pytest -q tests/memory_gate/test_cap.py::test_append_over_cap_keeps_tail"
+    test_paths:
+      - "tests/memory_gate/test_cap.py"
+    exit_code: 0
+    log_path: "logs/103/keeps-tail.log"
+  semantic-intact:
+    id: semantic-intact
+    command: "python3 -m pytest -q tests/memory_gate/test_cap.py::test_cap_does_not_trim_semantic_file"
+    test_paths:
+      - "tests/memory_gate/test_cap.py"
+    exit_code: 0
+    log_path: "logs/103/semantic-intact.log"

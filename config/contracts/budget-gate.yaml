@@ -1,0 +1,15 @@
+# budget-gate.yaml — contador local de sessão e de slug.
+# Sem moeda, sem billing e sem model routing.
+# Ortogonal a /validar, evidence-gate, eval-gate e agent-policies.
+
+version: 1
+
+session:
+  max_turns: 320
+  max_minutes: 480
+  soft_ratio: 0.8
+
+slug:
+  max_turns: 560
+  max_minutes: 960
+  soft_ratio: 0.8

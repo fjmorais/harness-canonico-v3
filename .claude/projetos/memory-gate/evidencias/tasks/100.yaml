@@ -1,0 +1,23 @@
+task_id: "100"
+criteria:
+  requires-slug:
+    id: requires-slug
+    command: "python3 -m pytest -q tests/memory_gate/test_append.py::test_append_requires_slug"
+    test_paths:
+      - "tests/memory_gate/test_append.py"
+    exit_code: 0
+    log_path: "logs/100/requires-slug.log"
+  semantic-unchanged:
+    id: semantic-unchanged
+    command: "python3 -m pytest -q tests/memory_gate/test_append.py::test_append_leaves_semantic_file_unchanged"
+    test_paths:
+      - "tests/memory_gate/test_append.py"
+    exit_code: 0
+    log_path: "logs/100/semantic-unchanged.log"
+  writes-line:
+    id: writes-line
+    command: "python3 -m pytest -q tests/memory_gate/test_append.py::test_append_writes_lesson_line"
+    test_paths:
+      - "tests/memory_gate/test_append.py"
+    exit_code: 0
+    log_path: "logs/100/writes-line.log"

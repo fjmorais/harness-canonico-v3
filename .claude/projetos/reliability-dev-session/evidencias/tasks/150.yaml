@@ -1,0 +1,30 @@
+task_id: "150"
+criteria:
+  test_pass_resets_counter:
+    id: test_pass_resets_counter
+    command: "python3 -m pytest -q tests/reliability_gate/test_breaker.py::test_pass_resets_counter"
+    test_paths:
+      - "tests/reliability_gate/test_breaker.py::test_pass_resets_counter"
+    exit_code: 0
+    log_path: "logs/150/test_pass_resets_counter.log"
+  test_reread_does_not_reset:
+    id: test_reread_does_not_reset
+    command: "python3 -m pytest -q tests/reliability_gate/test_breaker.py::test_reread_does_not_reset"
+    test_paths:
+      - "tests/reliability_gate/test_breaker.py::test_reread_does_not_reset"
+    exit_code: 0
+    log_path: "logs/150/test_reread_does_not_reset.log"
+  test_reset_closes:
+    id: test_reset_closes
+    command: "python3 -m pytest -q tests/reliability_gate/test_breaker.py::test_reset_closes"
+    test_paths:
+      - "tests/reliability_gate/test_breaker.py::test_reset_closes"
+    exit_code: 0
+    log_path: "logs/150/test_reset_closes.log"
+  test_third_failure_opens:
+    id: test_third_failure_opens
+    command: "python3 -m pytest -q tests/reliability_gate/test_breaker.py::test_third_failure_opens"
+    test_paths:
+      - "tests/reliability_gate/test_breaker.py::test_third_failure_opens"
+    exit_code: 0
+    log_path: "logs/150/test_third_failure_opens.log"

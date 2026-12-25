@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Guia de leitura da master class do Agent Harness. O que cada fase recebe para trabalhar, e por que mandar o repositório inteiro atrapalha.">
+<title>Guia de Leitura · Sessão 2 de 8 · Contexto</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* shared.css */
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* guia.css */
+/* Tokens, film-grain e reduced-motion base: styles/shared.css (inlined antes). Não redeclare cores aqui. */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTCAMP DARK FACTORY — READING GUIDE DESIGN SYSTEM
+   tokens → atmosphere → hero → toc → sections → components → responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+::selection{background:var(--purple);color:var(--code-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* ── atmosphere ── */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));z-index:1000;box-shadow:0 0 14px rgba(74,158,255,.55)}
+.atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.18}
+.o1{width:48vw;height:48vw;background:var(--purple);left:-18vw;top:-15vw}
+.o2{width:42vw;height:42vw;background:var(--accent);right:-18vw;top:20vh;opacity:.12}
+.o3{width:36vw;height:36vw;background:var(--gold);left:35vw;bottom:-26vw;opacity:.07}
+.grid{
+ position:absolute;left:50%;bottom:-18%;width:150%;height:55%;
+ transform:translateX(-50%) perspective(1100px) rotateX(65deg);transform-origin:50% 0%;
+ background-image:linear-gradient(rgba(120,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.06) 1px,transparent 1px);
+ background-size:58px 58px;
+ -webkit-mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+ mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+}
+
+/* ── hero ── */
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hero{padding:90px 0 52px;min-height:78vh;display:flex;align-items:center}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+ font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+ background:var(--purple);padding:6px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(167,139,250,.25)
+}
+.tag::before{content:"◆";opacity:.7}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--purple);margin:24px 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(44px,5.8vw,78px);line-height:.94;letter-spacing:-1.5px}
+h1 span{color:var(--purple)}
+.lede{font-family:var(--editorial);font-size:clamp(20px,2.1vw,27px);line-height:1.45;color:var(--dim);max-width:56ch;margin-top:26px}
+.lede strong{color:var(--text);font-weight:600}
+.quote{margin-top:34px;padding-left:24px;border-left:2px solid var(--purple)}
+.quote b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,48px);font-weight:400;line-height:1.06}
+.quote span{font-family:var(--editorial);font-style:italic;color:var(--dim)}
+.hero-card,.card,.panel{
+ border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%),var(--surface);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 28px 70px -42px #000;
+}
+.hero-card{padding:28px}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.hero-card .n{font-family:var(--numeric);font-size:38px;font-weight:700;color:var(--cyan);margin-top:4px}
+.hero-card p{font-family:var(--editorial);color:var(--dim);margin:4px 0 0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.meta .m{border-left:1px solid var(--rule);padding-left:12px}
+.meta .m:first-child{border-left:0;padding-left:0}
+.meta .mk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute)}
+.meta .mv{font-family:var(--editorial);font-size:14px;color:var(--text);margin-top:4px}
+
+/* ── camadas map (master class — após hero, antes do sumário) ── */
+.camadas-map{
+ padding:8px 0 44px;margin-bottom:4px;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(180deg,rgba(167,139,250,.04),transparent 42%);
+}
+.camadas-map-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.camadas-map-kicker{
+ font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:0 0 8px
+}
+.camadas-map h2{font-size:clamp(28px,3.2vw,42px);line-height:1.05;margin:0 0 10px}
+.camadas-map-tagline{
+ font-family:var(--editorial);font-size:17px;line-height:1.5;color:var(--dim);margin:0 0 18px;max-width:48ch
+}
+.camadas-map-tagline strong{color:var(--text);font-weight:600}
+.orbit-figure{margin:0}
+.orbit-figure svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.orbit-figure--motion.orbit-figure--live .orbit-sun{
+ animation:orbit-sun-pulse 4.2s ease-in-out infinite
+}
+.orbit-figure--motion.orbit-figure--live .orbit-ring--active{
+ animation:orbit-ring-glow 3.6s ease-in-out infinite
+}
+@keyframes orbit-sun-pulse{
+ 0%,100%{filter:drop-shadow(0 0 16px rgba(251,191,36,.45))}
+ 50%{filter:drop-shadow(0 0 22px rgba(251,191,36,.72))}
+}
+@keyframes orbit-ring-glow{
+ 0%,100%{opacity:.88}
+ 50%{opacity:1}
+}
+.orbit-sun{fill:var(--gold);filter:drop-shadow(0 0 16px rgba(251,191,36,.5))}
+.orbit-sun-label{font-family:var(--mono);font-size:10px;fill:var(--text);font-weight:700}
+.orbit-ring{fill:none}
+.orbit-ring--active{filter:drop-shadow(0 0 6px rgba(167,139,250,.35))}
+.orbit-node{opacity:.7}
+.orbit-node--active{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.orbit-node-label{font-family:var(--mono);font-size:10px;font-weight:700;opacity:.85}
+.orbit-active-label{font-family:var(--mono);font-size:12px;font-weight:800;fill:var(--text)}
+.orbit-figure figcaption{
+ font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:12px;line-height:1.45
+}
+.orbit-figure figcaption strong{color:var(--purple)}
+.camadas-legend{
+ list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px
+}
+.camada-leg a{
+ display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+ padding:10px 12px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:inherit;
+ transition:border-color .15s,background .15s
+}
+.camada-leg a:hover{border-color:var(--border);background:var(--surface2)}
+.camada-leg .cl-n{
+ grid-row:1/span 2;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--lc);align-self:center
+}
+.camada-leg .cl-t{font-family:var(--display);font-size:17px;line-height:1.1;color:var(--text)}
+.camada-leg .cl-d{
+ grid-column:2;font-family:var(--editorial);font-size:13px;line-height:1.35;color:var(--mute)
+}
+.camada-leg--active a{
+ border-color:color-mix(in srgb,var(--lc) 55%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,transparent),transparent 70%);
+ box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 40%,transparent)
+}
+.camada-leg--active .cl-t{color:var(--text)}
+
+/* ── toc ── */
+nav.toc{
+ position:sticky;top:14px;z-index:20;margin:0 auto 44px;width:min(1180px,calc(100% - 40px));
+ background:rgba(17,17,20,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;
+ padding:10px;display:flex;gap:7px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)
+}
+nav.toc a{white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--surface3);color:var(--text)}
+
+/* ── sections ── */
+section{scroll-margin-top:80px;padding:54px 0}
+.section-head{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.num{font-family:var(--display);font-size:112px;line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.38)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.8px;margin-top:6px}
+.intro{font-family:var(--editorial);font-size:19px;line-height:1.55;color:var(--dim);max-width:72ch;margin-top:12px}
+.intro strong{color:var(--text);font-weight:600}
+.prose{font-family:var(--editorial);font-size:18px;color:var(--prose);line-height:1.72;max-width:78ch}
+.prose p{margin:0 0 18px}
+.prose strong{color:var(--text);font-weight:600}
+.prose code,.code{
+ font-family:var(--mono);font-size:.84em;color:var(--code-text);background:var(--code);border:1px solid var(--border);padding:2px 6px;border-radius:5px
+}
+
+/* ── components ── */
+.callout{
+ margin:26px 0;border:1px solid color-mix(in srgb,var(--c,var(--purple)) 58%,transparent);border-radius:14px;
+ padding:19px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--purple)) 12%,transparent),rgba(255,255,255,.015))
+}
+.callout .ck{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));margin-bottom:6px}
+.callout .cv{font-family:var(--editorial);font-size:18px;line-height:1.5;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;padding:22px;overflow:hidden}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:var(--c,var(--purple));box-shadow:0 0 18px var(--c,var(--purple))}
+.card .label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));font-weight:800}
+.card h3{font-size:28px;line-height:1.04;margin-top:10px}
+.card p,.card li{font-family:var(--editorial);font-size:15.5px;line-height:1.48;color:var(--dim)}
+.card strong{color:var(--text);font-weight:600}
+.card ul{padding-left:18px;margin:12px 0 0}
+.flow{display:grid;grid-template-columns:repeat(var(--steps,5),1fr);gap:7px;margin:24px 0}
+.pass{padding:14px 10px;border:1px solid var(--border);border-top:2px solid var(--pc,var(--gold));border-radius:10px;background:var(--surface);min-height:125px}
+.pass .pn{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--pc,var(--gold))}
+.pass .pt{font-family:var(--display);font-size:18px;line-height:1;margin-top:8px}
+.pass .pd{font-family:var(--editorial);font-size:11.5px;line-height:1.35;color:var(--dim);margin-top:7px}
+.pass.hot{box-shadow:0 0 28px -16px var(--pc,var(--gold));border-color:color-mix(in srgb,var(--pc,var(--gold)) 55%,transparent)}
+.timeline{border-left:2px solid rgba(167,139,250,.35);padding-left:20px;margin:24px 0}
+.ti{position:relative;padding:0 0 21px 4px}
+.ti::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--purple));box-shadow:0 0 14px var(--tc,var(--purple))}
+.ti .time{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--tc,var(--purple));font-weight:800}
+.ti .title{font-family:var(--display);font-size:24px;line-height:1.1;margin-top:4px}
+.ti .desc{font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:4px}
+.matrix{width:100%;border-collapse:collapse;margin:22px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:13px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute);background:rgba(255,255,255,.025)}
+.matrix td{font-family:var(--editorial);font-size:14.5px;color:var(--dim)}
+.matrix td:first-child{color:var(--text);font-weight:600}
+.rail{display:grid;gap:9px;margin:20px 0}
+.rr{display:grid;grid-template-columns:70px 160px 1fr;gap:15px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rr .rnum{font-family:var(--display);font-size:28px;color:var(--gold)}
+.rr .rname{font-family:var(--display);font-size:22px}
+.rr .rdesc{font-family:var(--editorial);color:var(--dim)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.check-reveal{grid-template-columns:1fr;gap:12px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface)}
+.box{width:24px;height:24px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-family:var(--mono);font-size:12px}
+.chk div:last-child{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.4}
+.chk strong{color:var(--text);font-weight:600}
+details.chk-reveal{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+details.chk-reveal summary{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px 16px;cursor:pointer;list-style:none}
+details.chk-reveal summary::-webkit-details-marker{display:none}
+.chk-toggle{width:28px;height:28px;border:1px solid var(--purple);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:18px;font-weight:700;line-height:1;color:var(--purple);transition:transform .2s ease,background .2s ease}
+details.chk-reveal[open] .chk-toggle{transform:rotate(45deg);background:rgba(167,139,250,.12)}
+.chk-q{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.45}
+.chk-q strong{color:var(--text);font-weight:600}
+.chk-a{padding:0 16px 16px 60px;font-family:var(--editorial);font-size:15px;line-height:1.5;color:var(--dim);border-top:1px solid var(--rule)}
+.chk-a strong{color:var(--text)}
+
+/* ── footer ── */
+.footer{padding:52px 0 80px;border-top:1px solid var(--rule);margin-top:40px}
+.footer .big{font-family:var(--display);font-size:52px;line-height:1;color:var(--text)}
+.footer p{font-family:var(--editorial);color:var(--dim);max-width:70ch}
+.sources{font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--mute);margin-top:24px}
+.sources a,.prose a,.matrix a,.card a{color:var(--cyan)}
+.panel{padding:24px;margin-top:24px}
+.imagine{margin:0 0 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+ border:1px dashed color-mix(in srgb,var(--c,var(--gold)) 50%,transparent);border-radius:16px;padding:18px 20px;
+ background:color-mix(in srgb,var(--c,var(--gold)) 6%,transparent)}
+.imagine .ic{font-family:var(--display);font-size:40px;line-height:.8;color:var(--c,var(--gold))}
+.imagine .il{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:6px}
+.imagine p{margin:0;font-family:var(--editorial);font-size:18.5px;line-height:1.55;color:var(--text);font-style:italic}
+.takeaway{margin-top:28px;padding:16px 20px;border-left:3px solid var(--c,var(--green));background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.takeaway .tl{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--green))}
+.takeaway .tv{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.how div{border-top:2px solid var(--hc,var(--gold));padding-top:8px;font-family:var(--editorial);font-size:14px;color:var(--dim)}
+.how b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--hc,var(--gold))}
+.snip-head{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:22px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.snip-head .snip-lang{font-weight:600;color:var(--cyan);text-transform:none;letter-spacing:.5px}
+pre.snip{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto;margin:0 0 20px;white-space:pre}
+.snip-head+pre.snip{border-top-left-radius:0;border-top-right-radius:0;margin-top:0;border-top-color:transparent}
+figure.fig{margin:28px 0 24px}
+figure.fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:14px;background:var(--code);box-shadow:0 24px 60px -40px #000}
+figure.fig .fig-cap{margin-top:10px;font-family:var(--editorial);font-size:14px;line-height:1.45;color:var(--dim)}
+figure.fig .fig-cap a{color:var(--cyan)}
+figure.fig-embed{margin:28px 0 24px}
+iframe.fig-live{display:block;width:100%;min-height:min(720px,85vh);border:0;border-radius:14px;background:#0f1419;box-shadow:0 24px 60px -40px #000}
+details.beat{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+details.beat summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.beat summary::-webkit-details-marker{display:none}
+details.beat .bn{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold)}
+details.beat .bt{font-family:var(--display);font-size:22px}
+details.beat .why,details.beat .proof,details.beat .fail{margin:0;padding:0 16px 12px;font-family:var(--editorial);color:var(--dim)}
+details.beat pre.cmd{margin:0 16px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre-wrap}
+
+/* ── responsive / print / motion ── */
+@media(max-width:920px){
+ .camadas-map-grid{grid-template-columns:1fr}
+ .hero-grid,.two,.three,.four,.how,.section-head,.check,.imagine{grid-template-columns:1fr}
+ .num{font-size:70px}.flow{grid-template-columns:repeat(3,1fr)}
+ .rr{grid-template-columns:50px 1fr}.rr .rdesc{grid-column:2}
+ .meta{grid-template-columns:1fr}.meta .m{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(max-width:600px){
+ .shell,nav.toc{width:min(100% - 24px,1180px)}
+ .hero{padding-top:60px}.hero-grid{gap:30px}h1{font-size:42px;line-height:1}
+ .flow{grid-template-columns:1fr 1fr}.prose{font-size:17px}
+}
+@media print{
+ .atmo,.progress,nav.toc{display:none!important}
+ body{background:#fff;color:#111}.hero,.card,.panel,.chk,.pass{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .orbit-figure--motion.orbit-figure--live .orbit-sun,
+ .orbit-figure--motion.orbit-figure--live .orbit-ring--active{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="atmo" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="tag">Master class · Agent Harness</span>
+      <div class="eyebrow">Guia de leitura · Camada 2 de 8</div>
+      <h1>Contexto não é despejar tudo.<br><span>É montar a mala certa.</span></h1>
+      <p class="lede">No <a href="../html/01-orquestracao.html">camada 1</a>, o pedido <strong><code>relatorio-mensal</code></strong> ganhou ordem — quem entra, quem sai, recibo e painel. Agora a pergunta muda. <strong>O que cada fase leva na mala antes de trabalhar?</strong> Um agente que recebe o repositório inteiro em toda conversa não fica mais esperto. Fica mais distraído.</p>
+      <div class="quote">
+        <b>“Contexto é ouro. Ouro demais vira ruído.”</b>
+        <span>A camada está forte no quadro de 15 de outubro. A camada de significado do negócio ainda não começou.</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="k">tempo de leitura estimado</div>
+      <div class="n" id="readtime">≈ 10 min</div>
+      <p>Continua a história do pedido de exemplo. Leia na ordem. Cada capítulo usa o anterior.</p>
+      <div class="meta">
+        <div class="m"><div class="mk">Papel</div><div class="mv">Contexto</div></div>
+        <div class="m"><div class="mk">Lentes</div><div class="mv">Quem prepara a tarefa e quem recebe a passagem</div></div>
+        <div class="m"><div class="mk">Limite</div><div class="mv">Sem confundir esta camada com a memória nem com a ontologia.</div></div>
+      </div>
+      <div class="how">
+        <div style="--hc:var(--purple)"><b>O fio</b>continua o mesmo pedido de exemplo</div>
+        <div style="--hc:var(--gold)"><b>Imagine</b>a cena, em linguagem de todo dia</div>
+        <div style="--hc:var(--accent)"><b>Por dentro</b>a ideia, sem jargão</div>
+        <div style="--hc:var(--cyan)"><b>Na planta</b>o harness de verdade</div>
+        <div style="--hc:var(--green)"><b>Leve daqui</b>uma frase</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<section class="camadas-map" aria-labelledby="camadas-map-title">
+  <div class="shell camadas-map-grid">
+    <div class="camadas-map-viz">
+      <p class="camadas-map-kicker">Mapa do harness</p>
+      <h2 id="camadas-map-title">As 8 camadas em órbita</h2>
+      <p class="camadas-map-tagline">Quase todo o valor fica <strong>ao redor</strong> do loop do agente — não só no modelo.</p>
+      <figure class="orbit-figure orbit-figure--motion">
+        <svg viewBox="0 0 600 400" role="img" aria-label="Oito órbitas elípticas; camada 2 em destaque">
+          <g class="orbit-tilt" transform="rotate(-18 300 200)">
+          <circle class="orbit-sun" cx="300.0" cy="200.0" r="20" />
+          <text class="orbit-sun-label" x="300.0" y="205.0" text-anchor="middle">Agent loop</text>
+          <ellipse class="orbit-ring" data-layer="1" cx="300.0" cy="200.0" rx="60.0" ry="21.6" style="stroke:var(--purple);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring orbit-ring--active" data-layer="2" cx="300.0" cy="200.0" rx="84.0" ry="30.2" style="stroke:var(--cyan);opacity:0.92;stroke-width:2.4px" />
+          <ellipse class="orbit-ring" data-layer="3" cx="300.0" cy="200.0" rx="108.0" ry="38.9" style="stroke:var(--accent);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="4" cx="300.0" cy="200.0" rx="132.0" ry="47.5" style="stroke:var(--gold);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="5" cx="300.0" cy="200.0" rx="156.0" ry="56.2" style="stroke:var(--green);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="6" cx="300.0" cy="200.0" rx="180.0" ry="64.8" style="stroke:var(--cyan);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="7" cx="300.0" cy="200.0" rx="204.0" ry="73.4" style="stroke:var(--silver);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="8" cx="300.0" cy="200.0" rx="228.0" ry="82.1" style="stroke:var(--red);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <g class="orbit-body" data-layer="1" data-x="322.5" data-y="180.0"><animateMotion dur="61s" repeatCount="indefinite" calcMode="linear" path="M 322.48 179.97 A 60.00 21.60 0 1 0 277.52 220.03 A 60.00 21.60 0 1 0 322.48 179.97" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--purple)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--purple)">1</text></g>
+          <g class="orbit-body" data-layer="2" data-x="367.1" data-y="181.8"><animateMotion dur="70s" repeatCount="indefinite" calcMode="linear" path="M 367.09 181.80 A 84.00 30.24 0 1 0 232.91 218.20 A 84.00 30.24 0 1 0 367.09 181.80" /><circle class="orbit-node orbit-node--active" cx="0" cy="0" r="9" style="fill:var(--cyan)" /><text class="orbit-active-label" x="0" y="-14" text-anchor="middle" style="fill:var(--cyan)">2 · Contexto</text></g>
+          <g class="orbit-body" data-layer="3" data-x="407.4" data-y="195.9"><animateMotion dur="79s" repeatCount="indefinite" calcMode="linear" path="M 407.41 195.94 A 108.00 38.88 0 1 0 192.59 204.06 A 108.00 38.88 0 1 0 407.41 195.94" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--accent)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--accent)">3</text></g>
+          <g class="orbit-body" data-layer="4" data-x="419.6" data-y="220.1"><animateMotion dur="88s" repeatCount="indefinite" calcMode="linear" path="M 419.63 220.08 A 132.00 47.52 0 1 0 180.37 179.92 A 132.00 47.52 0 1 0 419.63 220.08" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--gold)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--gold)">4</text></g>
+          <g class="orbit-body" data-layer="5" data-x="387.2" data-y="246.6"><animateMotion dur="97s" repeatCount="indefinite" calcMode="linear" path="M 387.23 246.56 A 156.00 56.16 0 1 0 212.77 153.44 A 156.00 56.16 0 1 0 387.23 246.56" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--green)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--green)">5</text></g>
+          <g class="orbit-body" data-layer="6" data-x="309.4" data-y="264.7"><animateMotion dur="106s" repeatCount="indefinite" calcMode="linear" path="M 309.42 264.71 A 180.00 64.80 0 1 0 290.58 135.29 A 180.00 64.80 0 1 0 309.42 264.71" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--cyan)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--cyan)">6</text></g>
+          <g class="orbit-body" data-layer="7" data-x="204.2" data-y="264.8"><animateMotion dur="115s" repeatCount="indefinite" calcMode="linear" path="M 204.23 264.84 A 204.00 73.44 0 1 0 395.77 135.16 A 204.00 73.44 0 1 0 204.23 264.84" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--silver)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--silver)">7</text></g>
+          <g class="orbit-body" data-layer="8" data-x="104.6" data-y="242.3"><animateMotion dur="124s" repeatCount="indefinite" calcMode="linear" path="M 104.57 242.27 A 228.00 82.08 0 1 0 495.43 157.73 A 228.00 82.08 0 1 0 104.57 242.27" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--red)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--red)">8</text></g>
+          </g>
+        </svg>
+        <figcaption>Você está na <strong>camada 2 de 8</strong> — Contexto</figcaption>
+      </figure>
+    </div>
+    <ol class="camadas-legend" aria-label="Lista das camadas">
+        <li class="camada-leg" style="--lc:var(--purple)"><a href="01-orquestracao.html"><span class="cl-n">1</span><span class="cl-t">Orquestração</span><span class="cl-d">Ordem do fluxo, recibo e painel.</span></a></li>
+        <li class="camada-leg camada-leg--active" style="--lc:var(--cyan)"><a href="02-contexto.html"><span class="cl-n">2</span><span class="cl-t">Contexto</span><span class="cl-d">Pacote certo por fase e passagem.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--accent)"><a href="03-memoria.html"><span class="cl-n">3</span><span class="cl-t">Memória</span><span class="cl-d">Lições entre sessões, com carimbo.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--gold)"><a href="04-ferramentas.html"><span class="cl-n">4</span><span class="cl-t">Ferramentas</span><span class="cl-d">Contrato, conferência e MCP sob demanda.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--green)"><a href="05-confiabilidade.html"><span class="cl-n">5</span><span class="cl-t">Confiabilidade</span><span class="cl-d">Retomar sem repetir o efeito.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--cyan)"><a href="06-avaliacao.html"><span class="cl-n">6</span><span class="cl-t">Avaliação</span><span class="cl-d">Prova offline e juiz no fechamento.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--silver)"><a href="07-custo.html"><span class="cl-n">7</span><span class="cl-t">Custo</span><span class="cl-d">Contador local de turnos e minutos.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--red)"><a href="08-governanca.html"><span class="cl-n">8</span><span class="cl-t">Governança</span><span class="cl-d">Freio de shell e três estados honestos.</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Sumário">
+  <a href="#problema">01 · O problema</a>
+  <a href="#gestos">02 · Quatro gestos</a>
+  <a href="#passagem">03 · A passagem</a>
+  <a href="#disco">04 · No disco</a>
+  <a href="#portas">05 · O crachá</a>
+  <a href="#antes">06 · Setembro</a>
+  <a href="#hoje">07 · Hoje</a>
+  <a href="#construcao">08 · Como foi feito</a>
+  <a href="#revisao">09 · Revisão</a>
+</nav>
+
+<main>
+
+<section id="problema">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Por que existe</div>
+      <h2>Quem leva a casa inteira na viagem não acha o passaporte.</h2>
+      <p class="intro">A janela de um modelo tem limite. Tudo que entra nela compete pela atenção. <strong>Mais texto não é mais entendimento.</strong></p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Você vai viajar três dias. Pode levar a mala pequena com o que precisa, ou pode levar o armário inteiro, por via das dúvidas. Com o armário, você chega cansado, procura a escova de dentes por meia hora e esquece o passaporte embaixo dos casacos de inverno.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Contexto é o <b>pacote da tarefa</b>. É tudo o que o agente lê antes de começar. As regras do projeto, os documentos de conhecimento, o combinado das fases anteriores e as ferramentas que ele pode usar. Quando esse pacote é o repositório inteiro, o agente gasta atenção com o que não importa, mistura instruções que não valem para aquela fase e erra com muita confiança.</p>
+    <p>A camada de contexto existe para responder três perguntas antes de cada fase. O que entra? O que fica de fora? E o que a fase anterior deixou de passagem para esta? A resposta vira um arquivo, escrito antes do trabalho começar.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No pedido de exemplo, o relatório novo, a fase de define não precisa ler o guia de engenharia de dados inteiro, nem as decisões de segurança de nuvem, nem os agentes de Spark. Precisa do que foi combinado no brainstorm, das regras de definição de pronto e do documento que ensina a escrever critérios testáveis. O resto pode esperar.</p>
+  </div>
+  <div class="prose">
+    <p>Existe uma tentação forte de mandar tudo, porque parece mais seguro. Se o agente tiver acesso a tudo, nunca vai faltar nada. Na prática acontece o contrário. Uma regra de dados que vale para pipelines aparece no meio de uma conversa sobre interface, e o agente tenta aplicá-la. Um documento antigo contradiz um novo, e o agente escolhe o errado. <strong>Contexto é uma escolha, e escolher é um trabalho.</strong> O harness transforma esse trabalho num passo da fase, em vez de deixá-lo para o improviso.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv">Cada fase leva a mala dela, não o armário da casa.</div></div>
+</div>
+</section>
+
+<section id="gestos">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker" style="color:var(--accent)">O modelo mental</div>
+      <h2>Anotar, escolher, compactar e separar.</h2>
+      <p class="intro">O harness organiza o contexto em <strong>quatro gestos</strong>. Os nomes são em inglês, porque é assim que a literatura chama. A ideia é de todo dia.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--accent)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma mudança de apartamento bem feita. Você anota o que vai em cada caixa. Escolhe o que vai para a casa nova e o que fica. Compacta as roupas em sacos a vácuo. E separa as caixas por cômodo, para a cozinha não chegar misturada com o quarto.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Write</b>, anotar, é gravar fora da conversa o que precisa sobreviver a ela. Decisões, pendências, o próximo passo. <b>Select</b>, escolher, é decidir quais documentos, quais regras e quais ferramentas entram nesta fase. <b>Compress</b>, compactar, é resumir a passagem entre fases num texto curto, em vez de reenviar a conversa inteira. <b>Isolate</b>, separar, é garantir que cada sessão, cada fase e cada tarefa tenham o próprio pacote, sem vazar para a vizinha.</p>
+    <p>Os quatro gestos estão descritos num documento do projeto e são executados por um módulo pequeno, que não usa modelo de linguagem. Ele só lê um contrato e monta arquivos. É uma escolha deliberada. Se o pacote de contexto fosse montado por outro modelo, ninguém conseguiria repetir a montagem nem conferir por que algo entrou.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> O módulo se chama context-builder e tem dois comandos. Um <b>monta</b> o pacote de uma fase, chamado manifesto. O outro <b>grava</b> a passagem da fase, chamada handoff. Os dois arquivos ficam na pasta do projeto, um ao lado do outro. Se a pasta do outro ambiente, Claude ou Cursor, existir, a mesma chamada grava a cópia lá também.</p>
+  </div>
+  <div class="prose">
+    <p>O manifesto parece um arquivo de configuração, mas a melhor forma de lê-lo é como uma <strong>lista de compras assinada</strong>. Diz quais documentos de conhecimento a fase lê, quais habilidades pode acionar, quais ferramentas pode usar e quais fontes deve consultar. Quando uma fase sai estranha, a primeira pergunta deixa de ser “o que o agente estava pensando?” e passa a ser “o que estava na lista?”. A segunda pergunta tem resposta no disco. A primeira, nunca teve.</p>
+    <p>Repetir a montagem também importa. Duas pessoas que montam o pacote da mesma fase, no mesmo projeto, recebem o mesmo pacote. Gravar de novo substitui a versão anterior, em vez de empilhar cópias. Se o caminho do projeto não existe, ou se a fase pedida não existe, o módulo para com erro e não grava nada pela metade.</p>
+  </div>
+  <div class="four">
+    <article class="card" style="--c:var(--cyan)"><div class="label">Write</div><h3>Anotar</h3><p>O que precisa sobreviver à conversa vai para um arquivo.</p></article>
+    <article class="card" style="--c:var(--accent)"><div class="label">Select</div><h3>Escolher</h3><p>Só os documentos, regras e ferramentas desta fase.</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">Compress</div><h3>Compactar</h3><p>A passagem é um resumo, não a conversa inteira.</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Isolate</div><h3>Separar</h3><p>Cada sessão, fase e tarefa com o próprio pacote.</p></article>
+  </div>
+  <div class="takeaway" style="--c:var(--accent)"><div class="tl">Leve daqui</div><div class="tv">Quatro gestos simples, feitos sempre do mesmo jeito, sem modelo no meio.</div></div>
+</div>
+</section>
+
+<section id="passagem">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">O handoff</div>
+      <h2>Ninguém assume o plantão sem ouvir quem sai.</h2>
+      <p class="intro">Desde a fase 1, o harness <strong>se recusa</strong> a montar o pacote se a fase anterior não deixou a passagem escrita.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>A troca de plantão num hospital. A enfermeira que sai não vai embora sem passar o caso. Quem está em observação, o que foi dado, o que ficou pendente. Quem chega lê a folha antes de entrar no quarto. Se a folha não existir, o plantão não começa às cegas. Alguém vai atrás.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O handoff é a folha de plantão entre fases. Ao sair de cada fase, o agente grava o que foi decidido, o que ficou pendente, quais arquivos importam e qual é o próximo passo. Essa gravação acontece no fim do brainstorm, do define, do design, do build e do ship.</p>
+    <p>A regra nova, e talvez a mais importante desta camada, é a recusa. A partir da fase 1, o módulo não monta o pacote se a passagem da fase anterior não existir. O agente não pode começar o define fingindo que sabe o que o brainstorm decidiu. Ou a folha existe, ou o trabalho para e alguém vai buscá-la.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No pedido de exemplo, o brainstorm termina e grava a passagem. Relatório mensal, uma linha por cliente, nada de escrever no banco de produção. Quando o define começa, o módulo lê essa passagem e monta o pacote. Se alguém apagasse o arquivo e tentasse começar o define, o módulo responderia com erro e não gravaria nada.</p>
+    <p>Uma segunda passagem, mais curta, ainda é feita de outro jeito. Existe uma ferramenta antiga, chamada handoff, que resume uma conversa para outro agente continuar. Ela continua existindo. A nova, context-handoff, só aciona a gravação da fase. Os nomes se parecem. Os papéis não.</p>
+  </div>
+  <div class="callout" style="--c:var(--gold)"><div class="ck">Por que recusar</div><div class="cv">Montar o pacote sem a passagem anterior parece ajudar. Na verdade, deixa o agente inventar o que foi combinado. <strong>A recusa protege a próxima fase de começar de uma suposição.</strong></div></div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv">Sem a folha de plantão, o próximo turno não começa.</div></div>
+</div>
+</section>
+
+<section id="disco">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Manifesto e plantão</div>
+      <h2>O pacote da fase é arquivo, não conversa.</h2>
+      <p class="intro">O slug <strong><code>relatorio-mensal</code></strong> (fictício) usa os mesmos caminhos de qualquer projeto SDD. Com <code>.cursor/projetos/</code> presente, cada <code>write</code> e <code>render</code> espelha a cópia.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>A enfermeira não leva na cabeça o que o turno anterior falou. Ela pega a pasta na mesa: folha de plantão, lista de exames autorizados, crachá de quais portas abrir hoje.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O <b>context-builder</b> não usa modelo. Dois comandos bastam. <b><code>render</code></b> monta o pacote da fase (manifesto + leitura obrigatória do handoff anterior). <b><code>write</code></b> grava a passagem ao sair da fase. Se a fase anterior não deixou handoff, o render <b>sai com erro</b> — a partir da fase 1.</p>
+    <p>A fase ativa da sessão fica em <code>.harness/context/active-phase</code> (local, gitignored). Sessões paralelas usam <code>.harness/context/sessions/{id}.yaml</code>. Isso separa o crachá de ferramentas entre duas conversas abertas.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> O define do relatório mensal roda <code>render --phase 1</code> e lê <code>.claude/projetos/relatorio-mensal/HANDOFF.md</code> do brainstorm. Ao terminar, <code>write --phase 1</code> substitui o handoff e acrescenta histórico. O design entra com <code>render --phase 2</code> — só funciona se a folha do define existir.</p>
+    <p>Trate <b><code>render</code></b> como “<b>o que ler agora</b>” (enter) e <b><code>write</code></b> como “<b>o que deixar para o próximo</b>” (exit). São subcomandos de <code>python -m config.context_builder</code>, não texto que você cola no chat.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Arquivo</th><th>Papel</th></tr></thead>
+    <tbody>
+      <tr><td><code>.claude/projetos/{slug}/context-manifest.yaml</code></td><td>Lista KB, skills, tools e sources (select) — <strong>só paths</strong>, sem colar corpo de KB.</td></tr>
+      <tr><td><code>.claude/projetos/{slug}/HANDOFF.md</code></td><td>Plantão: quatro seções fixas (decisões, pendências, arquivos, próximo passo).</td></tr>
+      <tr><td><code>.claude/projetos/{slug}/HANDOFF-HISTORICO.md</code></td><td>Cada gravação, sem apagar as anteriores.</td></tr>
+      <tr><td><code>config/contracts/context-builder.yaml</code></td><td>Defaults das fases 0–4 (contrato versionado).</td></tr>
+      <tr><td><code>.harness/context/active-phase</code></td><td>Fase ativa local para o hook de tools (gitignored).</td></tr>
+      <tr><td><code>tasks/{slug}/NN-*.md</code></td><td>Opcional: <code>## Context</code> na task <strong>estreita</strong> tools na fase 3.</td></tr>
+    </tbody>
+  </table>
+  <table class="matrix">
+    <thead><tr><th>Fase</th><th>Enter (<code>render</code>)</th><th>Exit (<code>write</code>)</th><th>Handoff exigido?</th></tr></thead>
+    <tbody>
+      <tr><td>0 · Brainstorm</td><td><code>--phase 0</code></td><td><code>--phase 0</code></td><td>Não.</td></tr>
+      <tr><td>1 · Define</td><td><code>--phase 1</code></td><td><code>--phase 1</code></td><td>Sim — handoff da fase 0.</td></tr>
+      <tr><td>2 · Design</td><td><code>--phase 2</code></td><td><code>--phase 2</code></td><td>Sim — handoff da fase 1.</td></tr>
+      <tr><td>3 · Build</td><td><code>--phase 3 --task tasks/…/01-….md</code></td><td>handoff ao fechar lote/task</td><td>Sim — handoff 2; prefetch memória é source separada (fail-soft).</td></tr>
+      <tr><td>4 · Ship</td><td><code>--phase 4</code></td><td><code>--phase 4</code> + <code>clear-phase</code></td><td>Sim — handoff da fase 3.</td></tr>
+    </tbody>
+  </table>
+  <div class="flow" style="--steps:6">
+    <div class="pass hot" style="--pc:var(--gold)"><div class="pn">0</div><div class="pt">Brainstorm</div><div class="pd"><strong>Exit:</strong> <code>write --phase 0</code> → <code>HANDOFF.md</code></div></div>
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">1</div><div class="pt">Define</div><div class="pd"><strong>Enter:</strong> <code>render --phase 1</code> (recusa se handoff 0 ausente)</div></div>
+    <div class="pass" style="--pc:var(--cyan)"><div class="pn">2</div><div class="pt">Design</div><div class="pd"><strong>Enter:</strong> <code>render --phase 2</code> · <strong>Exit:</strong> <code>write --phase 2</code></div></div>
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">→3</div><div class="pt">/to-tasks</div><div class="pd">Fora do context-builder — cria <code>tasks/</code> (camada 1)</div></div>
+    <div class="pass" style="--pc:var(--green)"><div class="pn">3</div><div class="pt">Build</div><div class="pd"><strong>Enter:</strong> <code>render --phase 3 --task …</code> · prefetch memória no manifesto</div></div>
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">4</div><div class="pt">Ship</div><div class="pd"><strong>Enter:</strong> <code>render --phase 4</code> · <strong>Exit:</strong> <code>write</code> + <strong><code>clear-phase</code></strong></div></div>
+  </div>
+  <div class="rail">
+    <div class="rr"><div class="rnum">A</div><div class="rname">Manifesto</div><div class="rdesc"><code>context-manifest.yaml</code> = lista assinada do que a fase pode ler e acionar.</div></div>
+    <div class="rr"><div class="rnum">B</div><div class="rname">Plantão</div><div class="rdesc"><code>HANDOFF.md</code> = compress — a conversa não viaja; o arquivo sim.</div></div>
+    <div class="rr"><div class="rnum">C</div><div class="rname">Ponte</div><div class="rdesc">Orquestração diz <strong>quem</strong> chama o agente; contexto diz <strong>o que</strong> entra na mala.</div></div>
+  </div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b><code>render</code></b> grava o manifesto e, da fase 1 em diante, confirma o handoff anterior. Handoff ausente ou de fase errada → exit <b>1</b>, nada gravado. <b><code>write</code></b> exige quatro strings não vazias; substitui <code>HANDOFF.md</code> e append no histórico. <b>Sem LLM</b> nos dois.</p>
+  </div>
+  <div class="snip-head">Simulação · janela do chat (define após brainstorm) <span class="snip-lang">transcript</span></div>
+  <pre class="snip">┌─ Você ─────────────────────────────────────────────────────────────
+│ harness-define
+└────────────────────────────────────────────────────────────────────
+┌─ Agente · harness-define ───────────────────────────────────────────
+│ (enter) python -m config.context_builder render --slug relatorio-mensal --phase 1
+│ Lê HANDOFF.md · monta context-manifest.yaml da fase 1
+│ … grill … 01-grill.md …
+│ (exit) python -m config.context_builder write --slug relatorio-mensal --phase 1 \
+│   --decisoes &quot;…&quot; --pendencias &quot;…&quot; --arquivos &quot;01-grill.md&quot; --proximo &quot;harness-design&quot;
+└────────────────────────────────────────────────────────────────────
+
+┌─ Você ─────────────────────────────────────────────────────────────
+│ harness-design
+└────────────────────────────────────────────────────────────────────
+┌─ Agente · harness-design ───────────────────────────────────────────
+│ render --phase 2  ← exit 1 se o handoff do define sumiu
+└────────────────────────────────────────────────────────────────────</pre>
+  <div class="snip-head">Simulação · terminal (padrão por fase) <span class="snip-lang">bash</span></div>
+  <pre class="snip">SLUG=relatorio-mensal
+
+python -m config.context_builder render --slug &quot;$SLUG&quot; --phase 1
+
+python -m config.context_builder write --slug &quot;$SLUG&quot; --phase 1 \
+  --decisoes &quot;Uma linha por cliente; só leitura em dev.&quot; \
+  --pendencias &quot;Nenhuma&quot; \
+  --arquivos &quot;01-grill.md&quot; \
+  --proximo &quot;harness-design com 02-prd.md&quot;
+
+python -m config.memory_gate prefetch --slug &quot;$SLUG&quot; || true
+python -m config.context_builder render --slug &quot;$SLUG&quot; --phase 3 \
+  --task tasks/relatorio-mensal/01-export.md
+
+python -m config.context_builder clear-phase</pre>
+  <div class="snip-head">Trecho · HANDOFF.md (forma real, fictício) <span class="snip-lang">markdown</span></div>
+  <pre class="snip">## Decisões tomadas
+- Relatório: uma linha por cliente por mês; sem escrita em produção.
+## Pendências
+- Nenhuma.
+## Arquivos alterados
+- `.claude/projetos/relatorio-mensal/01-grill.md`
+## Próximo passo
+Abrir `harness-design` e produzir `02-prd.md`.</pre>
+  <div class="snip-head">Trecho · context-manifest.yaml (fase 3, ilustrativo) <span class="snip-lang">yaml</span></div>
+  <pre class="snip">phase: 3
+slug: relatorio-mensal
+kb:
+  - .claude/kb/testing/index.md
+skills:
+  - .claude/skills/gen-tests/SKILL.md
+tools:
+  - Read
+  - Write
+  - Edit
+  - Bash
+  - TodoWrite
+sources:
+  - python -m config.memory_gate prefetch --slug relatorio-mensal</pre>
+  <div class="snip-head">Trecho · task estreita tools (`## Context` na task) <span class="snip-lang">markdown</span></div>
+  <pre class="snip"># Task 01-export
+## Context
+tools:
+  - Read
+  - Bash</pre>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">Dois lugares</div><div class="cv"><strong>Chat</strong> = agente chama render/write. <strong>Terminal</strong> = você repete para debug. Perdido? <code>HANDOFF.md</code> + <code>context-manifest.yaml</code> — não reabra o chat inteiro.</div></div>
+  <div class="callout" style="--c:var(--green)"><div class="ck">Ponte com a camada 1</div><div class="cv">Pular o define ainda é possível na orquestração; aqui o <strong><code>render --phase 2</code></strong> para se o handoff 1 não existir. Recibo e painel são outras autoridades.</div></div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv">Sem HANDOFF no disco, a próxima fase não monta a mala.</div></div>
+</div>
+</section>
+
+<section id="portas">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Ferramentas da fase</div>
+      <h2>O menu mostra tudo. O crachá só abre algumas portas.</h2>
+      <p class="intro">Além de documentos, o pacote diz <strong>quais ferramentas</strong> a fase pode usar. Aqui mora um detalhe que confunde muita gente.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--green)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Um hotel. No elevador, o painel mostra todos os andares, inclusive a cobertura e a casa de máquinas. Você pode apertar qualquer botão. Mas o seu cartão só faz o elevador subir até o seu andar e até a academia. O painel não esconde nada. O cartão decide.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Cada fase tem uma lista de ferramentas permitidas. O brainstorm não precisa de uma ferramenta que escreve no banco. O build talvez precise. Quando uma fase está ativa, uma verificação automática, chamada hook, roda antes de cada uso de ferramenta. Se a ferramenta não está na lista da fase, o uso é <b>negado</b>.</p>
+    <p>O detalhe que confunde. A lista que aparece na tela do editor continua mostrando <b>todas</b> as ferramentas. O harness não esconde o menu. Ele nega a execução. Quando nenhuma fase está ativa, por exemplo numa conversa solta fora do fluxo, nada é negado.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Cada sessão guarda a própria fase. Se você tem duas conversas abertas, uma no define e outra no build, cada uma usa a lista dela. No encerramento do fluxo, um comando limpa a fase ativa, para que ela não vaze para a conversa seguinte.</p>
+  </div>
+  <div class="prose">
+    <p>Por que não esconder o menu de uma vez? Porque o menu é do editor, não do harness. Claude e Cursor mostram as ferramentas do jeito deles, e o harness não manda nessa tela. O que o harness controla é o momento logo antes da execução. É ali que o hook confere a lista da fase e decide. Na prática, o agente às vezes tenta usar uma ferramenta que vê no menu e recebe uma negativa com o motivo. Isso não é defeito. <strong>É o cartão funcionando no elevador.</strong></p>
+  </div>
+  <div class="two">
+    <article class="card" style="--c:var(--green)"><div class="label">Como contar</div><h3>O cartão decide.</h3><ul><li>A tela mostra tudo.</li><li>Com fase ativa, a execução fora da lista é negada.</li><li>Sem fase ativa, nada é negado.</li><li>No fim, a fase é limpa.</li></ul></article>
+    <article class="card" style="--c:var(--red)"><div class="label">Como não contar</div><h3>O menu some.</h3><ul><li>O editor esconde as ferramentas.</li><li>Toda chamada é bloqueada sempre.</li><li>A fase continua ativa para sempre.</li><li>O bloqueio vale fora do fluxo.</li></ul></article>
+  </div>
+  <div class="snip-head">Trecho · negação do hook (forma ilustrativa) <span class="snip-lang">text</span></div>
+  <pre class="snip">Tool &quot;Write&quot; blocked: not in effective tool list for active phase 3
+(manifesto + task ## Context). Menu do IDE continua mostrando Write.</pre>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv">A lista orienta, o hook nega, e só quando há fase ativa.</div></div>
+</div>
+</section>
+
+<section id="antes">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">06</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">Como era antes</div>
+      <h2>Em setembro, o contexto era registrado, não montado.</h2>
+      <p class="intro">Os ingredientes já estavam na despensa. Ninguém ainda separava a porção de cada prato.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma despensa bem organizada, com etiqueta em cada pote. Mas cada cozinheiro pegava o que achava necessário, do jeito que lembrava. Às vezes faltava sal. Às vezes vinha sal duas vezes.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> O deck de 17 de setembro de 2026 descrevia um harness que já <b>registrava</b> contexto. Existiam os documentos principais do projeto, as regras, vinte e um documentos de conhecimento lidos só quando necessários, uma sincronização de contexto no fechamento e a ferramenta antiga de handoff. Tudo isso continua existindo.</p>
+    <p>O que faltava era <b>montar</b>. Não havia um pacote por fase, nem passagem obrigatória entre fases, nem escolha de quais ferramentas cada fase usa. O status era parcial. O alvo desenhado no deck era exatamente o que hoje existe. Manifesto por fase, passagem de projeto e seleção de conhecimento, memória e ferramentas.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No plano de evolução, contexto foi o segundo ciclo de construção. Veio logo depois da memória. Faz sentido. Primeiro o harness aprendeu a guardar o que não pode esquecer. Depois aprendeu a escolher o que carregar agora.</p>
+  </div>
+  <div class="prose">
+    <p>Contexto e memória parecem a mesma coisa, e é bom separá-los cedo. <strong>Memória escolhe o que não esquecer.</strong> Ela guarda lições de uma sessão para as próximas. <strong>Contexto escolhe o que carregar agora.</strong> Ele monta o pacote desta fase. Os dois conversam num ponto só. Na fase de build, o pacote de contexto traz um trecho de texto vindo da memória, com as lições daquele projeto. Mas o módulo de contexto não chama o módulo de memória. Cada um faz o seu trabalho, e o trecho entra como texto, sem que um dependa do outro para funcionar.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv">A despensa já existia. Faltava alguém montar a porção de cada fase.</div></div>
+</div>
+</section>
+
+<section id="hoje">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">07</div>
+    <div>
+      <div class="kicker" style="color:var(--red)">Quadro de 15 de outubro</div>
+      <h2>Forte, e com um cômodo que ainda não foi construído.</h2>
+      <p class="intro">O quadro de 15 de outubro marca contexto como <strong>forte</strong>. Uma coisa que muita gente espera encontrar aqui ainda não existe.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--red)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma biblioteca nova, bem catalogada, com empréstimo funcionando. Mas a seção que explica o vocabulário próprio da cidade, as palavras que só os moradores usam, ainda está com a porta fechada e uma placa de “em breve”.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Forte significa que os quatro gestos funcionam, que a passagem é obrigatória a partir da fase 1, que cada sessão guarda a própria fase e que o hook nega ferramentas fora da lista. Isso é comportamento real, não intenção.</p>
+    <p>O que não está aqui é a <b>ontologia do negócio</b>. É a camada que explicaria o que as palavras significam para aquele negócio específico. O que é um cliente ativo, quando uma venda vira receita. O plano chama essa camada de Loop 8. Ela <b>não começou</b>. Não há documento de conhecimento nem ferramenta para ela. Quem disser que o módulo de contexto já cobre o significado do negócio está adiantando um cômodo que não foi construído.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Existe também um descompasso de documentação. O plano e o inventário, em trechos antigos, dizem que a decisão 013 não existe. Ela existe, e trata da fase ativa e do hook. Não é a ontologia. Esta sessão registra o descompasso e não reescreve aqueles documentos.</p>
+    <p>No pedido <b><code>relatorio-mensal</code></b>, a recusa do contexto <b>não</b> substitui a trava de orquestração: alguém ainda pode tentar pular fase no chat. Mas o <b><code>render</code></b> da fase seguinte para sem handoff — e o ship continua cobrando recibo (camada 1).</p>
+  </div>
+  <div class="prose">
+    <p>Um último cuidado, que vale para quase todos os camadas. Gravar a passagem com sucesso <strong>não prova</strong> que ela não tem dado pessoal. O módulo não procura CPF nem e-mail no texto. Se a pessoa escrever um dado sensível na passagem, ele vai junto. A responsabilidade continua com quem escreve, e a regra de segurança do projeto continua valendo por cima de tudo.</p>
+  </div>
+  <div class="two">
+    <article class="card" style="--c:var(--green)"><div class="label">Como contar</div><h3>Forte, com ressalva.</h3><ul><li>Pacote, handoff e hook funcionam.</li><li>Loop 8 (ontologia) fora do escopo.</li><li>Memória é outra camada.</li><li>Write exit 0 ≠ sem PII.</li></ul></article>
+    <article class="card" style="--c:var(--red)"><div class="label">Como não contar</div><h3>Contexto = significado do negócio.</h3><ul><li>O hook esconde tools do menu.</li><li>Memória e contexto são a mesma coisa.</li><li>Render prova que não há PII.</li><li>Recusa de handoff impede pular fase SDD.</li></ul></article>
+  </div>
+  <div class="takeaway" style="--c:var(--red)"><div class="tl">Leve daqui</div><div class="tv">O pacote funciona. O dicionário do negócio ainda não foi escrito.</div></div>
+</div>
+</section>
+
+<section id="construcao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">08</div>
+    <div>
+      <div class="kicker" style="color:var(--silver)">A construção</div>
+      <h2>Três decisões, uma em cima da outra.</h2>
+      <p class="intro">A camada foi montado em camadas. Cada decisão acrescentou um pedaço sem apagar o anterior.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--silver)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Uma escada construída degrau por degrau. Primeiro o degrau que existe. Depois o corrimão. Depois a luz que acende quando alguém pisa. Cada peça faz sentido sozinha. Juntas, a escada fica segura.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> A primeira decisão, de 11 de outubro de 2026, criou o módulo. Dois comandos, montar e gravar, sem modelo de linguagem, e sem depender do módulo de memória. A segunda, de 14 de outubro, gravou a fase ativa e criou o hook que nega ferramentas fora da lista. A terceira, no mesmo dia, tornou a passagem anterior obrigatória, separou a fase por sessão e passou a limpar a fase no encerramento.</p>
+    <p>Quem contar só a primeira decisão descreve um pacote sem porta. Quem contar só a segunda descreve uma porta sem folha de plantão. A história completa é a sequência. Pacote, depois fase ativa, depois passagem obrigatória e limpeza no fim.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> O projeto que instala o harness recebe o módulo e o contrato. Não recebe nenhum arquivo de estado inicial, porque a fase ativa nasce vazia. Não há um papel de “responsável pelo contexto”. As decisões ficam numeradas como 007, 013 e 016 na pasta de decisões do projeto.</p>
+  </div>
+  <div class="panel">
+    <div class="kicker" style="color:var(--silver)">E se eu quiser abrir no disco?</div>
+  <div class="prose">
+    <p>A tabela da seção <strong>No disco</strong> é o mapa de estudo. Depois, no canônico: <code>docs/context-builder.md</code>, <code>docs/context-builder-cheatsheet.md</code>, contrato <code>config/contracts/context-builder.yaml</code>, pacote <code>config/context_builder/</code>, skill <code>context-handoff</code>, ADRs <strong>007</strong>, <strong>013</strong> e <strong>016</strong>.</p>
+    <p>Wiring nos agentes: <code>harness-define</code> / <code>harness-design</code> / <code>harness-build</code> / <code>harness-ship</code> — enter <code>render</code>, exit <code>write</code>; ship chama <code>clear-phase</code>. Skill antiga <strong><code>handoff</code></strong> (resumo de conversa) ≠ <strong><code>context-handoff</code></strong> (só grava plantão de fase).</p>
+  </div>
+  </div>
+  <div class="rail">
+    <div class="rr"><div class="rnum">01</div><div class="rname">Pacote</div><div class="rdesc">Montar e gravar, sem modelo. Decisão 007.</div></div>
+    <div class="rr"><div class="rnum">02</div><div class="rname">Porta</div><div class="rdesc">Fase ativa e hook que nega. Decisão 013.</div></div>
+    <div class="rr"><div class="rnum">03</div><div class="rname">Plantão</div><div class="rdesc">Passagem obrigatória e limpeza no fim. Decisão 016.</div></div>
+  </div>
+  <div class="takeaway" style="--c:var(--silver)"><div class="tl">Leve daqui</div><div class="tv">A camada cresceu em três degraus. Contar só um deixa a escada incompleta.</div></div>
+</div>
+</section>
+
+<section id="revisao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">09</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Três frases</div>
+      <h2>Se você explica cada uma com o pedido de exemplo, a sessão valeu.</h2>
+      <p class="intro">Não decore os comandos. Guarde as três ideias, use o acordeão <strong>+</strong> para conferir, e guarde a linha do tempo.</p>
+    </div>
+  </div>
+  <div class="three">
+    <article class="card" style="--c:var(--cyan)"><div class="label">Verdade 01</div><h3>Menos é melhor.</h3><p>Cada fase leva a mala dela. O repositório inteiro atrapalha.</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">Verdade 02</div><h3>Sem passagem, sem fase.</h3><p>A partir da fase 1, o pacote não é montado sem a folha anterior.</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Verdade 03</div><h3>O menu não some.</h3><p>Com fase ativa, o hook nega a execução. A tela continua mostrando tudo.</p></article>
+  </div>
+  <div class="callout" style="--c:var(--purple)"><div class="ck">Desenhe de memória</div><div class="cv">Uma fila de cinco fases SDD: <strong>0 brainstorm</strong> (<code>harness-brainstorm</code>) → <strong>1 define</strong> (<code>harness-define</code>) → <strong>2 design</strong> (<code>harness-design</code>) → <strong>3 build</strong> (<code>harness-build</code>, depois de <code>/to-tasks</code>) → <strong>4 ship</strong> (<code>harness-ship</code>). Entre cada par, uma folha de plantão (<code>HANDOFF.md</code>). Antes de cada fase, uma mala (<code>context-manifest.yaml</code>) e um cartão de ferramentas. Ao lado, uma porta fechada: <strong>Loop 8</strong> (ontologia do negócio) — ainda não começou.</div></div>
+  <div class="check check-reveal">
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Explicar, com a mala de viagem, <strong>por que mandar tudo atrapalha</strong>.</span>
+      </summary>
+      <div class="chk-a">Tudo na janela <strong>compete por atenção</strong>. Repositório inteiro = regras e docs de outras fases <strong>misturados</strong>; o agente aplica o errado com confiança. <strong>Contexto é escolha</strong> — mala da fase, não o armário.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Dar um exemplo de cada um dos <strong>quatro gestos</strong> (write, select, compress, isolate).</span>
+      </summary>
+      <div class="chk-a"><strong>Write:</strong> <code>write</code> grava <code>HANDOFF.md</code>. <strong>Select:</strong> <code>render</code> + contrato → <code>context-manifest.yaml</code>. <strong>Compress:</strong> handoff substitui reenviar o chat. <strong>Isolate:</strong> pacote por fase/sessão; <code>clear-phase</code> no fim; prefetch memória só como texto na fase 3.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Dizer <strong>quando</strong> o harness se recusa a montar o pacote.</span>
+      </summary>
+      <div class="chk-a"><strong><code>render</code> da fase ≥ 1</strong> sem handoff válido da fase anterior (ausente ou fase errada) → <strong>exit 1</strong>, manifesto não gravado. Também: slug inválido, path de KB/skill/task ausente, tool na task fora do permitido.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Explicar a diferença entre <strong>esconder o menu</strong> e <strong>negar a execução</strong>.</span>
+      </summary>
+      <div class="chk-a">O <strong>IDE mostra todas</strong> as tools. Com <strong>fase ativa</strong>, o <strong>hook preToolUse</strong> nega a execução se o nome não estiver na lista efetiva (manifesto + estreita da task). <strong>Sem fase ativa</strong>, nada é negado. <strong><code>clear-phase</code></strong> tira o crachá.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Separar esta camada da <strong>ontologia do negócio</strong>, que não começou.</span>
+      </summary>
+      <div class="chk-a"><strong>Context-builder</strong> monta KB/skills/tools/sources <strong>técnicos</strong> por fase. <strong>Loop 8 / ontologia</strong> = vocabulário do negócio (cliente ativo, receita…) — <strong>não iniciado</strong>; não confundir com manifesto.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Separar <strong>memória</strong> desta camada, com um exemplo no <strong><code>relatorio-mensal</code></strong>.</span>
+      </summary>
+      <div class="chk-a"><strong>Memória</strong> = o que <strong>não esquecer</strong> entre sessões (<code>memory_gate</code>, <code>.harness/memory/</code>). <strong>Contexto</strong> = o que <strong>carregar agora</strong>. No build, prefetch entra como <strong>linha no manifesto</strong>; os módulos <strong>não se importam</strong> — fail-soft separado.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Diferenciar a skill <strong><code>handoff</code></strong> da <strong><code>context-handoff</code></strong>.</span>
+      </summary>
+      <div class="chk-a"><strong><code>handoff</code></strong> antiga: resume conversa para outro agente. <strong><code>context-handoff</code></strong>: só roteia o <strong><code>write</code></strong> do plantão SDD (quatro seções no slug). Nomes parecidos; <strong>papéis diferentes</strong>.</div>
+    </details>
+  </div>
+  <div class="timeline">
+    <div class="ti" style="--tc:var(--purple)"><div class="time">17 de setembro</div><div class="title">O deck</div><div class="desc">Contexto registrado, ainda não montado.</div></div>
+    <div class="ti" style="--tc:var(--cyan)"><div class="time">11 de outubro</div><div class="title">O módulo</div><div class="desc">Montar e gravar, sem modelo.</div></div>
+    <div class="ti" style="--tc:var(--gold)"><div class="time">14 de outubro</div><div class="title">Porta e plantão</div><div class="desc">Fase ativa, hook e passagem obrigatória.</div></div>
+    <div class="ti" style="--tc:var(--green)"><div class="time">15 de outubro</div><div class="title">O quadro</div><div class="desc">Forte. O Loop 8 segue fora.</div></div>
+  </div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv">Na próxima sessão, o que o harness guarda para não esquecer.</div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="shell">
+  <div class="big">Master class · Camada 2 · Contexto</div>
+  <p>Contexto bom não é o maior possível. É o suficiente para a tarefa, com a passagem de quem veio antes.</p>
+  <div class="sources">Capítulo da master class em sketch/harness-master-class, quadro de 15 de outubro de 2026 e plano em sketch/harness-evolution, deck de 17 de setembro de 2026. As analogias e o pedido de exemplo são deste guia.</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const WORDS_PER_MINUTE = 210;
+  const bar = document.getElementById('progress');
+  const readtime = document.getElementById('readtime');
+
+  function paintProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  function estimateReadTime() {
+    const words = document.querySelector('main').innerText.trim().split(/\s+/).length;
+    readtime.textContent = '≈ ' + Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min';
+  }
+
+  function initOrbitMotion() {
+    const figure = document.querySelector('.orbit-figure--motion');
+    if (!figure) return;
+    const bodies = figure.querySelectorAll('.orbit-body');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bodies.forEach(function (g) {
+        const x = g.getAttribute('data-x');
+        const y = g.getAttribute('data-y');
+        if (x && y) g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        g.querySelectorAll('animateMotion').forEach(function (node) { node.remove(); });
+      });
+      return;
+    }
+    figure.classList.add('orbit-figure--live');
+  }
+
+  addEventListener('scroll', paintProgress, { passive: true });
+  paintProgress();
+  estimateReadTime();
+  initOrbitMotion();
+})();
+</script>
+</body>
+</html>

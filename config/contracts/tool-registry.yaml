@@ -1,0 +1,96 @@
+# tool-registry.yaml — contrato do dispatcher local.
+#
+# Nove entradas. effect read|write fechado. Schema só com required, type e
+# additionalProperties false. Sem DSN, URI, senha ou host.
+# O teto de --args mora no pacote, não neste arquivo.
+
+version: 1
+
+tools:
+  Read:
+    effect: read
+    schema:
+      type: object
+      additionalProperties: false
+      required:
+        - path
+      path:
+        type: string
+  AskUserQuestion:
+    effect: read
+    schema:
+      type: object
+      additionalProperties: false
+      required:
+        - question
+      question:
+        type: string
+  context7:
+    effect: read
+    schema:
+      type: object
+      additionalProperties: false
+      required:
+        - query
+      query:
+        type: string
+  postgres:
+    effect: read
+    schema:
+      type: object
+      additionalProperties: false
+      required:
+        - statement
+      statement:
+        type: string
+  Write:
+    effect: write
+    schema:
+      type: object
+      additionalProperties: false
+      required:
+        - path
+        - contents
+      path:
+        type: string
+      contents:
+        type: string
+  Edit:
+    effect: write
+    schema:
+      type: object
+      additionalProperties: false
+      required:
+        - path
+      path:
+        type: string
+  Bash:
+    effect: write
+    schema:
+      type: object
+      additionalProperties: false
+      required:
+        - command
+      command:
+        type: string
+  TodoWrite:
+    effect: write
+    schema:
+      type: object
+      additionalProperties: false
+      required:
+        - merge
+        - todos
+      merge:
+        type: boolean
+      todos:
+        type: array
+  Task:
+    effect: write
+    schema:
+      type: object
+      additionalProperties: false
+      required:
+        - description
+      description:
+        type: string

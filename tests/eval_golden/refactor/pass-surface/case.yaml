@@ -1,0 +1,16 @@
+id: pass-surface
+rubric: refactor
+expect: pass
+assertions:
+  - cli_verbs
+  - yaml_public_keys
+  - pytest_nodeids
+surface:
+  cli_verbs:
+    - report
+    - run
+  yaml_public_keys:
+    - name
+    - version
+  pytest_nodeids:
+    - tests/test_sample.py::test_holds

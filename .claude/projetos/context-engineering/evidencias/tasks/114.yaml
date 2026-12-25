@@ -1,0 +1,37 @@
+task_id: "114"
+criteria:
+  build-render-write:
+    id: build-render-write
+    command: "python3 -m pytest -q tests/context_builder/test_wiring_agents.py::test_build_cites_render_and_write"
+    test_paths:
+      - "tests/context_builder/test_wiring_agents.py"
+    exit_code: 0
+    log_path: "logs/114/build-render-write.log"
+  cursor-mirror:
+    id: cursor-mirror
+    command: "python3 -m pytest -q tests/context_builder/test_wiring_agents.py::test_cursor_agents_mirror_context_calls"
+    test_paths:
+      - "tests/context_builder/test_wiring_agents.py"
+    exit_code: 0
+    log_path: "logs/114/cursor-mirror.log"
+  define-render-write:
+    id: define-render-write
+    command: "python3 -m pytest -q tests/context_builder/test_wiring_agents.py::test_define_cites_render_and_write"
+    test_paths:
+      - "tests/context_builder/test_wiring_agents.py"
+    exit_code: 0
+    log_path: "logs/114/define-render-write.log"
+  no-forced-success:
+    id: no-forced-success
+    command: "python3 -m pytest -q tests/context_builder/test_wiring_agents.py::test_no_forced_success_and_no_ide_hook"
+    test_paths:
+      - "tests/context_builder/test_wiring_agents.py"
+    exit_code: 0
+    log_path: "logs/114/no-forced-success.log"
+  other-exits-write:
+    id: other-exits-write
+    command: "python3 -m pytest -q tests/context_builder/test_wiring_agents.py::test_other_phase_exits_cite_write"
+    test_paths:
+      - "tests/context_builder/test_wiring_agents.py"
+    exit_code: 0
+    log_path: "logs/114/other-exits-write.log"

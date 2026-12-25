@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Guia de leitura da master class do Agent Harness. Taxímetro de turnos e minutos no disco — e uma camada que o quadro ainda chama ausente, de propósito.">
+<title>Guia de Leitura · Sessão 7 de 8 · Custo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* shared.css */
+/* Fonte única de cor, tipo e film-grain dos dois formatos.
+   build.py cola este arquivo antes de deck.css ou guia.css.
+   Não redeclare estes tokens no CSS do formato. */
+
+:root {
+  --bg: #08080a;
+  --surface: #111114;
+  --surface2: #19191e;
+  --surface-elevated: #222228;
+  --surface3: var(--surface-elevated);
+  --border: rgba(120,160,220,0.08);
+  --border-bright: rgba(120,160,220,0.18);
+  --border2: var(--border-bright);
+  --text: #eaedf2;
+  --text-dim: #6e7a8c;          /* corpo de slide — 4.6:1 sobre --bg */
+  --dim: #8290a3;               /* prosa longa do guia — não é alias de --text-dim */
+  --prose: #aab4c1;
+  --text-mute: #4d5666;         /* micro-rótulo, 2.7:1: nunca em parágrafo */
+  --mute: #536071;              /* meta do guia, 3.1:1: só rótulo */
+  --ink: #050506;
+  --accent: #4a9eff;
+  --accent-dim: rgba(74,158,255,0.10);
+  --silver: #b0bec5;
+  --silver-bright: #cfd8dc;
+  --silver-dim: rgba(176,190,197,0.10);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.10);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.10);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.10);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.10);
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34,211,238,0.10);
+  --orange: #ef9000;
+  --orange-dim: rgba(239,144,0,0.10);
+  --code-bg: #060608;
+  --code: var(--code-bg);
+  --code-text: #c8d0dc;
+  --rule: rgba(160,190,230,0.13);
+
+  --syn-comment: #94a3b8;
+  --syn-keyword: #7dd3fc;
+  --syn-string: #86efac;
+  --syn-number: #fcd34d;
+  --syn-error: #fda4a4;
+  --syn-highlight: #c4b5fd;
+  --hi-accent: #9ec9ff;
+  --hi-gold: #e8d391;
+  --hi-purple: #9d87c8;
+  --kit-converge: #f3b64c;
+  --kit-seamwise: #2f6bff;
+  --kit-task: #e4a51a;
+  --kit-brief: #d6456a;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-numeric: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --display: var(--font-display);
+  --editorial: var(--font-editorial);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+  --numeric: var(--font-numeric);
+
+  --spring: cubic-bezier(0.32,0.72,0,1);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --drift: cubic-bezier(0.45,0.05,0.55,0.95);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43NScgbnVtT2N0YXZlcz0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSczMDAnIGhlaWdodD0nMzAwJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzEnLz48L3N2Zz4=");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* guia.css */
+/* Tokens, film-grain e reduced-motion base: styles/shared.css (inlined antes). Não redeclare cores aqui. */
+
+/* ═══════════════════════════════════════════════════════════════════
+   BOOTCAMP DARK FACTORY — READING GUIDE DESIGN SYSTEM
+   tokens → atmosphere → hero → toc → sections → components → responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── base ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;line-height:1.55;
+}
+::selection{background:var(--purple);color:var(--code-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+/* ── atmosphere ── */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));z-index:1000;box-shadow:0 0 14px rgba(74,158,255,.55)}
+.atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.18}
+.o1{width:48vw;height:48vw;background:var(--purple);left:-18vw;top:-15vw}
+.o2{width:42vw;height:42vw;background:var(--accent);right:-18vw;top:20vh;opacity:.12}
+.o3{width:36vw;height:36vw;background:var(--gold);left:35vw;bottom:-26vw;opacity:.07}
+.grid{
+ position:absolute;left:50%;bottom:-18%;width:150%;height:55%;
+ transform:translateX(-50%) perspective(1100px) rotateX(65deg);transform-origin:50% 0%;
+ background-image:linear-gradient(rgba(120,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.06) 1px,transparent 1px);
+ background-size:58px 58px;
+ -webkit-mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+ mask-image:radial-gradient(ellipse 58% 90% at 50% 0%,#000 4%,transparent 68%);
+}
+
+/* ── hero ── */
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hero{padding:90px 0 52px;min-height:78vh;display:flex;align-items:center}
+.tag{
+ display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+ font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+ background:var(--purple);padding:6px 12px;border-radius:4px;box-shadow:0 6px 24px rgba(167,139,250,.25)
+}
+.tag::before{content:"◆";opacity:.7}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--purple);margin:24px 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(44px,5.8vw,78px);line-height:.94;letter-spacing:-1.5px}
+h1 span{color:var(--purple)}
+.lede{font-family:var(--editorial);font-size:clamp(20px,2.1vw,27px);line-height:1.45;color:var(--dim);max-width:56ch;margin-top:26px}
+.lede strong{color:var(--text);font-weight:600}
+.quote{margin-top:34px;padding-left:24px;border-left:2px solid var(--purple)}
+.quote b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,48px);font-weight:400;line-height:1.06}
+.quote span{font-family:var(--editorial);font-style:italic;color:var(--dim)}
+.hero-card,.card,.panel{
+ border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%),var(--surface);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 28px 70px -42px #000;
+}
+.hero-card{padding:28px}
+.hero-card .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.hero-card .n{font-family:var(--numeric);font-size:38px;font-weight:700;color:var(--cyan);margin-top:4px}
+.hero-card p{font-family:var(--editorial);color:var(--dim);margin:4px 0 0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.meta .m{border-left:1px solid var(--rule);padding-left:12px}
+.meta .m:first-child{border-left:0;padding-left:0}
+.meta .mk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute)}
+.meta .mv{font-family:var(--editorial);font-size:14px;color:var(--text);margin-top:4px}
+
+/* ── camadas map (master class — após hero, antes do sumário) ── */
+.camadas-map{
+ padding:8px 0 44px;margin-bottom:4px;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(180deg,rgba(167,139,250,.04),transparent 42%);
+}
+.camadas-map-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.camadas-map-kicker{
+ font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:0 0 8px
+}
+.camadas-map h2{font-size:clamp(28px,3.2vw,42px);line-height:1.05;margin:0 0 10px}
+.camadas-map-tagline{
+ font-family:var(--editorial);font-size:17px;line-height:1.5;color:var(--dim);margin:0 0 18px;max-width:48ch
+}
+.camadas-map-tagline strong{color:var(--text);font-weight:600}
+.orbit-figure{margin:0}
+.orbit-figure svg{display:block;width:100%;height:auto;max-height:340px;overflow:visible}
+.orbit-figure--motion.orbit-figure--live .orbit-sun{
+ animation:orbit-sun-pulse 4.2s ease-in-out infinite
+}
+.orbit-figure--motion.orbit-figure--live .orbit-ring--active{
+ animation:orbit-ring-glow 3.6s ease-in-out infinite
+}
+@keyframes orbit-sun-pulse{
+ 0%,100%{filter:drop-shadow(0 0 16px rgba(251,191,36,.45))}
+ 50%{filter:drop-shadow(0 0 22px rgba(251,191,36,.72))}
+}
+@keyframes orbit-ring-glow{
+ 0%,100%{opacity:.88}
+ 50%{opacity:1}
+}
+.orbit-sun{fill:var(--gold);filter:drop-shadow(0 0 16px rgba(251,191,36,.5))}
+.orbit-sun-label{font-family:var(--mono);font-size:10px;fill:var(--text);font-weight:700}
+.orbit-ring{fill:none}
+.orbit-ring--active{filter:drop-shadow(0 0 6px rgba(167,139,250,.35))}
+.orbit-node{opacity:.7}
+.orbit-node--active{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.orbit-node-label{font-family:var(--mono);font-size:10px;font-weight:700;opacity:.85}
+.orbit-active-label{font-family:var(--mono);font-size:12px;font-weight:800;fill:var(--text)}
+.orbit-figure figcaption{
+ font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:12px;line-height:1.45
+}
+.orbit-figure figcaption strong{color:var(--purple)}
+.camadas-legend{
+ list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px
+}
+.camada-leg a{
+ display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;
+ padding:10px 12px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:inherit;
+ transition:border-color .15s,background .15s
+}
+.camada-leg a:hover{border-color:var(--border);background:var(--surface2)}
+.camada-leg .cl-n{
+ grid-row:1/span 2;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--lc);align-self:center
+}
+.camada-leg .cl-t{font-family:var(--display);font-size:17px;line-height:1.1;color:var(--text)}
+.camada-leg .cl-d{
+ grid-column:2;font-family:var(--editorial);font-size:13px;line-height:1.35;color:var(--mute)
+}
+.camada-leg--active a{
+ border-color:color-mix(in srgb,var(--lc) 55%,transparent);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 14%,transparent),transparent 70%);
+ box-shadow:0 0 24px -8px color-mix(in srgb,var(--lc) 40%,transparent)
+}
+.camada-leg--active .cl-t{color:var(--text)}
+
+/* ── toc ── */
+nav.toc{
+ position:sticky;top:14px;z-index:20;margin:0 auto 44px;width:min(1180px,calc(100% - 40px));
+ background:rgba(17,17,20,.82);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;
+ padding:10px;display:flex;gap:7px;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)
+}
+nav.toc a{white-space:nowrap;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:7px 10px;border-radius:8px}
+nav.toc a:hover{background:var(--surface3);color:var(--text)}
+
+/* ── sections ── */
+section{scroll-margin-top:80px;padding:54px 0}
+.section-head{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.num{font-family:var(--display);font-size:112px;line-height:.72;color:transparent;-webkit-text-stroke:1px rgba(167,139,250,.38)}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:700}
+h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.8px;margin-top:6px}
+.intro{font-family:var(--editorial);font-size:19px;line-height:1.55;color:var(--dim);max-width:72ch;margin-top:12px}
+.intro strong{color:var(--text);font-weight:600}
+.prose{font-family:var(--editorial);font-size:18px;color:var(--prose);line-height:1.72;max-width:78ch}
+.prose p{margin:0 0 18px}
+.prose strong{color:var(--text);font-weight:600}
+.prose code,.code{
+ font-family:var(--mono);font-size:.84em;color:var(--code-text);background:var(--code);border:1px solid var(--border);padding:2px 6px;border-radius:5px
+}
+
+/* ── components ── */
+.callout{
+ margin:26px 0;border:1px solid color-mix(in srgb,var(--c,var(--purple)) 58%,transparent);border-radius:14px;
+ padding:19px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--purple)) 12%,transparent),rgba(255,255,255,.015))
+}
+.callout .ck{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));margin-bottom:6px}
+.callout .cv{font-family:var(--editorial);font-size:18px;line-height:1.5;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;padding:22px;overflow:hidden}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:var(--c,var(--purple));box-shadow:0 0 18px var(--c,var(--purple))}
+.card .label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--purple));font-weight:800}
+.card h3{font-size:28px;line-height:1.04;margin-top:10px}
+.card p,.card li{font-family:var(--editorial);font-size:15.5px;line-height:1.48;color:var(--dim)}
+.card strong{color:var(--text);font-weight:600}
+.card ul{padding-left:18px;margin:12px 0 0}
+.flow{display:grid;grid-template-columns:repeat(var(--steps,5),1fr);gap:7px;margin:24px 0}
+.pass{padding:14px 10px;border:1px solid var(--border);border-top:2px solid var(--pc,var(--gold));border-radius:10px;background:var(--surface);min-height:125px}
+.pass .pn{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--pc,var(--gold))}
+.pass .pt{font-family:var(--display);font-size:18px;line-height:1;margin-top:8px}
+.pass .pd{font-family:var(--editorial);font-size:11.5px;line-height:1.35;color:var(--dim);margin-top:7px}
+.pass.hot{box-shadow:0 0 28px -16px var(--pc,var(--gold));border-color:color-mix(in srgb,var(--pc,var(--gold)) 55%,transparent)}
+.timeline{border-left:2px solid rgba(167,139,250,.35);padding-left:20px;margin:24px 0}
+.ti{position:relative;padding:0 0 21px 4px}
+.ti::before{content:"";position:absolute;left:-27px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--purple));box-shadow:0 0 14px var(--tc,var(--purple))}
+.ti .time{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--tc,var(--purple));font-weight:800}
+.ti .title{font-family:var(--display);font-size:24px;line-height:1.1;margin-top:4px}
+.ti .desc{font-family:var(--editorial);font-size:15px;color:var(--dim);margin-top:4px}
+.matrix{width:100%;border-collapse:collapse;margin:22px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.matrix th,.matrix td{padding:13px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:var(--mute);background:rgba(255,255,255,.025)}
+.matrix td{font-family:var(--editorial);font-size:14.5px;color:var(--dim)}
+.matrix td:first-child{color:var(--text);font-weight:600}
+.rail{display:grid;gap:9px;margin:20px 0}
+.rr{display:grid;grid-template-columns:70px 160px 1fr;gap:15px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rr .rnum{font-family:var(--display);font-size:28px;color:var(--gold)}
+.rr .rname{font-family:var(--display);font-size:22px}
+.rr .rdesc{font-family:var(--editorial);color:var(--dim)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.check-reveal{grid-template-columns:1fr;gap:12px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface)}
+.box{width:24px;height:24px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font-family:var(--mono);font-size:12px}
+.chk div:last-child{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.4}
+.chk strong{color:var(--text);font-weight:600}
+details.chk-reveal{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+details.chk-reveal summary{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:14px 16px;cursor:pointer;list-style:none}
+details.chk-reveal summary::-webkit-details-marker{display:none}
+.chk-toggle{width:28px;height:28px;border:1px solid var(--purple);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:18px;font-weight:700;line-height:1;color:var(--purple);transition:transform .2s ease,background .2s ease}
+details.chk-reveal[open] .chk-toggle{transform:rotate(45deg);background:rgba(167,139,250,.12)}
+.chk-q{font-family:var(--editorial);font-size:15px;color:var(--dim);line-height:1.45}
+.chk-q strong{color:var(--text);font-weight:600}
+.chk-a{padding:0 16px 16px 60px;font-family:var(--editorial);font-size:15px;line-height:1.5;color:var(--dim);border-top:1px solid var(--rule)}
+.chk-a strong{color:var(--text)}
+
+/* ── footer ── */
+.footer{padding:52px 0 80px;border-top:1px solid var(--rule);margin-top:40px}
+.footer .big{font-family:var(--display);font-size:52px;line-height:1;color:var(--text)}
+.footer p{font-family:var(--editorial);color:var(--dim);max-width:70ch}
+.sources{font-family:var(--mono);font-size:10px;line-height:1.65;color:var(--mute);margin-top:24px}
+.sources a,.prose a,.matrix a,.card a{color:var(--cyan)}
+.panel{padding:24px;margin-top:24px}
+.imagine{margin:0 0 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+ border:1px dashed color-mix(in srgb,var(--c,var(--gold)) 50%,transparent);border-radius:16px;padding:18px 20px;
+ background:color-mix(in srgb,var(--c,var(--gold)) 6%,transparent)}
+.imagine .ic{font-family:var(--display);font-size:40px;line-height:.8;color:var(--c,var(--gold))}
+.imagine .il{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold));margin-bottom:6px}
+.imagine p{margin:0;font-family:var(--editorial);font-size:18.5px;line-height:1.55;color:var(--text);font-style:italic}
+.takeaway{margin-top:28px;padding:16px 20px;border-left:3px solid var(--c,var(--green));background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.takeaway .tl{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--green))}
+.takeaway .tv{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.how div{border-top:2px solid var(--hc,var(--gold));padding-top:8px;font-family:var(--editorial);font-size:14px;color:var(--dim)}
+.how b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--hc,var(--gold))}
+.snip-head{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:22px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.snip-head .snip-lang{font-weight:600;color:var(--cyan);text-transform:none;letter-spacing:.5px}
+pre.snip{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow:auto;margin:0 0 20px;white-space:pre}
+.snip-head+pre.snip{border-top-left-radius:0;border-top-right-radius:0;margin-top:0;border-top-color:transparent}
+figure.fig{margin:28px 0 24px}
+figure.fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:14px;background:var(--code);box-shadow:0 24px 60px -40px #000}
+figure.fig .fig-cap{margin-top:10px;font-family:var(--editorial);font-size:14px;line-height:1.45;color:var(--dim)}
+figure.fig .fig-cap a{color:var(--cyan)}
+figure.fig-embed{margin:28px 0 24px}
+iframe.fig-live{display:block;width:100%;min-height:min(720px,85vh);border:0;border-radius:14px;background:#0f1419;box-shadow:0 24px 60px -40px #000}
+details.beat{margin:18px 0;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02)}
+details.beat summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+details.beat summary::-webkit-details-marker{display:none}
+details.beat .bn{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold)}
+details.beat .bt{font-family:var(--display);font-size:22px}
+details.beat .why,details.beat .proof,details.beat .fail{margin:0;padding:0 16px 12px;font-family:var(--editorial);color:var(--dim)}
+details.beat pre.cmd{margin:0 16px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:#c8d0dc;background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;white-space:pre-wrap}
+
+/* ── responsive / print / motion ── */
+@media(max-width:920px){
+ .camadas-map-grid{grid-template-columns:1fr}
+ .hero-grid,.two,.three,.four,.how,.section-head,.check,.imagine{grid-template-columns:1fr}
+ .num{font-size:70px}.flow{grid-template-columns:repeat(3,1fr)}
+ .rr{grid-template-columns:50px 1fr}.rr .rdesc{grid-column:2}
+ .meta{grid-template-columns:1fr}.meta .m{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+}
+@media(max-width:600px){
+ .shell,nav.toc{width:min(100% - 24px,1180px)}
+ .hero{padding-top:60px}.hero-grid{gap:30px}h1{font-size:42px;line-height:1}
+ .flow{grid-template-columns:1fr 1fr}.prose{font-size:17px}
+}
+@media print{
+ .atmo,.progress,nav.toc{display:none!important}
+ body{background:#fff;color:#111}.hero,.card,.panel,.chk,.pass{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .orbit-figure--motion.orbit-figure--live .orbit-sun,
+ .orbit-figure--motion.orbit-figure--live .orbit-ring--active{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="atmo" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <span class="tag">Master class · Agent Harness</span>
+      <div class="eyebrow">Guia de leitura · Camada 7 de 8</div>
+      <h1>O relógio existe.<br><span>O placar ainda não o conta.</span></h1>
+      <p class="lede">Nos capítulos <a href="../html/01-orquestracao.html">1</a>–<a href="../html/06-avaliacao.html">6</a>, o <strong>relatório mensal</strong> ganhou ordem, recibo, contexto, memória, ferramentas, retomada, provas de entrega e prova da franquia. Esta camada é diferente: <strong>não julga se o trabalho está certo</strong> — só mostra <strong>quanto a conversa já cresceu</strong> (mensagens e minutos). <strong>Não é conta em reais.</strong> E o quadro de 15 de outubro ainda rotula custo como <strong>ausente</strong>, mesmo com o taxímetro no disco.</p>
+      <div class="quote">
+        <b>“Recusar o prompt não impede merge.”</b>
+        <span>O contador avisa e pergunta. Parar não soma. Não há moeda nesta conta.</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="k">tempo de leitura estimado</div>
+      <div class="n" id="readtime">≈ 10 min</div>
+      <p>Continua a história do pedido de exemplo. Leia na ordem. Cada capítulo usa o anterior.</p>
+      <div class="meta">
+        <div class="m"><div class="mk">Papel</div><div class="mv">Custo</div></div>
+        <div class="m"><div class="mk">Lentes</div><div class="mv">Quem lê o quadro e quem sente o teto na sessão</div></div>
+        <div class="m"><div class="mk">Limite</div><div class="mv">Sem promover a camada nesta aula. O quadro manda no status.</div></div>
+      </div>
+      <div class="how">
+        <div style="--hc:var(--purple)"><b>O fio</b>o mesmo slug, build longo</div>
+        <div style="--hc:var(--gold)"><b>Imagine</b>a cena, em linguagem de todo dia</div>
+        <div style="--hc:var(--accent)"><b>Por dentro</b>a ideia, sem jargão</div>
+        <div style="--hc:var(--cyan)"><b>Na planta</b>o harness de verdade</div>
+        <div style="--hc:var(--green)"><b>Leve daqui</b>uma frase</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<section class="camadas-map" aria-labelledby="camadas-map-title">
+  <div class="shell camadas-map-grid">
+    <div class="camadas-map-viz">
+      <p class="camadas-map-kicker">Mapa do harness</p>
+      <h2 id="camadas-map-title">As 8 camadas em órbita</h2>
+      <p class="camadas-map-tagline">Quase todo o valor fica <strong>ao redor</strong> do loop do agente — não só no modelo.</p>
+      <figure class="orbit-figure orbit-figure--motion">
+        <svg viewBox="0 0 600 400" role="img" aria-label="Oito órbitas elípticas; camada 7 em destaque">
+          <g class="orbit-tilt" transform="rotate(-18 300 200)">
+          <circle class="orbit-sun" cx="300.0" cy="200.0" r="20" />
+          <text class="orbit-sun-label" x="300.0" y="205.0" text-anchor="middle">Agent loop</text>
+          <ellipse class="orbit-ring" data-layer="1" cx="300.0" cy="200.0" rx="60.0" ry="21.6" style="stroke:var(--purple);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="2" cx="300.0" cy="200.0" rx="84.0" ry="30.2" style="stroke:var(--cyan);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="3" cx="300.0" cy="200.0" rx="108.0" ry="38.9" style="stroke:var(--accent);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="4" cx="300.0" cy="200.0" rx="132.0" ry="47.5" style="stroke:var(--gold);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="5" cx="300.0" cy="200.0" rx="156.0" ry="56.2" style="stroke:var(--green);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring" data-layer="6" cx="300.0" cy="200.0" rx="180.0" ry="64.8" style="stroke:var(--cyan);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <ellipse class="orbit-ring orbit-ring--active" data-layer="7" cx="300.0" cy="200.0" rx="204.0" ry="73.4" style="stroke:var(--silver);opacity:0.92;stroke-width:2.4px" />
+          <ellipse class="orbit-ring" data-layer="8" cx="300.0" cy="200.0" rx="228.0" ry="82.1" style="stroke:var(--red);opacity:0.22;stroke-width:1px" stroke-dasharray="4 6" />
+          <g class="orbit-body" data-layer="1" data-x="322.5" data-y="180.0"><animateMotion dur="61s" repeatCount="indefinite" calcMode="linear" path="M 322.48 179.97 A 60.00 21.60 0 1 0 277.52 220.03 A 60.00 21.60 0 1 0 322.48 179.97" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--purple)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--purple)">1</text></g>
+          <g class="orbit-body" data-layer="2" data-x="367.1" data-y="181.8"><animateMotion dur="70s" repeatCount="indefinite" calcMode="linear" path="M 367.09 181.80 A 84.00 30.24 0 1 0 232.91 218.20 A 84.00 30.24 0 1 0 367.09 181.80" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--cyan)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--cyan)">2</text></g>
+          <g class="orbit-body" data-layer="3" data-x="407.4" data-y="195.9"><animateMotion dur="79s" repeatCount="indefinite" calcMode="linear" path="M 407.41 195.94 A 108.00 38.88 0 1 0 192.59 204.06 A 108.00 38.88 0 1 0 407.41 195.94" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--accent)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--accent)">3</text></g>
+          <g class="orbit-body" data-layer="4" data-x="419.6" data-y="220.1"><animateMotion dur="88s" repeatCount="indefinite" calcMode="linear" path="M 419.63 220.08 A 132.00 47.52 0 1 0 180.37 179.92 A 132.00 47.52 0 1 0 419.63 220.08" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--gold)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--gold)">4</text></g>
+          <g class="orbit-body" data-layer="5" data-x="387.2" data-y="246.6"><animateMotion dur="97s" repeatCount="indefinite" calcMode="linear" path="M 387.23 246.56 A 156.00 56.16 0 1 0 212.77 153.44 A 156.00 56.16 0 1 0 387.23 246.56" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--green)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--green)">5</text></g>
+          <g class="orbit-body" data-layer="6" data-x="309.4" data-y="264.7"><animateMotion dur="106s" repeatCount="indefinite" calcMode="linear" path="M 309.42 264.71 A 180.00 64.80 0 1 0 290.58 135.29 A 180.00 64.80 0 1 0 309.42 264.71" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--cyan)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--cyan)">6</text></g>
+          <g class="orbit-body" data-layer="7" data-x="204.2" data-y="264.8"><animateMotion dur="115s" repeatCount="indefinite" calcMode="linear" path="M 204.23 264.84 A 204.00 73.44 0 1 0 395.77 135.16 A 204.00 73.44 0 1 0 204.23 264.84" /><circle class="orbit-node orbit-node--active" cx="0" cy="0" r="9" style="fill:var(--silver)" /><text class="orbit-active-label" x="0" y="-14" text-anchor="middle" style="fill:var(--silver)">7 · Custo</text></g>
+          <g class="orbit-body" data-layer="8" data-x="104.6" data-y="242.3"><animateMotion dur="124s" repeatCount="indefinite" calcMode="linear" path="M 104.57 242.27 A 228.00 82.08 0 1 0 495.43 157.73 A 228.00 82.08 0 1 0 104.57 242.27" /><circle class="orbit-node" cx="0" cy="0" r="5" style="fill:var(--red)" /><text class="orbit-node-label" x="0" y="-11" text-anchor="middle" style="fill:var(--red)">8</text></g>
+          </g>
+        </svg>
+        <figcaption>Você está na <strong>camada 7 de 8</strong> — Custo</figcaption>
+      </figure>
+    </div>
+    <ol class="camadas-legend" aria-label="Lista das camadas">
+        <li class="camada-leg" style="--lc:var(--purple)"><a href="01-orquestracao.html"><span class="cl-n">1</span><span class="cl-t">Orquestração</span><span class="cl-d">Ordem do fluxo, recibo e painel.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--cyan)"><a href="02-contexto.html"><span class="cl-n">2</span><span class="cl-t">Contexto</span><span class="cl-d">Pacote certo por fase e passagem.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--accent)"><a href="03-memoria.html"><span class="cl-n">3</span><span class="cl-t">Memória</span><span class="cl-d">Lições entre sessões, com carimbo.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--gold)"><a href="04-ferramentas.html"><span class="cl-n">4</span><span class="cl-t">Ferramentas</span><span class="cl-d">Contrato, conferência e MCP sob demanda.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--green)"><a href="05-confiabilidade.html"><span class="cl-n">5</span><span class="cl-t">Confiabilidade</span><span class="cl-d">Retomar sem repetir o efeito.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--cyan)"><a href="06-avaliacao.html"><span class="cl-n">6</span><span class="cl-t">Avaliação</span><span class="cl-d">Prova offline e juiz no fechamento.</span></a></li>
+        <li class="camada-leg camada-leg--active" style="--lc:var(--silver)"><a href="07-custo.html"><span class="cl-n">7</span><span class="cl-t">Custo</span><span class="cl-d">Contador local de turnos e minutos.</span></a></li>
+        <li class="camada-leg" style="--lc:var(--red)"><a href="08-governanca.html"><span class="cl-n">8</span><span class="cl-t">Governança</span><span class="cl-d">Freio de shell e três estados honestos.</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Sumário">
+  <a href="#problema">01 · O problema</a>
+  <a href="#teto">02 · O teto</a>
+  <a href="#numeros">03 · Dois números</a>
+  <a href="#disco">04 · Na planta</a>
+  <a href="#ausente">05 · Ausente</a>
+  <a href="#antes">06 · Setembro</a>
+  <a href="#construcao">07 · Como foi feito</a>
+  <a href="#revisao">09 · Revisão</a>
+</nav>
+
+<main>
+
+<section id="problema">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker" style="color:var(--silver)">Por que existe</div>
+      <h2>Uma sessão sem relógio cresce até alguém perceber tarde demais.</h2>
+      <p class="intro">Agentes não se cansam. Uma conversa pode seguir por horas, centenas de mensagens, sem que ninguém note. <strong>O primeiro passo é contar.</strong></p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--silver)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Um táxi sem taxímetro. A corrida vai ficando longa, o motorista pega um caminho, depois outro. Você só descobre quanto custou quando chega. Com taxímetro, você vê o número subir e pode dizer “pode me deixar aqui”.</p></div></div>
+  <div class="callout" style="--c:var(--purple)"><div class="ck">Fio dos capítulos 1–6</div><div class="cv">Custo <strong>não</strong> prova entrega (cap. 6), <strong>não</strong> trava shell (cap. 8), <strong>não</strong> substitui recibo (cap. 1). Só <strong>mede esforço</strong> da sessão e do projeto.</div></div>
+  <table class="matrix">
+    <thead><tr><th>Cap.</th><th>O que já estava resolvido</th><th>O que <b>esta</b> camada acrescenta</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../html/01-orquestracao.html">1</a></td><td>Ordem e recibo por task</td><td>Não conta <strong>turnos</strong> da conversa</td></tr>
+      <tr><td><a href="../html/02-contexto.html">2</a></td><td>Pacote por fase</td><td>Não avisa “sessão longa”</td></tr>
+      <tr><td><a href="../html/03-memoria.html">3</a></td><td>Lição entre meses</td><td>Não é <strong>teto</strong> de hoje</td></tr>
+      <tr><td><a href="../html/04-ferramentas.html">4</a></td><td>Conferência de tool</td><td>Não mede <strong>tempo</strong> no chat</td></tr>
+      <tr><td><a href="../html/05-confiabilidade.html">5</a></td><td>Bilhete na retomada</td><td>Fail <strong>closed</strong> — custo fail <strong>open</strong></td></tr>
+      <tr><td><a href="../html/06-avaliacao.html">6</a></td><td>Provas de entrega e franquia</td><td>Não julga <strong>qualidade</strong> do CSV</td></tr>
+    </tbody>
+  </table>
+  <table class="matrix">
+    <thead><tr><th>Peça</th><th>O que pergunta (em uma frase)</th><th>Não confundir com</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Budget-gate</strong> (este cap.)</td><td>Quanto <strong>já gastou</strong> de turnos/minutos?</td><td>Fatura ou preço por token</td></tr>
+      <tr><td><strong>Entregas / scorecard</strong></td><td>Tentativas até verde, autonomia</td><td>Teto da sessão IDE</td></tr>
+      <tr><td><strong>Evidence-gate</strong> (cap. 1)</td><td>Task tem <strong>recibo</strong>?</td><td>Taxímetro local</td></tr>
+      <tr><td><strong>Eval</strong> (cap. 6)</td><td>Pedido ou franquia <strong>provados</strong>?</td><td>Esforço da conversa</td></tr>
+      <tr><td><strong>Reliability</strong> (cap. 5)</td><td>Passo arriscado <strong>terminou</strong>?</td><td>Contador de mensagens</td></tr>
+    </tbody>
+  </table>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Custo, neste harness, não é dinheiro. É <b>capacidade</b>. O contador mede duas coisas: quantas <b>mensagens</b> você mandou (turnos) e quantos <b>minutos</b> passaram. Não há moeda, não há preço por palavra, não há fatura. A ideia é dar à pessoa um <b>taxímetro</b> da sessão, não uma conta de cartão.</p>
+    <p>Existem <b>dois relógios</b>. Um da <b>sessão</b> (zera quando você abre sessão nova no IDE). Outro do <b>projeto</b> (slug — acumula enquanto aquele trabalho está ativo). Aos <b>80%</b> do teto, aviso. No <b>100%</b>, pergunta antes da próxima mensagem passar.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No <b>relatório mensal</b>, a fase de build se estende. O agente tenta, ajusta, tenta de novo. O contador da sessão passa de 80% — luz amarela no painel. Depois chega ao teto: *“Seguir uma vez ou parar?”* Parar <b>não apaga</b> o trabalho; só recusa <b>esta</b> mensagem.</p>
+  </div>
+  <div class="prose">
+    <p>Por que turnos e minutos, e não reais? Porque o preço depende de modelo, plano e contrato — o harness <strong>não sabe</strong> isso. Turnos e minutos são iguais para todo mundo. <strong>Medida de esforço, não de fatura.</strong> Quem quiser converter em dinheiro faz <strong>fora</strong> do harness.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--silver)"><div class="tl">Leve daqui</div><div class="tv">O taxímetro mostra a corrida subir. Não manda a conta para o cartão.</div></div>
+</div>
+</section>
+
+<section id="teto">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker" style="color:var(--gold)">Como funciona</div>
+      <h2>No teto, o harness não recusa em silêncio. Pergunta.</h2>
+      <p class="intro">A decisão continua com a pessoa, e <strong>parar não custa nada</strong> no contador.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--gold)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>O plano de dados do celular. Aos 80%, mensagem. No limite, a operadora pergunta se libera mais um pouco hoje ou espera. Ela não corta a ligação no meio sem avisar.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Abaixo do teto, cada mensagem <b>soma</b>. No teto, <b>não soma</b> até você responder. <b>Seguir uma vez</b> grava um carimbo curto; a próxima mensagem passa e conta de novo. No próximo estouro, pergunta outra vez. <b>Parar</b> recusa só este prompt — contador <b>não zera</b>, trabalho <b>não se perde</b>.</p>
+    <p>Se o contador <b>quebrar</b> (arquivo ilegível), a sessão <b>segue</b> — fail <b>open</b>. Diferente da confiabilidade (cap. 5), que para quando não consegue gravar bilhete. Aqui, seguir sem taxímetro é incômodo leve, não risco de repetir estrago.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Números que o <b>código</b> usa (contrato): sessão <b>320 turnos</b> e <b>480 minutos</b>; projeto <b>560 turnos</b> e <b>960 minutos</b>. Aviso soft em <b>80%</b> de cada medida.</p>
+  </div>
+  <div class="four">
+    <article class="card" style="--c:var(--silver)"><div class="label">Sessão</div><h3>320 turnos · 480 min</h3><p>Zera no início da sessão IDE</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">Projeto</div><h3>560 turnos · 960 min</h3><p>Acumula no slug ativo</p></article>
+    <article class="card" style="--c:var(--cyan)"><div class="label">Aviso</div><h3>80%</h3><p>Uma vez por relógio e por medida</p></article>
+    <article class="card" style="--c:var(--green)"><div class="label">Teto</div><h3>Pergunta</h3><p>Seguir uma vez ou parar</p></article>
+  </div>
+  <div class="takeaway" style="--c:var(--gold)"><div class="tl">Leve daqui</div><div class="tv">No teto, uma pergunta. Parar é pausa, não punição.</div></div>
+</div>
+</section>
+
+<section id="numeros">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker" style="color:var(--red)">Um descompasso</div>
+      <h2>O contrato diz um número. O guia principal ainda pode dizer outro.</h2>
+      <p class="intro"><strong>Pegadinha de documentação:</strong> dois textos do repo listam tetos de <strong>turnos</strong> diferentes. Só um é lido pelo código.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--red)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Placa na rua: 60 km/h. Guia turístico velho: 40. O radar segue a <strong>placa</strong>. Quem ensinar precisa saber qual vale.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Contrato</b> (<code>budget-gate.yaml</code>) e ADR <b>009</b>: 320/480 sessão, 560/960 projeto. <b>Guia principal</b> (<code>CLAUDE.md</code> / <code>AGENTS.md</code>) ainda pode citar <b>120/160</b> turnos — minutos batem; turnos, não. <b>Esta master class segue o contrato.</b> Corrigir o guia é tarefa de alinhamento, fora desta aula.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> ADR <b>015</b> (pergunta no teto) existe na pasta de decisões, mas pode <b>faltar no índice</b> — ache pelo <b>nome do arquivo</b>, não só pelo sumário.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>Fonte</th><th>Sessão (turnos · min)</th><th>Projeto (turnos · min)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Contrato — o código usa</strong></td><td>320 · 480</td><td>560 · 960</td></tr>
+      <tr><td>Guia principal (pode estar velho)</td><td>120 · 480</td><td>160 · 960</td></tr>
+    </tbody>
+  </table>
+  <div class="takeaway" style="--c:var(--red)"><div class="tl">Leve daqui</div><div class="tv">O radar segue a placa. O folheto turístico pode estar desatualizado.</div></div>
+</div>
+</section>
+
+<section id="disco">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Taxímetro local</div>
+      <h2>Dois gavetas na mesa — sessão e projeto.</h2>
+      <p class="intro"><strong>Ausente</strong> no quadro <strong>não</strong> significa “sem código”. Significa: a camada <strong>não entrou na fila forte</strong> do plano. O taxímetro <strong>pode</strong> existir após o install. Linguagem simples primeiro; nomes técnicos na tabela.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Taxímetro no painel: <strong>corrida</strong> (sessão) e <strong>total do dia naquele cliente</strong> (projeto). Não liga para o banco — só ajuda decidir “mais uma volta ou desço aqui”.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Estado fica numa pasta <b>local</b>, fora do Git: turnos e minutos da sessão, turnos e minutos do <b>slug</b> ativo, e um carimbo <b>seguir uma vez</b> quando você autorizou passar no teto. Hook soma <b>antes</b> da mensagem ir ao modelo; comandos <b>check</b> e <b>status</b> só <b>leem</b>.</p>
+    <p><b>Não entra</b> em validar, recibo, eval nem freio de shell. Entrega pode registrar <b>esforço</b> (par de inteiros) — <b>sem moeda</b>. Scorecard mostra o par ou diz “sem dado”.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Build longo do <b>relatório mensal</b>: 80% → evento de aviso no painel ao vivo (cap. 1). Teto → pergunta. Você para, respira, retoma depois — slug <b>não zera</b>.</p>
+  </div>
+  <table class="matrix">
+    <thead><tr><th>O quê</th><th>Para que serve (leigo)</th><th>Onde fica</th></tr></thead>
+    <tbody>
+      <tr><td>Regras do taxímetro</td><td>Tetos, 80%, eventos</td><td><code>config/contracts/budget-gate.yaml</code></td></tr>
+      <tr><td>Contador da sessão</td><td>Turnos/minutos <strong>desta</strong> conversa IDE</td><td><code>.harness/budget/session.json</code></td></tr>
+      <tr><td>Contador do projeto</td><td>Acumulado do <strong>slug</strong></td><td><code>.harness/budget/slugs/{slug}.json</code></td></tr>
+      <tr><td>Carimbo “seguir uma vez”</td><td>Autorizou passar no teto</td><td><code>.harness/budget/allow-once</code></td></tr>
+      <tr><td>Linha de entrega (opcional)</td><td>Esforço na métrica</td><td><code>metrics/entregas.jsonl</code></td></tr>
+    </tbody>
+  </table>
+  <table class="matrix">
+    <thead><tr><th>Comando (leitura)</th><th>O que faz</th><th>Cuidado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>check</strong></td><td>Já estourou?</td><td>Exit 1 = no teto (hook pergunta)</td></tr>
+      <tr><td><strong>status</strong></td><td>Mostra contadores</td><td>Só leitura</td></tr>
+      <tr><td><strong>allow-once</strong></td><td>Grava carimbo manual</td><td>Próximo estouro pergunta de novo</td></tr>
+    </tbody>
+  </table>
+  <div class="flow" style="--steps:5">
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">1</div><div class="pt">Mensagem</div><div class="pd">Você manda prompt no IDE</div></div>
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">2</div><div class="pt">Hook</div><div class="pd">Soma turno + minuto (se abaixo do teto)</div></div>
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">3</div><div class="pt">80%</div><div class="pd">Aviso <strong>uma vez</strong> por medida</div></div>
+    <div class="pass hot" style="--pc:var(--green)"><div class="pn">4</div><div class="pt">100%</div><div class="pd">Pergunta: seguir uma vez ou parar</div></div>
+    <div class="pass" style="--pc:var(--silver)"><div class="pn">↺</div><div class="pt">Parar</div><div class="pd">Prompt recusado; contador <strong>não</strong> zera</div></div>
+  </div>
+  <div class="rail">
+    <div class="rr"><div class="rnum">A</div><div class="rname">Sessão</div><div class="rdesc">Relógio que zera ao reabrir IDE</div></div>
+    <div class="rr"><div class="rnum">B</div><div class="rname">Projeto</div><div class="rdesc">Relógio do slug (relatório mensal)</div></div>
+    <div class="rr"><div class="rnum">C</div><div class="rname">Fail open</div><div class="rdesc">Contador quebrado ≠ sessão travada</div></div>
+  </div>
+  <div class="prose">
+    <p>Trecho <strong>opcional</strong> — formato do contador da sessão:</p>
+  </div>
+  <div class="snip-head">Ilustração · session.json (didático) <span class="snip-lang">json</span></div>
+  <pre class="snip">{&quot;started_at&quot;:&quot;2026-10-16T18:00:00Z&quot;,&quot;turns&quot;:42,&quot;minutes&quot;:55}</pre>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">Com o cap. 5</div><div class="cv"><strong>Confiabilidade</strong> pergunta “passo arriscado terminou?”. <strong>Custo</strong> pergunta “a conversa já está grande demais?”. Orthogonal.</div></div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv">Esforço no disco local; fatura continua fora do harness.</div></div>
+</div>
+</section>
+
+<section id="ausente">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <div class="kicker" style="color:var(--purple)">A pergunta da sessão</div>
+      <h2>Se o contador funciona, por que a camada continua ausente?</h2>
+      <p class="intro">A resposta está em <strong>como o quadro classifica</strong>, não em “falta de código”.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--purple)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Relógio de cozinha que funciona. O quadro de reformas da casa <strong>não tem linha</strong> para relógio ainda. Ninguém esqueceu — <strong>decidiram</strong> não promover agora.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>Ausente</b> no quadro = fora da <b>fila de evolução forte</b>, não “não existe”. O contador foi construído, copiado no install, avisa e pergunta. O quadro de 15/out <b>manteve</b> o rótulo <b>de propósito</b>. Promover aqui seria mudar o quadro sem ADR nova.</p>
+    <p>Camadas <b>fortes</b> muitas vezes <b>travam</b> fechamento (recibo, eval ship, bilhete). Custo <b>informa</b> — recusar mensagem <b>não impede merge</b>; contador forjável localmente (§1.3). Coerente com “ainda ausente” no plano.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> No <b>relatório mensal</b>, o taxímetro ajudou a pausar um build longo. A camada <b>funcionou</b>. Continua <b>ausente</b> no quadro. <b>As duas frases</b> são verdade no mesmo dia.</p>
+  </div>
+  <div class="callout" style="--c:var(--purple)"><div class="ck">A regra desta camada</div><div class="cv">O contador <strong>existe</strong>. O quadro <strong>ainda diz ausente</strong>. Ensinar só uma metade é ensinar errado.</div></div>
+  <div class="takeaway" style="--c:var(--purple)"><div class="tl">Leve daqui</div><div class="tv">O relógio funciona. A lista de obras ainda não tem linha para ele.</div></div>
+</div>
+</section>
+
+<section id="antes">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">06</div>
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Como era antes</div>
+      <h2>Em setembro, ausente — e sem contador.</h2>
+      <p class="intro">A <strong>palavra</strong> é a mesma. O <strong>disco</strong> mudou em outubro.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--cyan)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Parede sem relógio. Havia termômetro e balança — nada contava <strong>tempo de conversa</strong>.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> Deck 17/set/2026: custo <b>ausente</b>. Havia medidas <b>indiretas</b> (tentativas até verde, duração de fase) — <b>não</b> é este taxímetro. ADR <b>009</b> (11/out): contador, aviso, fail open.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Custo foi <b>construído</b> e instalado. Quadro 15/out <b>releu</b> a camada e manteve <b>ausente</b> — prova de <b>escolha</b>, não de esquecimento.</p>
+  </div>
+  <div class="takeaway" style="--c:var(--cyan)"><div class="tl">Leve daqui</div><div class="tv">Setembro: ausente sem relógio. Outubro: ausente <strong>com</strong> relógio.</div></div>
+</div>
+</section>
+
+<section id="construcao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">07</div>
+    <div>
+      <div class="kicker" style="color:var(--silver)">A construção</div>
+      <h2>Contador pequeno: soma, avisa, pergunta.</h2>
+      <p class="intro">Duas decisões. A segunda trocou <strong>bloqueio mudo</strong> por <strong>pergunta</strong>.</p>
+    </div>
+  </div>
+  <div class="imagine" style="--c:var(--silver)"><div class="ic">◆</div><div><div class="il">Imagine</div><p>Relógio de ponto marca horas. Passou do combinado? O gerente <strong>conversa</strong> — a porta <strong>não</strong> tranca sozinha.</p></div></div>
+  <div class="prose">
+    <p><strong>Por dentro.</strong> <b>009:</b> dois ledgers, soft 0.8, hook, CLI só leitura, sem rede, sem moeda. <b>015:</b> no teto, <b>ask</b> — seguir uma vez ou parar. Install copia contrato e hooks; <b>não</b> seeda números — pasta budget <b>nasce</b> no uso, gitignored.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Na planta.</strong> Sem agente “budget officer”. Não troca modelo barato no teto. Não entra em validar, evidence, eval, policies.</p>
+  </div>
+  <div class="callout" style="--c:var(--silver)"><div class="ck">E se eu quiser abrir no disco?</div><div class="cv">Três tabelas <strong>depois</strong> da leitura leiga. A seção <strong>04</strong> já conta o dia a dia.</div></div>
+  <table class="matrix">
+    <thead><tr><th>Ordem</th><th>Onde abrir</th><th>Em português claro</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Seção <strong>04</strong> deste guia</td><td>Sessão vs projeto, teto, fail open</td></tr>
+      <tr><td>2</td><td><code>docs/budget-gate-cheatsheet.md</code></td><td>Uma página — check, status, allow-once</td></tr>
+      <tr><td>3</td><td><code>config/contracts/budget-gate.yaml</code></td><td>Tetos oficiais (320/480 · 560/960)</td></tr>
+      <tr><td>4</td><td><code>config/budget_gate/</code></td><td>Engine local</td></tr>
+      <tr><td>5</td><td>ADR <strong>009</strong></td><td>Kernel contador</td></tr>
+      <tr><td>6</td><td>ADR <strong>015</strong></td><td>Pergunta no teto (índice pode falhar)</td></tr>
+    </tbody>
+  </table>
+  <table class="matrix">
+    <thead><tr><th>Momento</th><th>O que acontece</th></tr></thead>
+    <tbody>
+      <tr><td>Cada prompt (abaixo do teto)</td><td>Hook soma turno + minutos</td></tr>
+      <tr><td>80%</td><td>Evento <code>budget_warning</code> (painel live)</td></tr>
+      <tr><td>100% sem carimbo</td><td>Pergunta — não soma este prompt</td></tr>
+      <tr><td>Seguir uma vez</td><td>Carimbo; próximo estouro pergunta de novo</td></tr>
+      <tr><td>Engine quebrado</td><td>Sessão segue (fail open)</td></tr>
+    </tbody>
+  </table>
+  <table class="matrix">
+    <thead><tr><th>Não é budget-gate</th><th>Onde ir</th></tr></thead>
+    <tbody>
+      <tr><td>Task provada?</td><td>Evidence-gate (cap. 1)</td></tr>
+      <tr><td>Passo arriscado no meio?</td><td>Reliability-gate (cap. 5)</td></tr>
+      <tr><td>Entrega / franquia ok?</td><td>Avaliação (cap. 6)</td></tr>
+      <tr><td>Comando destrutivo?</td><td>Agent-policies (cap. 8)</td></tr>
+      <tr><td>Fatura em R$</td><td>Fora do harness</td></tr>
+    </tbody>
+  </table>
+  <div class="rail">
+    <div class="rr"><div class="rnum">01</div><div class="rname">Contar</div><div class="rdesc">Turnos e minutos. ADR 009.</div></div>
+    <div class="rr"><div class="rnum">02</div><div class="rname">Avisar</div><div class="rdesc">80%, uma vez por medida.</div></div>
+    <div class="rr"><div class="rnum">03</div><div class="rname">Perguntar</div><div class="rdesc">Seguir uma vez ou parar. ADR 015.</div></div>
+  </div>
+  <div class="takeaway" style="--c:var(--silver)"><div class="tl">Leve daqui</div><div class="tv">O relógio marca. Quem decide continuar é a pessoa.</div></div>
+</div>
+</section>
+
+<section id="revisao">
+<div class="shell">
+  <div class="section-head">
+    <div class="num">09</div>
+    <div>
+      <div class="kicker" style="color:var(--green)">Três frases</div>
+      <h2>Se você explica cada uma com o pedido de exemplo, a sessão valeu.</h2>
+      <p class="intro">Não decore tetos. Guarde as <strong>três verdades</strong>, use o <strong>+</strong> na checagem se quiser cola, e feche o fluxo abaixo.</p>
+    </div>
+  </div>
+  <div class="three">
+    <article class="card" style="--c:var(--silver)"><div class="label">Verdade 01</div><h3>Esforço, não dinheiro.</h3><p>Turnos e minutos. Sem moeda, sem fatura.</p></article>
+    <article class="card" style="--c:var(--gold)"><div class="label">Verdade 02</div><h3>No teto, pergunta.</h3><p>Seguir uma vez ou parar. Parar não soma.</p></article>
+    <article class="card" style="--c:var(--purple)"><div class="label">Verdade 03</div><h3>Existe e é ausente.</h3><p>Taxímetro ok; quadro mantém rótulo de propósito.</p></article>
+  </div>
+  <div class="prose">
+    <p><strong>Desenhe de custo</strong> — build longo do <strong>relatório mensal</strong>:</p>
+  </div>
+  <div class="flow" style="--steps:5">
+    <div class="pass" style="--pc:var(--accent)"><div class="pn">1</div><div class="pt">Build</div><div class="pd">Agente itera testes e código</div></div>
+    <div class="pass" style="--pc:var(--gold)"><div class="pn">2</div><div class="pt">80%</div><div class="pd">Aviso no painel — “sessão grande”</div></div>
+    <div class="pass" style="--pc:var(--purple)"><div class="pn">3</div><div class="pt">100%</div><div class="pd">Pergunta antes do próximo prompt</div></div>
+    <div class="pass hot" style="--pc:var(--green)"><div class="pn">4</div><div class="pt">Você</div><div class="pd">Pausa ou <strong>seguir uma vez</strong></div></div>
+    <div class="pass" style="--pc:var(--silver)"><div class="pn">↺</div><div class="pt">Depois</div><div class="pd">Retoma — slug <strong>não</strong> zerou; trabalho no disco</div></div>
+  </div>
+  <div class="callout" style="--c:var(--cyan)"><div class="ck">Erro comum no desenho</div><div class="cv">Se <strong>budget</strong> <strong>bloqueia merge</strong> ou <strong>prova task</strong>, confundiu com evidence/eval. Se <strong>trava</strong> sessão quando arquivo sumiu, confundiu com confiabilidade (custo é fail <strong>open</strong>).</div></div>
+  <div class="check check-reveal">
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Explicar, com o táxi, <strong>por que contar turnos e minutos</strong>.</span>
+      </summary>
+      <div class="chk-a">Conversa longa <strong>sem relógio</strong> — você só vê o “preço” tarde. Taxímetro = <strong>decidir parar</strong> antes de ir longe demais. <strong>Não</strong> é reais — modelo/plano variam.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Dizer o que acontece <strong>no teto</strong> e por que <strong>parar não soma</strong>.</span>
+      </summary>
+      <div class="chk-a">No teto o hook <strong>pergunta</strong>. <strong>Parar</strong> recusa <strong>este</strong> prompt e <strong>não</strong> incrementa contador. Trabalho e slug <strong>permanecem</strong>.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Separar números do <strong>contrato</strong> vs <strong>guia principal</strong>.</span>
+      </summary>
+      <div class="chk-a">Código usa <strong>320/480</strong> sessão e <strong>560/960</strong> projeto. Guia pode citar <strong>120/160</strong> turnos — <strong>desatualizado</strong>; minutos alinham.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Explicar <strong>ausente no quadro</strong> com contador funcionando.</span>
+      </summary>
+      <div class="chk-a">Quadro = <strong>fila de evolução</strong>, não inventário de arquivos. Custo <strong>não trava</strong> ship como eval/evidence; por isso <strong>não promovido</strong> a forte em 15/out.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Separar <strong>budget</strong>, <strong>evidence</strong>, <strong>eval</strong> e <strong>reliability</strong>.</span>
+      </summary>
+      <div class="chk-a"><strong>Budget</strong> = esforço chat. <strong>Evidence</strong> = recibo task. <strong>Eval</strong> = prova entrega/franquia. <strong>Reliability</strong> = bilhete passo arriscado — fail closed.</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">O que é <strong>fail open</strong> aqui?</span>
+      </summary>
+      <div class="chk-a">Engine/leitura quebrada → sessão <strong>continua</strong> sem taxímetro temporário. Confiança <strong>menor</strong> que bilhete de publicação (cap. 5).</div>
+    </details>
+    <details class="chk-reveal">
+      <summary>
+        <span class="chk-toggle" aria-hidden="true">+</span>
+        <span class="chk-q">Onde achar ADR <strong>015</strong> se o índice falhar?</span>
+      </summary>
+      <div class="chk-a">Arquivo <strong><code>docs/adr/015-budget-overrun-ask.md</code></strong> pelo nome — pergunta no teto substitui bloqueio mudo.</div>
+    </details>
+  </div>
+  <div class="timeline">
+    <div class="ti" style="--tc:var(--cyan)"><div class="time">17 de setembro</div><div class="title">O deck</div><div class="desc">Ausente, sem contador.</div></div>
+    <div class="ti" style="--tc:var(--silver)"><div class="time">11 de outubro</div><div class="title">O contador</div><div class="desc">Turnos, minutos, aviso. ADR 009.</div></div>
+    <div class="ti" style="--tc:var(--gold)"><div class="time">14 de outubro</div><div class="title">A pergunta</div><div class="desc">Seguir uma vez ou parar. ADR 015.</div></div>
+    <div class="ti" style="--tc:var(--purple)"><div class="time">15 de outubro</div><div class="title">O quadro</div><div class="desc">Continua ausente, de propósito.</div></div>
+  </div>
+  <div class="takeaway" style="--c:var(--green)"><div class="tl">Leve daqui</div><div class="tv">Na última sessão, o freio que a sessão sente — e o portão que ainda não foi conferido no portal.</div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="shell">
+  <div class="big">Master class · Camada 7 · Custo</div>
+  <p>O relógio conta. O placar oficial ainda não promove a camada. As duas frases são verdade ao mesmo tempo.</p>
+  <div class="sources">Capítulo da master class em sketch/harness-master-class, quadro de 15 de outubro de 2026 e plano em sketch/harness-evolution, deck de 17 de setembro de 2026. As analogias e o pedido de exemplo são deste guia.</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const WORDS_PER_MINUTE = 210;
+  const bar = document.getElementById('progress');
+  const readtime = document.getElementById('readtime');
+
+  function paintProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+
+  function estimateReadTime() {
+    const words = document.querySelector('main').innerText.trim().split(/\s+/).length;
+    readtime.textContent = '≈ ' + Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min';
+  }
+
+  function initOrbitMotion() {
+    const figure = document.querySelector('.orbit-figure--motion');
+    if (!figure) return;
+    const bodies = figure.querySelectorAll('.orbit-body');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bodies.forEach(function (g) {
+        const x = g.getAttribute('data-x');
+        const y = g.getAttribute('data-y');
+        if (x && y) g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        g.querySelectorAll('animateMotion').forEach(function (node) { node.remove(); });
+      });
+      return;
+    }
+    figure.classList.add('orbit-figure--live');
+  }
+
+  addEventListener('scroll', paintProgress, { passive: true });
+  paintProgress();
+  estimateReadTime();
+  initOrbitMotion();
+})();
+</script>
+</body>
+</html>

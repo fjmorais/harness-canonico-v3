@@ -1,0 +1,51 @@
+task_id: "147"
+criteria:
+  adr-007:
+    id: adr-007
+    command: "python3 -m pytest -q tests/tool_registry/test_docs.py::test_adr_007_list_does_not_block_ide"
+    test_paths:
+      - "tests/tool_registry/test_docs.py"
+    exit_code: 0
+    log_path: "logs/147/adr-007.log"
+  adr-011:
+    id: adr-011
+    command: "python3 -m pytest -q tests/tool_registry/test_docs.py::test_adr_011_scope_and_wonts"
+    test_paths:
+      - "tests/tool_registry/test_docs.py"
+    exit_code: 0
+    log_path: "logs/147/adr-011.log"
+  cheatsheet:
+    id: cheatsheet
+    command: "python3 -m pytest -q tests/tool_registry/test_docs.py::test_cheatsheet_always_on_and_no_process"
+    test_paths:
+      - "tests/tool_registry/test_docs.py"
+    exit_code: 0
+    log_path: "logs/147/cheatsheet.log"
+  foundation:
+    id: foundation
+    command: "python3 -m pytest -q tests/tool_registry/test_install.py::test_foundation_copies_contract_without_seed"
+    test_paths:
+      - "tests/tool_registry/test_install.py"
+    exit_code: 0
+    log_path: "logs/147/foundation.log"
+  guides:
+    id: guides
+    command: "python3 -m pytest -q tests/tool_registry/test_docs.py::test_guides_mention_tool_registry"
+    test_paths:
+      - "tests/tool_registry/test_docs.py"
+    exit_code: 0
+    log_path: "logs/147/guides.log"
+  mcp-unchanged:
+    id: mcp-unchanged
+    command: "python3 -m pytest -q tests/tool_registry/test_install.py::test_mcp_servers_unchanged"
+    test_paths:
+      - "tests/tool_registry/test_install.py"
+    exit_code: 0
+    log_path: "logs/147/mcp-unchanged.log"
+  no-policies-mcp:
+    id: no-policies-mcp
+    command: "python3 -m pytest -q tests/tool_registry/test_install.py::test_package_does_not_call_policies_or_mcp"
+    test_paths:
+      - "tests/tool_registry/test_install.py"
+    exit_code: 0
+    log_path: "logs/147/no-policies-mcp.log"

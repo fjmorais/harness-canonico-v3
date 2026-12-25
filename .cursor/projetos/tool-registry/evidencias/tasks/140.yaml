@@ -1,0 +1,23 @@
+task_id: "140"
+criteria:
+  catalog:
+    id: catalog
+    command: "python3 -m pytest -q tests/tool_registry/test_contract.py::test_catalog_v1_effects"
+    test_paths:
+      - "tests/tool_registry/test_contract.py"
+    exit_code: 0
+    log_path: "logs/140/catalog.log"
+  idempotent:
+    id: idempotent
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_read.py::test_repeat_is_idempotent"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_read.py"
+    exit_code: 0
+    log_path: "logs/140/idempotent.log"
+  read-valid:
+    id: read-valid
+    command: "python3 -m pytest -q tests/tool_registry/test_dispatch_read.py::test_read_valid_exits_0"
+    test_paths:
+      - "tests/tool_registry/test_dispatch_read.py"
+    exit_code: 0
+    log_path: "logs/140/read-valid.log"

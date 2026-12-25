@@ -1,0 +1,16 @@
+{
+  "categories": [
+    {
+      "name": "foundation",
+      "artifacts": [
+        {"path": "marker.txt", "kind": "copy"},
+        {
+          "path": ".harness/demo",
+          "kind": "copy",
+          "from": "templates/demo",
+          "seed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# eval-gate.yaml — fonte única do kernel de eval offline
+#
+# Três rubricas, lista fechada de asserções. O caso declara o pino expect.
+# Refactor compara a árvore com surface no caso. Sem seed deste kernel.
+#
+# Ortogonal a evidence-gate, fluxo-events, agent-policies, memory-gate
+# e context-builder. O collect não executa este kernel.
+
+version: 1
+
+# Mudança nestes paths, sem case.yaml novo, pede justificativa no ship.
+watched:
+  - data-engineering.yaml
+  - config/canonical_data_check/
+  - config/data_engineering/
+  - .claude/skills/install-harness/scripts/stack_map.json
+  - .cursor/skills/install-harness/scripts/stack_map.json
+
+rubrics:
+  de:
+    surface_on_case: false
+    assertions:
+      - no_live_sdk_import
+      - no_secret_literal
+      - rule_id_in_norm
+  infra:
+    surface_on_case: false
+    assertions:
+      - dual_tree_mirror
+      - stack_map_entry
+      - seed_flag_matches_template
+  refactor:
+    surface_on_case: true
+    assertions:
+      - cli_verbs
+      - yaml_public_keys
+      - pytest_nodeids

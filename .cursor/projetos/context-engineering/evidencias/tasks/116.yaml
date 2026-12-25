@@ -1,0 +1,30 @@
+task_id: "116"
+criteria:
+  adr-007:
+    id: adr-007
+    command: "python3 -m pytest -q tests/context_builder/test_docs.py::test_adr_007_references_memory_gate"
+    test_paths:
+      - "tests/context_builder/test_docs.py"
+    exit_code: 0
+    log_path: "logs/116/adr-007.log"
+  cheatsheet:
+    id: cheatsheet
+    command: "python3 -m pytest -q tests/context_builder/test_docs.py::test_cheatsheet_orthogonality_and_tool_limit"
+    test_paths:
+      - "tests/context_builder/test_docs.py"
+    exit_code: 0
+    log_path: "logs/116/cheatsheet.log"
+  guides:
+    id: guides
+    command: "python3 -m pytest -q tests/context_builder/test_docs.py::test_context_guides_mention_context_builder"
+    test_paths:
+      - "tests/context_builder/test_docs.py"
+    exit_code: 0
+    log_path: "logs/116/guides.log"
+  spec-four:
+    id: spec-four
+    command: "python3 -m pytest -q tests/context_builder/test_docs.py::test_spec_names_four_strategies"
+    test_paths:
+      - "tests/context_builder/test_docs.py"
+    exit_code: 0
+    log_path: "logs/116/spec-four.log"

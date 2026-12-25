@@ -1,0 +1,8 @@
+# reliability-gate.yaml — contrato do kernel de side effect do Dev Loop.
+#
+# Teto e limite de falhas deste kernel. O código não reutiliza o cap de outro.
+# Sem comando, secret ou PII.
+
+version: 1
+cap_bytes: 2097152
+validar_failures: 3

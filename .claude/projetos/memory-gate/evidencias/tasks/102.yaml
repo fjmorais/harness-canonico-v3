@@ -1,0 +1,23 @@
+task_id: "102"
+criteria:
+  filters-slug:
+    id: filters-slug
+    command: "python3 -m pytest -q tests/memory_gate/test_prefetch.py::test_prefetch_filters_by_slug"
+    test_paths:
+      - "tests/memory_gate/test_prefetch.py"
+    exit_code: 0
+    log_path: "logs/102/filters-slug.log"
+  max-twenty:
+    id: max-twenty
+    command: "python3 -m pytest -q tests/memory_gate/test_prefetch.py::test_prefetch_limits_to_twenty_lines"
+    test_paths:
+      - "tests/memory_gate/test_prefetch.py"
+    exit_code: 0
+    log_path: "logs/102/max-twenty.log"
+  missing-store:
+    id: missing-store
+    command: "python3 -m pytest -q tests/memory_gate/test_prefetch.py::test_prefetch_missing_store_exits_zero"
+    test_paths:
+      - "tests/memory_gate/test_prefetch.py"
+    exit_code: 0
+    log_path: "logs/102/missing-store.log"

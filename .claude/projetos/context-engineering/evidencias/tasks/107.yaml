@@ -1,0 +1,37 @@
+task_id: "107"
+criteria:
+  five-phases:
+    id: five-phases
+    command: "python3 -m pytest -q tests/context_builder/test_contract.py::test_contract_loads_five_phases"
+    test_paths:
+      - "tests/context_builder/test_contract.py"
+    exit_code: 0
+    log_path: "logs/107/five-phases.log"
+  phase-1-grill:
+    id: phase-1-grill
+    command: "python3 -m pytest -q tests/context_builder/test_contract.py::test_phase_1_grill_skill_and_no_kb"
+    test_paths:
+      - "tests/context_builder/test_contract.py"
+    exit_code: 0
+    log_path: "logs/107/phase-1-grill.log"
+  phase-3-prefetch:
+    id: phase-3-prefetch
+    command: "python3 -m pytest -q tests/context_builder/test_contract.py::test_phase_3_testing_and_prefetch_source"
+    test_paths:
+      - "tests/context_builder/test_contract.py"
+    exit_code: 0
+    log_path: "logs/107/phase-3-prefetch.log"
+  phase-4-skill:
+    id: phase-4-skill
+    command: "python3 -m pytest -q tests/context_builder/test_contract.py::test_phase_4_lists_context_handoff_skill"
+    test_paths:
+      - "tests/context_builder/test_contract.py"
+    exit_code: 0
+    log_path: "logs/107/phase-4-skill.log"
+  phases-0-2-no-kb:
+    id: phases-0-2-no-kb
+    command: "python3 -m pytest -q tests/context_builder/test_contract.py::test_phases_0_and_2_have_no_kb"
+    test_paths:
+      - "tests/context_builder/test_contract.py"
+    exit_code: 0
+    log_path: "logs/107/phases-0-2-no-kb.log"
